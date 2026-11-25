@@ -84,6 +84,7 @@
         ['cita' => 'Estefanía logra con éxito en este libro abrirnos las puertas a sus fantasías y a su mundo interior. Y nos ayuda a viajar a través del tiempo a una época donde la sexualidad de la mujer estaba completamente oprimida.', 'autor' => 'Lucía Rivera'],
     ];
     ?>
+    <div class="er-testimonios__ornamento er-testimonios__ornamento--arriba" aria-hidden="true"></div>
     <div class="er-testimonios__carrusel" data-er-carrusel>
         <?php foreach ($er_testimonios as $i => $t) : ?>
         <figure class="er-testimonios__slide<?php echo $i === 0 ? ' is-active' : ''; ?>">
@@ -97,6 +98,7 @@
         <button type="button" class="<?php echo $i === 0 ? 'is-active' : ''; ?>" aria-label="Testimonio de <?php echo esc_attr($t['autor']); ?>"></button>
         <?php endforeach; ?>
     </div>
+    <div class="er-testimonios__ornamento er-testimonios__ornamento--abajo" aria-hidden="true"></div>
 </section>
 
 <section id="conectamos" class="er-conectamos">
