@@ -314,8 +314,6 @@ textarea.ul { min-height: 130px; padding-top: 8px; resize: none; }
 
 /* ---------- Pie ---------- */
 .er-footer { background: var(--bg); color: var(--tinta); }
-.er-footer__logo { display: flex; justify-content: center; padding: 48px 0 40px; }
-.er-footer__logo img { height: 50px; width: auto; mix-blend-mode: multiply; }
 .er-footer__columnas {
 	display: flex;
 	flex-wrap: wrap;
@@ -324,16 +322,26 @@ textarea.ul { min-height: 130px; padding-top: 8px; resize: none; }
 	margin: 0 40px;
 }
 .er-footer__col {
+	position: relative;
 	flex: 1 1 260px;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
+	justify-content: center;
 	text-align: center;
 	gap: 18px;
 	padding: 40px 24px;
-	border-left: 1px solid var(--tinta);
 }
-.er-footer__col:first-child { border-left: 0; }
+.er-footer__col:not(:first-child)::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 28px;
+	bottom: 28px;
+	width: 1px;
+	background: var(--tinta);
+}
+.er-footer__col--logo img { height: 50px; width: auto; mix-blend-mode: multiply; }
 .er-footer__barra {
 	display: flex;
 	flex-wrap: wrap;
@@ -365,6 +373,7 @@ textarea.ul { min-height: 130px; padding-top: 8px; resize: none; }
 	.er-conectamos__form { padding: 40px 24px; }
 	.er-conectamos__club { padding: 32px 24px; border-left: 0; border-top: 1px solid var(--tinta); }
 
-	.er-footer__col { border-left: 0; border-top: 1px solid var(--tinta); }
+	.er-footer__col { border-top: 1px solid var(--tinta); }
 	.er-footer__col:first-child { border-top: 0; }
+	.er-footer__col::before { display: none; }
 }
