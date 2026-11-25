@@ -99,34 +99,19 @@
     </div>
 </section>
 
-<section class="er-historia">
-    <img class="er-historia__foto" src="<?php echo esc_url(get_theme_file_uri('assets/img/mi-historia.jpg')); ?>" alt="Foto de Estefanía">
-    <div class="er-historia__texto">
-        <div class="lbl">Sobre mí</div>
-        <h2 class="serif">Mi <em>historia</em></h2>
-        <div class="er-historia__cuerpo">
-            <p>Me llamo Estefanía Ruiz, nací en Almería y me considero una persona rara en una sociedad donde todos se creen especiales. Amo la historia, la fotografía analógica, las piedras naturales y creo en el poder de las energías y la luna llena. Me fascinan las conexiones instantáneas, el erotismo, las mentes brillantes y las pelis basadas en hechos reales de Antena 3. Escribo cartas que nunca envío, aunque ahora tengo un Club de Cartas y mando una cada viernes.</p>
-            <p>Estudié Derecho y Administración de Empresas, e hice un máster en Marketing, pero mi verdadera pasión siempre fue escribir de madrugada. Gracias a Penguin Random House y Suma de Letras, mi primera novela, <em>Los secretos de la cortesana</em>, se convirtió en un bestseller, cumpliendo el sueño de infancia que tuve paseando por la librería Picasso. Y ahora Netflix ha comprado los derechos para convertirla en serie: Julia y Gonzalo cobrarán vida en pantalla.</p>
-        </div>
-    </div>
-</section>
-
 <section id="conectamos" class="er-conectamos">
     <div class="er-conectamos__cabecera">
-        <h2 class="serif">¿Conectamos?</h2>
+        <h2 class="serif">Y si todo esto te sabe a poco</h2>
     </div>
     <div class="er-conectamos__cuerpo">
-        <form class="er-conectamos__form" onsubmit="return false">
-            <div class="er-conectamos__form-fila">
-                <label><span class="fl">Nombre</span><input class="ul" type="text"></label>
-                <label><span class="fl">Email</span><input class="ul" type="email"></label>
+        <div class="er-conectamos__bio">
+            <div class="lbl">Sobre mí</div>
+            <h2 class="serif">Mi <em>historia</em></h2>
+            <div class="er-historia__cuerpo">
+                <p>Me llamo Estefanía Ruiz, nací en Almería y me considero una persona rara en una sociedad donde todos se creen especiales. Amo la historia, la fotografía analógica, las piedras naturales y creo en el poder de las energías y la luna llena. Me fascinan las conexiones instantáneas, el erotismo, las mentes brillantes y las pelis basadas en hechos reales de Antena 3. Escribo cartas que nunca envío, aunque ahora tengo un Club de Cartas y mando una cada viernes.</p>
+                <p>Estudié Derecho y Administración de Empresas, e hice un máster en Marketing, pero mi verdadera pasión siempre fue escribir de madrugada. Gracias a Penguin Random House y Suma de Letras, mi primera novela, <em>Los secretos de la cortesana</em>, se convirtió en un bestseller, cumpliendo el sueño de infancia que tuve paseando por la librería Picasso. Y ahora Netflix ha comprado los derechos para convertirla en serie: Julia y Gonzalo cobrarán vida en pantalla.</p>
             </div>
-            <label><span class="fl">Asunto</span><input class="ul" type="text"></label>
-            <label><span class="fl">Mensaje</span><textarea class="ul"></textarea></label>
-            <label class="er-conectamos__consentimiento"><input type="checkbox" style="width:20px;min-height:20px;margin-top:2px">He leído y acepto la política de privacidad</label>
-            <label><span class="fl">Captcha: [operación aritmética]</span><input class="ul" type="text"></label>
-            <button class="btn" type="submit" style="align-self:flex-start">Enviar</button>
-        </form>
+        </div>
         <div class="er-conectamos__club">
             <div class="er-stamp">
                 <div class="lbl">Club de cartas</div>

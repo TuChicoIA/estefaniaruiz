@@ -244,31 +244,23 @@ img { max-width: 100%; display: block; }
 }
 .er-testimonios__dots button.is-active { background: var(--tinta); }
 
-/* ---------- Mi historia ---------- */
-.er-historia { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--tinta); }
-.er-historia__foto { flex: 1 1 420px; min-width: 0; width: 100%; height: 100%; align-self: stretch; object-fit: cover; }
-.er-historia__texto {
+/* ---------- Conectamos (incluye "mi historia") ---------- */
+.er-conectamos { border-bottom: 1px solid var(--tinta); }
+.er-conectamos__cabecera { padding: 32px 40px; border-bottom: 1px solid var(--tinta); }
+.er-conectamos__cabecera h2 { margin: 0; font-size: 44px; font-weight: 500; }
+.er-conectamos__cuerpo { display: flex; flex-wrap: wrap; }
+.er-conectamos__bio {
 	flex: 1 1 420px;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
 	gap: 22px;
-	padding: 72px;
-	border-left: 1px solid var(--tinta);
+	padding: 56px;
 }
-.er-historia__texto h2 { margin: 0; font-size: 64px; font-weight: 500; line-height: 1; }
-.er-historia__texto h2 em { font-weight: 400; }
+.er-conectamos__bio h2 { margin: 0; font-size: 56px; font-weight: 500; line-height: 1; }
+.er-conectamos__bio h2 em { font-weight: 400; }
 .er-historia__cuerpo { font-size: 17px; line-height: 1.7; font-weight: 300; }
 .er-historia__cuerpo p:first-child { margin-top: 0; }
-
-/* ---------- Conectamos ---------- */
-.er-conectamos { border-bottom: 1px solid var(--tinta); }
-.er-conectamos__cabecera { padding: 32px 40px; border-bottom: 1px solid var(--tinta); }
-.er-conectamos__cabecera h2 { margin: 0; font-size: 44px; font-weight: 500; }
-.er-conectamos__cuerpo { display: flex; flex-wrap: wrap; }
-.er-conectamos__form { flex: 1 1 420px; display: flex; flex-direction: column; gap: 22px; padding: 56px; }
-.er-conectamos__form-fila { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 24px; }
-.er-conectamos__form label { display: flex; flex-direction: column; gap: 2px; }
 .fl { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-style: italic; color: var(--tinta); }
 .ul {
 	font: inherit;
@@ -282,7 +274,6 @@ img { max-width: 100%; display: block; }
 	color: var(--tinta);
 }
 textarea.ul { min-height: 130px; padding-top: 8px; resize: none; }
-.er-conectamos__consentimiento { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
 .er-conectamos__club {
 	flex: 1 1 420px;
 	display: flex;
@@ -317,7 +308,6 @@ textarea.ul { min-height: 130px; padding-top: 8px; resize: none; }
 .er-footer__columnas {
 	display: flex;
 	flex-wrap: wrap;
-	border-top: 1px solid var(--tinta);
 	border-bottom: 1px solid var(--tinta);
 	margin: 0 40px;
 }
@@ -366,11 +356,8 @@ textarea.ul { min-height: 130px; padding-top: 8px; resize: none; }
 	.er-libro { border-left: 0; border-top: 1px solid var(--tinta); }
 	.er-libro:first-child { border-top: 0; }
 
-	.er-historia__foto { min-height: 0; aspect-ratio: 4/5; width: 100%; }
-	.er-historia__texto { padding: 40px 24px; border-left: 0; border-top: 1px solid var(--tinta); }
-	.er-historia__texto h2 { font-size: 40px; }
-
-	.er-conectamos__form { padding: 40px 24px; }
+	.er-conectamos__bio { padding: 40px 24px; }
+	.er-conectamos__bio h2 { font-size: 40px; }
 	.er-conectamos__club { padding: 32px 24px; border-left: 0; border-top: 1px solid var(--tinta); }
 
 	.er-footer__col { border-top: 1px solid var(--tinta); }
