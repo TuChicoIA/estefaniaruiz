@@ -85,49 +85,24 @@ img { max-width: 100%; display: block; }
 }
 .er-menu-toggle { display: none; width: 44px; height: 44px; border: 0; background: none; align-items: center; justify-content: center; }
 
-/* ---------- Hero ---------- */
-.er-hero {
-	position: relative;
-	min-height: 780px;
-	display: flex;
-	flex-direction: column;
-	justify-content: flex-end;
-	align-items: center;
-	padding: 0 80px 72px;
-	text-align: center;
-	border-bottom: 1px solid var(--tinta);
-	overflow: hidden;
-	background: var(--bg);
-}
-.er-hero__retrato {
-	position: absolute;
-	left: 50%;
-	top: 40px;
-	transform: translate(-50%, 0) rotate(5deg);
-	width: 480px;
-	height: 620px;
-	object-fit: cover;
-	object-position: 50% 18%;
-}
-.er-hero__contenido { position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px; }
-.er-hero__etiqueta { background: var(--arena); padding: 4px 12px; }
-.er-hero__titulo {
-	margin: 0;
-	font-size: 150px;
-	font-weight: 500;
-	line-height: .9;
-	letter-spacing: -.01em;
-}
-.er-hero__titulo em { font-weight: 400; }
-.er-hero__texto {
-	margin: 0;
-	max-width: 700px;
-	font-size: 18px;
-	line-height: 1.6;
-	font-weight: 300;
-	background: rgba(247, 243, 237, .88);
-	padding: 8px 16px;
-}
+/* ---------- Hero (scroll animado) ---------- */
+.er-hero-scroll { border-bottom: 1px solid var(--tinta); background: var(--bg); }
+.er-hero-scroll__track { height: 340vh; position: relative; }
+.er-hero-scroll__pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.er-hero-scroll__stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; }
+.er-hero-scroll .w,
+.er-hero-scroll .ph,
+.er-hero-scroll .tx { position: absolute; left: 0; top: 0; will-change: transform, opacity; }
+.er-hero-scroll .w { width: 1920px; height: 1080px; }
+.er-hero-scroll .sv { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+.er-hero-scroll .sand { fill: var(--verde); }
+.er-hero-scroll .photo { position: absolute; left: 0; top: 0; width: 1708px; max-width: none; height: 2560px; transform-origin: 0 0; transform: translate(1217.69px, 132.26px) rotate(4.06deg) scale(.3); display: block; }
+.er-hero-scroll h1 { position: absolute; left: 272px; top: 350px; margin: 0; font: italic 500 150px/1 'Cormorant Garamond', Georgia, serif; white-space: nowrap; transform: translateY(-50%); letter-spacing: -.01em; }
+.er-hero-scroll h1 span { display: inline-block; will-change: transform, opacity; }
+.er-hero-scroll .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.er-hero-scroll .para { left: 200px; top: 545px; width: 700px; margin: 0; font-size: 26px; line-height: 1.55; font-weight: 300; }
+.er-hero-scroll .btn { left: 202px; top: 732px; display: inline-flex; align-items: center; justify-content: center; width: 250px; height: 66px; border-radius: 999px; background: var(--rosa); border: 1px solid var(--tinta); color: var(--tinta); text-decoration: none; font-size: 17px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; }
+.er-hero-scroll__hint { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; }
 
 /* ---------- Fila Netflix ---------- */
 .er-netflix {
@@ -142,8 +117,8 @@ img { max-width: 100%; display: block; }
 .er-netflix__hueco {
 	position: absolute;
 	inset: 0;
-	-webkit-mask: url(../img/hueco.png) center / 100% 100% no-repeat;
-	mask: url(../img/hueco.png) center / 100% 100% no-repeat;
+	-webkit-mask: url(assets/img/hueco.png) center / 100% 100% no-repeat;
+	mask: url(assets/img/hueco.png) center / 100% 100% no-repeat;
 }
 .er-netflix__hueco img {
 	position: absolute;
@@ -354,10 +329,7 @@ textarea.ul { min-height: 130px; padding-top: 8px; resize: none; }
 	.er-header__nav { display: none; }
 	.er-menu-toggle { display: flex; }
 
-	.er-hero { min-height: 640px; padding: 48px 24px 56px; }
-	.er-hero__retrato { position: static; transform: none; width: 100%; max-width: 320px; height: auto; aspect-ratio: 3/4; margin-bottom: 24px; }
-	.er-hero__titulo { font-size: 48px; }
-	.er-hero__texto { font-size: 16px; }
+	/* Hero: composición móvil pendiente (ver traspaso); de momento se reescala igual que en escritorio. */
 
 	.er-netflix { grid-template-columns: 1fr; }
 	.er-netflix__texto { padding: 32px 24px; }

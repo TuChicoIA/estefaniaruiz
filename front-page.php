@@ -1,15 +1,7 @@
 <?php if (!defined('ABSPATH')) { exit; } ?>
 <?php get_header(); ?>
 
-<section id="hero" class="er-hero">
-    <img class="er-hero__retrato" src="<?php echo esc_url(get_theme_file_uri('assets/img/hero-retrato.jpg')); ?>" alt="Estefanía Ruiz">
-    <div class="er-hero__contenido">
-        <div class="lbl er-hero__etiqueta">Mostradora de Historias</div>
-        <h1 class="serif er-hero__titulo">Estefanía <em>Ruiz</em></h1>
-        <p class="er-hero__texto">Autora del bestseller <em>Los secretos de la cortesana</em>, cuya adaptación estará disponible muy pronto en Netflix, y de sus secuelas <em>Los secretos de las nereidas</em> y <em>Los secretos de los Monteros</em>, disponible próximamente.</p>
-        <a class="btn" href="#libros">Mis libros</a>
-    </div>
-</section>
+<?php get_template_part('template-parts/hero-scroll'); ?>
 
 <section class="er-netflix">
     <div class="er-netflix__media">
