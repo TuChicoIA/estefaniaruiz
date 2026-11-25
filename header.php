@@ -7,3 +7,23 @@
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
+
+<header class="er-header">
+    <a class="er-header__logo" href="<?php echo esc_url(home_url('/')); ?>">
+        <img src="<?php echo esc_url(get_theme_file_uri('assets/img/logo.png')); ?>" alt="Estefanía Ruiz">
+    </a>
+    <nav class="er-header__nav" aria-label="Navegación principal">
+        <a class="er-cell" href="#libros">Mis libros</a>
+        <a class="er-cell" href="#conectamos">Contacto</a>
+        <span class="er-cell" style="gap:10px">
+            <a href="#" aria-label="Español">ES</a>·<a href="#" aria-label="English">EN</a>·<a href="#" aria-label="Français">FR</a>
+        </span>
+        <a class="er-cell" href="#" aria-label="Carrito">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#422B23" stroke-width="1.5" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"></path><circle cx="9" cy="19" r="1.4"></circle><circle cx="17" cy="19" r="1.4"></circle></svg>
+            <span>0</span>
+        </a>
+    </nav>
+    <button class="er-menu-toggle" type="button" aria-label="Menú">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#422B23" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+    </button>
+</header>

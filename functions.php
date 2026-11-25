@@ -12,6 +12,8 @@ function estefania_ruiz_setup() {
 add_action('after_setup_theme', 'estefania_ruiz_setup');
 
 function estefania_ruiz_assets() {
-    wp_enqueue_style('estefania-ruiz-style', get_stylesheet_uri(), [], wp_get_theme()->get('Version'));
+    wp_enqueue_style('estefania-ruiz-fonts', 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap', [], null);
+    wp_enqueue_style('estefania-ruiz-style', get_stylesheet_uri(), ['estefania-ruiz-fonts'], wp_get_theme()->get('Version'));
+    wp_enqueue_script('estefania-ruiz-home', get_theme_file_uri('assets/js/home.js'), [], wp_get_theme()->get('Version'), true);
 }
 add_action('wp_enqueue_scripts', 'estefania_ruiz_assets');
