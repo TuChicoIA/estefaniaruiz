@@ -14,7 +14,8 @@ Text Domain: estefania-ruiz
 	--arena: #F7F3ED;
 	--rosa: #DBA1A2;
 	--verde: #C2C6B9;
-	--bg: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .26 0 0 0 0 .17 0 0 0 0 .14 .25 0 0 0 -.05'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>") 0 0/300px 300px, var(--arena);
+	--ruido: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .26 0 0 0 0 .17 0 0 0 0 .14 .25 0 0 0 -.05'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>") 0 0/300px 300px;
+	--bg: var(--ruido), var(--arena);
 }
 
 * { box-sizing: border-box; }
@@ -320,7 +321,10 @@ textarea.ul { min-height: 130px; padding-top: 8px; resize: none; }
 .er-stamp__legal a { color: inherit; }
 
 /* ---------- Pie ---------- */
-.er-footer { background: var(--bg); color: var(--tinta); }
+.er-footer {
+	background: var(--ruido), repeating-linear-gradient(90deg, var(--arena) 0px 18px, #f0d8d6 18px 36px);
+	color: var(--tinta);
+}
 .er-footer__columnas {
 	display: flex;
 	flex-wrap: wrap;
