@@ -30,6 +30,8 @@
     </div>
 </footer>
 
+<?php get_template_part('template-parts/colibri-cursor'); ?>
+
 <?php wp_footer(); ?>
 </body>
 </html>
