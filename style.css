@@ -60,6 +60,9 @@ img { max-width: 100%; display: block; }
 
 /* ---------- Cabecera ---------- */
 .er-header {
+	position: sticky;
+	top: 0;
+	z-index: 100;
 	display: flex;
 	align-items: stretch;
 	justify-content: space-between;
@@ -105,7 +108,7 @@ img { max-width: 100%; display: block; }
 
 /* ---------- Hero (scroll animado) ---------- */
 .er-hero-scroll { border-bottom: 1px solid var(--tinta); background: var(--bg); }
-.er-hero-scroll__track { height: 340vh; position: relative; }
+.er-hero-scroll__track { height: 190vh; position: relative; }
 .er-hero-scroll__pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 .er-hero-scroll__stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; }
 .er-hero-scroll .w,

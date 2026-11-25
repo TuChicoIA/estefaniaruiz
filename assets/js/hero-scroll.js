@@ -10,7 +10,6 @@
 	var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	var c = function (v) { return Math.max(0, Math.min(1, v)); };
 	var out = function (t) { return 1 - Math.pow(1 - t, 3); };
-	var inn = function (t) { return t * t * t; };
 
 	function fit() {
 		var sc = Math.min(innerWidth / 1920, innerHeight / 1080);
@@ -27,8 +26,8 @@
 	function draw() {
 		var r = track.getBoundingClientRect();
 		var p = reduce ? 0.7 : c(-r.top / (r.height - innerHeight));
-		var q = c((p - 0.84) / 0.16);
-		var ex = inn(q);
+		var q = c((p - 0.58) / 0.42);
+		var ex = out(q);
 		els.forEach(function (o) {
 			var a = o.a;
 			var t = c((p - a.s) / (a.e - a.s));
