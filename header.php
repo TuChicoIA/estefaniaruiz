@@ -15,9 +15,16 @@
     <nav class="er-header__nav" aria-label="Navegación principal">
         <a class="er-cell" href="#libros">Mis libros</a>
         <a class="er-cell" href="#conectamos">Contacto</a>
-        <span class="er-cell" style="gap:10px">
-            <a href="#" aria-label="Español">ES</a>·<a href="#" aria-label="English">EN</a>·<a href="#" aria-label="Français">FR</a>
-        </span>
+        <details class="er-cell er-lang">
+            <summary aria-label="Idioma: Español, desplegar más opciones">
+                ES
+                <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="#422B23" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="er-lang__opciones">
+                <a href="#" aria-label="English">EN</a>
+                <a href="#" aria-label="Français">FR</a>
+            </div>
+        </details>
         <a class="er-cell" href="#" aria-label="Carrito">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#422B23" stroke-width="1.5" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"></path><circle cx="9" cy="19" r="1.4"></circle><circle cx="17" cy="19" r="1.4"></circle></svg>
             <span>0</span>
