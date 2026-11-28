@@ -4,27 +4,42 @@
 <?php get_template_part('template-parts/hero-scroll'); ?>
 
 <section class="er-netflix">
-    <div class="er-netflix__media">
+    <div class="er-netflix__media er-reveal">
         <div class="er-netflix__marco">
             <div class="er-netflix__hueco">
-                <img src="<?php echo esc_url(get_theme_file_uri('assets/img/netflix-fotograma.png')); ?>" alt="Fotograma de la serie">
+                <div class="er-netflix__video" data-youtube-id="-SwLA7zjSyw">
+                    <div class="er-netflix__player"></div>
+                    <button class="er-netflix__play" type="button" aria-label="Reproducir vídeo">
+                        <img class="er-netflix__poster" src="<?php echo esc_url(get_theme_file_uri('assets/img/secretos-cortesana.webp')); ?>" alt="Fotograma de la serie">
+                        <span class="er-netflix__playicon-bg" aria-hidden="true"></span>
+                        <span class="er-netflix__playicon" aria-hidden="true"></span>
+                    </button>
+                </div>
             </div>
-            <img class="er-netflix__relieve" src="<?php echo esc_url(get_theme_file_uri('assets/img/relieve.png')); ?>" alt="" aria-hidden="true">
+            <img class="er-netflix__relieve" src="<?php echo esc_url(get_theme_file_uri('assets/img/abertura2.png')); ?>" alt="" aria-hidden="true">
+            <img class="er-netflix__relieve" src="<?php echo esc_url(get_theme_file_uri('assets/img/relieve2.png')); ?>" alt="" aria-hidden="true">
         </div>
     </div>
-    <div class="er-netflix__texto">
+    <div class="er-netflix__texto er-reveal er-reveal--d1">
         <div class="lbl">Próximamente en Netflix</div>
         <div class="serif er-netflix__fecha">La serie de <em>Los secretos de la cortesana</em> llega el <em>22 de enero de 2027</em></div>
+        <p class="er-netflix__parrafo">En menos de tres meses desde su publicación, el éxito de Estefanía Ruiz fue adquirido por Netflix para dar vida a la historia de Julia y Gonzalo en Palacio, de la mano de Z Studio, responsable también de series como <em>Élite</em>, <em>3 metros sobre el cielo</em> y <em>La vida breve</em>.</p>
         <a class="btn" href="#">Ver tráiler</a>
     </div>
 </section>
 
 <section id="libros">
-    <div class="er-libros__cabecera">
-        <h2 class="serif">Consigue mis libros con dedicatoria personalizada</h2>
-        <a href="#" class="lbl">Ver todos</a>
+    <div class="er-libros__cabecera er-marquee er-reveal">
+        <div class="er-marquee__track">
+            <?php for ($i = 0; $i < 6; $i++) : ?>
+            <span class="er-marquee__item">
+                <span class="serif">Consigue mis libros con dedicatoria personalizada</span>
+                <a href="#" class="lbl">Ir a tienda</a>
+            </span>
+            <?php endfor; ?>
+        </div>
     </div>
-    <div class="er-libros__grid">
+    <div class="er-libros__grid er-reveal-stagger">
         <?php
         /* Catálogo temporal: pasará a WC_Product_Query en cuanto existan los productos de WooCommerce. */
         $er_libros = [
@@ -79,36 +94,59 @@
 <section class="er-testimonios" aria-roledescription="carrusel" aria-label="Testimonios">
     <?php
     $er_testimonios = [
-        ['cita' => 'Es un placer para mí invitaros a entrar a otra época con los mismos secretos y cuartos rojos.', 'autor' => 'Rayden'],
-        ['cita' => 'Magnética. Mágica. Cautivadora. Sensual. Culta. Intensa. Divertida. Arrolladora. Romántica. Poderosa. Soñadora. Adictiva. Valiente. Apasionante. Parecería que estoy describiendo esta obra, que también, pero me estoy refiriendo a su autora. Estefanía es brillante y en este libro podemos encontrar toda su luz.', 'autor' => 'Cristina Pedroche'],
-        ['cita' => 'Estefanía logra con éxito en este libro abrirnos las puertas a sus fantasías y a su mundo interior. Y nos ayuda a viajar a través del tiempo a una época donde la sexualidad de la mujer estaba completamente oprimida.', 'autor' => 'Lucía Rivera'],
+        ['cita' => 'Es un placer para mí invitaros a entrar a otra época con los mismos secretos y cuartos rojos.', 'autor' => 'Rayden', 'lugar' => ''],
+        ['cita' => 'Magnética. Mágica. Cautivadora. Sensual. Culta. Intensa. Divertida. Arrolladora. Romántica. Poderosa. Soñadora. Adictiva. Valiente. Apasionante. Parecería que estoy describiendo esta obra, que también, pero me estoy refiriendo a su autora. Estefanía es brillante y en este libro podemos encontrar toda su luz.', 'autor' => 'Cristina Pedroche', 'lugar' => ''],
+        ['cita' => 'Estefanía logra con éxito en este libro abrirnos las puertas a sus fantasías y a su mundo interior. Y nos ayuda a viajar a través del tiempo a una época donde la sexualidad de la mujer estaba completamente oprimida.', 'autor' => 'Lucía Rivera', 'lugar' => ''],
+        /* Cards provisionales: ocupan el espacio hasta tener mas testimonios reales. */
+        ['cita' => '[Testimonio pendiente]', 'autor' => '[Nombre]', 'lugar' => '[Ciudad]'],
+        ['cita' => '[Testimonio pendiente]', 'autor' => '[Nombre]', 'lugar' => '[Ciudad]'],
+        ['cita' => '[Testimonio pendiente]', 'autor' => '[Nombre]', 'lugar' => '[Ciudad]'],
+        ['cita' => '[Testimonio pendiente]', 'autor' => '[Nombre]', 'lugar' => '[Ciudad]'],
     ];
     ?>
-    <div class="er-testimonios__ornamento er-testimonios__ornamento--arriba" aria-hidden="true"></div>
-    <div class="er-testimonios__carrusel" data-er-carrusel>
+    <div class="er-testimonios__fondo" aria-hidden="true">
+        <img class="er-arbol er-arbol--testimonios" src="<?php echo esc_url(get_theme_file_uri('assets/img/testimonios-arbol.svg')); ?>" alt="">
+    </div>
+    <div class="er-testimonios__viewport er-reveal">
+        <div class="er-testimonios__track" data-er-carrusel>
+            <?php foreach (array_merge($er_testimonios, $er_testimonios) as $i => $t) : ?>
+            <article class="er-testimonios__card"<?php echo $i >= count($er_testimonios) ? ' aria-hidden="true"' : ''; ?>>
+                <blockquote><?php echo esc_html($t['cita']); ?></blockquote>
+                <div class="er-testimonios__quien">
+                    <span class="er-testimonios__avatar" aria-hidden="true"><?php echo esc_html(mb_strtoupper(mb_substr($t['autor'], 0, 1))); ?></span>
+                    <span>
+                        <span class="er-testimonios__nombre"><?php echo esc_html($t['autor']); ?></span>
+                        <span class="er-testimonios__lugar"><?php echo esc_html($t['lugar']); ?></span>
+                    </span>
+                </div>
+            </article>
+            <?php endforeach; ?>
+        </div>
+    </div>
+    <div class="er-testimonios__dots" role="group" aria-label="Pausar o reanudar los testimonios">
         <?php foreach ($er_testimonios as $i => $t) : ?>
-        <figure class="er-testimonios__slide<?php echo $i === 0 ? ' is-active' : ''; ?>">
-            <blockquote class="serif"><?php echo esc_html($t['cita']); ?></blockquote>
-            <figcaption class="lbl"><?php echo esc_html($t['autor']); ?></figcaption>
-        </figure>
+        <button type="button" aria-label="Pausar o reanudar los testimonios"></button>
         <?php endforeach; ?>
     </div>
-    <div class="er-testimonios__dots" role="tablist" aria-label="Elegir testimonio">
-        <?php foreach ($er_testimonios as $i => $t) : ?>
-        <button type="button" class="<?php echo $i === 0 ? 'is-active' : ''; ?>" aria-label="Testimonio de <?php echo esc_attr($t['autor']); ?>"></button>
-        <?php endforeach; ?>
-    </div>
-    <div class="er-testimonios__ornamento er-testimonios__ornamento--abajo" aria-hidden="true"></div>
 </section>
 
 <section id="conectamos" class="er-conectamos">
     <div class="er-conectamos__cabecera">
-        <h2 class="serif">Y si todo esto te sabe a poco</h2>
+        <h2 class="serif">Más allá de la corte...</h2>
     </div>
-    <div class="er-conectamos__cuerpo">
+    <div class="er-conectamos__cuerpo" data-er-reveal>
+        <div class="er-historia__flotantes" aria-hidden="true">
+            <img class="er-flot er-flot--foto" src="<?php echo esc_url(get_theme_file_uri('assets/img/historia-foto.webp')); ?>" alt="">
+            <img class="er-flot er-flot--piedra-verde" src="<?php echo esc_url(get_theme_file_uri('assets/img/piedra-verde.png')); ?>" alt="">
+            <img class="er-flot er-flot--piedra-morada" src="<?php echo esc_url(get_theme_file_uri('assets/img/piedra-morada.png')); ?>" alt="">
+            <img class="er-flot er-flot--piedra-amarilla" src="<?php echo esc_url(get_theme_file_uri('assets/img/piedra-amarilla.png')); ?>" alt="">
+            <img class="er-flot er-flot--carta" src="<?php echo esc_url(get_theme_file_uri('assets/img/historia-carta.png')); ?>" alt="">
+            <img class="er-flot er-flot--sobre" src="<?php echo esc_url(get_theme_file_uri('assets/img/historia-sobre.png')); ?>" alt="">
+        </div>
         <div class="er-conectamos__bio">
             <div class="lbl">Sobre mí</div>
-            <h2 class="serif">Mi <em>historia</em></h2>
+            <div class="er-conectamos__bio-titulo" role="img" aria-label="Mi historia"></div>
+            <div class="er-historia__luna" aria-hidden="true"><span></span></div>
             <div class="er-historia__cuerpo">
                 <p>Me llamo Estefanía Ruiz, nací en Almería y me considero una persona rara en una sociedad donde todos se creen especiales. Amo la historia, la fotografía analógica, las piedras naturales y creo en el poder de las energías y la luna llena. Me fascinan las conexiones instantáneas, el erotismo, las mentes brillantes y las pelis basadas en hechos reales de Antena 3. Escribo cartas que nunca envío, aunque ahora tengo un Club de Cartas y mando una cada viernes.</p>
                 <p>Estudié Derecho y Administración de Empresas, e hice un máster en Marketing, pero mi verdadera pasión siempre fue escribir de madrugada. Gracias a Penguin Random House y Suma de Letras, mi primera novela, <em>Los secretos de la cortesana</em>, se convirtió en un bestseller, cumpliendo el sueño de infancia que tuve paseando por la librería Picasso. Y ahora Netflix ha comprado los derechos para convertirla en serie: Julia y Gonzalo cobrarán vida en pantalla.</p>

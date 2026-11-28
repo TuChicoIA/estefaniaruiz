@@ -10,7 +10,7 @@
             </div>
         </div>
         <div class="er-footer__col er-footer__col--logo">
-            <img src="<?php echo esc_url(get_theme_file_uri('assets/img/logo.png')); ?>" alt="Estefanía Ruiz">
+            <img src="<?php echo esc_url(get_theme_file_uri('assets/img/ovalo-estef.png')); ?>" alt="Estefanía Ruiz">
         </div>
         <div class="er-footer__col">
             <div class="lbl">Sígueme</div>

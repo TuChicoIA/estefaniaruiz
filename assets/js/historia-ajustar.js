@@ -1,0 +1,268 @@
+/* Herramienta temporal de ajuste visual para los elementos flotantes posicionados a mano
+   ("Mi historia" y el árbol de fondo de testimonios). Se activa solo con ?er-ajustar en la
+   URL. Arrastra para mover; usa los botones del panel (o las flechas / "," "." / "[" "]" con
+   un elemento seleccionado) para tamaño, rotación y orden de capas (adelante/atrás).
+
+   Importante: nunca se mide con getBoundingClientRect() sobre estos elementos, porque están
+   rotados (--r) y esa medida devuelve la caja englobante rotada (más grande que el ancho
+   real), no el ancho/posición CSS real. Para eso se usan offsetLeft/offsetTop/offsetWidth,
+   que reflejan el box CSS sin el efecto del transform.
+
+   Cada grupo define un "wrap" (contenedor position:relative/absolute que sirve de base para
+   los porcentajes) y, si aplica, un "reveal" (elemento al que hay que añadirle is-in para que
+   los elementos con scroll-reveal se vean mientras se ajustan). */
+(function () {
+	if (window.location.search.indexOf('er-ajustar') === -1) return;
+
+	var GRUPOS = [
+		{ reveal: '.er-conectamos__cuerpo', wrap: '.er-historia__flotantes' },
+		{ reveal: null, wrap: '.er-testimonios__fondo' }
+	];
+
+	var items = [];
+	var wrapOf = new Map();
+	var rot = new Map();
+	var z = new Map();
+
+	GRUPOS.forEach(function (g) {
+		var wrap = document.querySelector(g.wrap);
+		if (!wrap) return;
+		if (g.reveal) {
+			var reveal = document.querySelector(g.reveal);
+			if (reveal) reveal.classList.add('is-in');
+		}
+		wrap.style.pointerEvents = 'auto';
+		Array.prototype.forEach.call(wrap.children, function (img) {
+			if (img.tagName !== 'IMG') return;
+			items.push(img);
+			wrapOf.set(img, wrap);
+			img.style.pointerEvents = 'auto';
+			img.style.cursor = 'move';
+			img.style.outline = '1px dashed rgba(200,30,30,.65)';
+			var cs = getComputedStyle(img);
+			rot.set(img, parseFloat(cs.getPropertyValue('--r')) || 0);
+			var zi = parseInt(cs.zIndex, 10);
+			z.set(img, isNaN(zi) ? 0 : zi);
+		});
+	});
+
+	if (!items.length) return;
+
+	function cls(img) {
+		return Array.prototype.find.call(img.classList, function (c) { return c.indexOf('--') !== -1; });
+	}
+
+	// ---- medidas (inmunes a la rotación: offset*, no getBoundingClientRect) ----
+	function widthPct(img) { var w = wrapOf.get(img); return img.offsetWidth / w.clientWidth * 100; }
+	function leftPct(img) { var w = wrapOf.get(img); return img.offsetLeft / w.clientWidth * 100; }
+	function topPct(img) { var w = wrapOf.get(img); return img.offsetTop / w.clientHeight * 100; }
+
+	// ---- HUD ----
+	var hud = document.createElement('div');
+	hud.style.cssText = 'position:fixed;top:8px;right:8px;z-index:99999;background:#1c1c1c;color:#eee;' +
+		'font:11px/1.5 monospace;padding:10px 12px;width:300px;max-height:90vh;overflow:auto;' +
+		'border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,.4)';
+
+	var selLabel = document.createElement('div');
+	selLabel.style.cssText = 'margin-bottom:2px;font-weight:bold;color:#9ad;';
+	var selStats = document.createElement('div');
+	selStats.style.cssText = 'margin-bottom:6px;color:#bbb;';
+
+	function mkBtn(label) {
+		var b = document.createElement('button');
+		b.textContent = label;
+		b.style.cssText = 'font:12px/1 monospace;padding:6px 8px;cursor:pointer;margin:2px 3px 2px 0;';
+		return b;
+	}
+
+	var selectRow = document.createElement('select');
+	selectRow.style.cssText = 'width:100%;margin-bottom:8px;font:12px/1.4 monospace;padding:4px;';
+	items.forEach(function (img, n) {
+		var opt = document.createElement('option');
+		opt.value = n;
+		opt.textContent = cls(img);
+		selectRow.appendChild(opt);
+	});
+	selectRow.addEventListener('change', function () { select(items[parseInt(selectRow.value, 10)]); });
+
+	var row1 = document.createElement('div');
+	var btnMinus = mkBtn('− tamaño');
+	var btnPlus = mkBtn('+ tamaño');
+	row1.appendChild(btnMinus);
+	row1.appendChild(btnPlus);
+
+	var row2 = document.createElement('div');
+	var btnRotL = mkBtn('⟲ rotar');
+	var btnRotR = mkBtn('rotar ⟳');
+	row2.appendChild(btnRotL);
+	row2.appendChild(btnRotR);
+
+	var row3 = document.createElement('div');
+	var btnBack = mkBtn('⬇ atrás');
+	var btnFront = mkBtn('adelante ⬆');
+	row3.appendChild(btnBack);
+	row3.appendChild(btnFront);
+
+	var hint = document.createElement('div');
+	hint.style.cssText = 'margin-top:8px;color:#999;';
+	hint.textContent = 'Si "Copiar" no funciona: haz clic en el texto (se selecciona solo) y Ctrl+C.';
+
+	var pre = document.createElement('textarea');
+	pre.readOnly = true;
+	pre.style.cssText = 'margin:10px 0 8px;width:100%;height:150px;white-space:pre;border-top:1px solid #444;' +
+		'padding-top:8px;background:transparent;color:#eee;font:11px/1.5 monospace;border:0;border-top:1px solid #444;resize:vertical;';
+	pre.addEventListener('click', function () { pre.select(); });
+	pre.addEventListener('focus', function () { pre.select(); });
+
+	var btnCopy = mkBtn('Copiar CSS');
+	btnCopy.addEventListener('click', function () {
+		pre.select();
+		var ok = false;
+		try { ok = document.execCommand('copy'); } catch (e) {}
+		if (!ok && navigator.clipboard) {
+			navigator.clipboard.writeText(pre.value).then(function () {
+				btnCopy.textContent = 'Copiado ✓';
+				setTimeout(function () { btnCopy.textContent = 'Copiar CSS'; }, 1200);
+			}).catch(function () {
+				btnCopy.textContent = 'No se pudo, selecciona y Ctrl+C';
+				setTimeout(function () { btnCopy.textContent = 'Copiar CSS'; }, 2000);
+			});
+			return;
+		}
+		btnCopy.textContent = ok ? 'Copiado ✓' : 'Selecciona y Ctrl+C';
+		setTimeout(function () { btnCopy.textContent = 'Copiar CSS'; }, 1500);
+	});
+
+	hud.appendChild(selLabel);
+	hud.appendChild(selStats);
+	hud.appendChild(selectRow);
+	hud.appendChild(row1);
+	hud.appendChild(row2);
+	hud.appendChild(row3);
+	hud.appendChild(pre);
+	hud.appendChild(btnCopy);
+	hud.appendChild(hint);
+	document.body.appendChild(hud);
+
+	var selected = null;
+
+	function updateStats() {
+		if (!selected) return;
+		selStats.textContent = 'ancho: ' + widthPct(selected).toFixed(2) + '%  ·  rot: ' +
+			(rot.get(selected) || 0).toFixed(1) + '°  ·  z: ' + z.get(selected);
+	}
+
+	function select(img) {
+		items.forEach(function (i) { i.style.outlineColor = 'rgba(200,30,30,.65)'; });
+		selected = img;
+		img.style.outlineColor = 'rgba(30,160,30,.9)';
+		selLabel.textContent = cls(img);
+		selectRow.value = items.indexOf(img);
+		updateStats();
+	}
+
+	function setWidthPct(img, pct) {
+		img.style.width = Math.max(1, pct).toFixed(2) + '%';
+	}
+
+	function resize(img, deltaPct) {
+		setWidthPct(img, widthPct(img) + deltaPct);
+		updateStats();
+		render();
+	}
+
+	function rotate(img, deltaDeg) {
+		var r = (rot.get(img) || 0) + deltaDeg;
+		rot.set(img, r);
+		img.style.setProperty('--r', r + 'deg');
+		updateStats();
+		render();
+	}
+
+	function sendZ(img, front) {
+		var vals = Array.prototype.map.call(items, function (i) { return z.get(i); });
+		var target = front ? Math.max.apply(null, vals) + 1 : Math.min.apply(null, vals) - 1;
+		z.set(img, target);
+		img.style.zIndex = target;
+		updateStats();
+		render();
+	}
+
+	btnMinus.addEventListener('click', function () { if (selected) resize(selected, -2); });
+	btnPlus.addEventListener('click', function () { if (selected) resize(selected, 2); });
+	btnRotL.addEventListener('click', function () { if (selected) rotate(selected, -3); });
+	btnRotR.addEventListener('click', function () { if (selected) rotate(selected, 3); });
+	btnBack.addEventListener('click', function () { if (selected) sendZ(selected, false); });
+	btnFront.addEventListener('click', function () { if (selected) sendZ(selected, true); });
+
+	function render() {
+		var lastWrap = null;
+		var lines = [];
+		items.forEach(function (img) {
+			var w = wrapOf.get(img);
+			if (w !== lastWrap) {
+				lines.push('/* ' + (w.className || w.tagName) + ' */');
+				lastWrap = w;
+			}
+			lines.push('.' + cls(img) + ' { left: ' + leftPct(img).toFixed(2) + '%; top: ' + topPct(img).toFixed(2) +
+				'%; width: ' + widthPct(img).toFixed(2) + '%; --r: ' + (rot.get(img) || 0).toFixed(1) +
+				'deg; z-index: ' + z.get(img) + '; }');
+		});
+		pre.value = lines.join('\n');
+	}
+
+	items.forEach(function (img) {
+		img.addEventListener('mousedown', function (startEv) {
+			startEv.preventDefault();
+			select(img);
+			var wrap = wrapOf.get(img);
+			var cRect = wrap.getBoundingClientRect();
+			var startLeftPct = leftPct(img);
+			var startTopPct = topPct(img);
+			var startX = startEv.clientX, startY = startEv.clientY;
+			img.style.bottom = '';
+
+			function onMove(ev) {
+				var dxPct = (ev.clientX - startX) / cRect.width * 100;
+				var dyPct = (ev.clientY - startY) / cRect.height * 100;
+				img.style.left = (startLeftPct + dxPct).toFixed(2) + '%';
+				img.style.top = (startTopPct + dyPct).toFixed(2) + '%';
+				render();
+			}
+			function onUp() {
+				document.removeEventListener('mousemove', onMove);
+				document.removeEventListener('mouseup', onUp);
+			}
+			document.addEventListener('mousemove', onMove);
+			document.addEventListener('mouseup', onUp);
+		});
+	});
+
+	document.addEventListener('keydown', function (ev) {
+		if (!selected) return;
+		var step = ev.shiftKey ? 1 : .1;
+		if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight' || ev.key === 'ArrowUp' || ev.key === 'ArrowDown') {
+			ev.preventDefault();
+			var lp = leftPct(selected), tp = topPct(selected);
+			if (ev.key === 'ArrowLeft') lp -= step;
+			if (ev.key === 'ArrowRight') lp += step;
+			if (ev.key === 'ArrowUp') tp -= step;
+			if (ev.key === 'ArrowDown') tp += step;
+			selected.style.bottom = '';
+			selected.style.left = lp.toFixed(2) + '%';
+			selected.style.top = tp.toFixed(2) + '%';
+			render();
+		} else if (ev.key === ',') {
+			resize(selected, -step * 2);
+		} else if (ev.key === '.') {
+			resize(selected, step * 2);
+		} else if (ev.key === '[') {
+			rotate(selected, ev.shiftKey ? -5 : -1);
+		} else if (ev.key === ']') {
+			rotate(selected, ev.shiftKey ? 5 : 1);
+		}
+	});
+
+	select(items[0]);
+	render();
+})();
