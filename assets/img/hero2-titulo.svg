@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1887.27 381.5">
+  <defs>
+    <style>
+      .cls-1 {
+        letter-spacing: -.03em;
+      }
+
+      .cls-2 {
+        letter-spacing: -.06em;
+      }
+
+      .cls-3 {
+        letter-spacing: -.07em;
+      }
+
+      .cls-4 {
+        fill: #f0d8d6;
+        font-family: TimesNewRomanPSMT, 'Times New Roman';
+        font-size: 240px;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <text class="cls-4" transform="translate(0 215.04)"><tspan x="0" y="0">ESTE</tspan><tspan class="cls-3" x="573.28" y="0">F</tspan><tspan x="688.95" y="0">ANÍ</tspan><tspan class="cls-2" x="1115.51" y="0">A</tspan><tspan class="cls-1" x="1275.59" y="0"> </tspan><tspan x="1327.35" y="0">RUIZ</tspan></text>
+  </g>
+</svg>

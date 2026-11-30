@@ -1,7 +1,7 @@
 <?php if (!defined('ABSPATH')) { exit; } ?>
 <?php get_header(); ?>
 
-<?php get_template_part('template-parts/hero-scroll'); ?>
+<?php get_template_part('template-parts/hero-v2'); ?>
 
 <section class="er-netflix">
     <div class="er-netflix__media er-reveal">
