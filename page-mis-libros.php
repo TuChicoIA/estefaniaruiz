@@ -8,14 +8,31 @@ function er_producto_por_slug($slug) {
     return wc_get_product($post->ID);
 }
 
+/* Portadas planas (mismo recurso que la Home) por slug; si no hay, se usa la foto real del producto. */
+$er_portadas_planas = [
+    'los-secretos-de-la-cortesana'       => 'portada-cortesana.jpg',
+    'los-secretos-de-las-nereidas'       => 'portada-nereidas.jpg',
+    'mangata'                            => 'portada-mangata.jpg',
+];
+function er_portada_producto($p, $planas) {
+    $slug = $p->get_slug();
+    if (isset($planas[$slug])) return get_theme_file_uri('assets/img/' . $planas[$slug]);
+    return get_the_post_thumbnail_url($p->get_id(), 'full');
+}
+
 $er_destacado = er_producto_por_slug('los-secretos-de-la-cortesana');
-$er_carrusel_slugs = ['los-secretos-de-las-nereidas', 'mangata', 'pack-bolsillo-cortesana-nereidas'];
+
+$er_carrusel = [
+    ['slug' => 'los-secretos-de-las-nereidas', 'formato' => 'Tapa blanda', 'gancho' => ['La continuación que todas esperaban.', 'El regreso de Julia a Palacio.']],
+    ['slug' => 'mangata', 'formato' => 'Tapa blanda', 'gancho' => ['Un thriller oscuro y muy distinto.', 'Nada es lo que parece.']],
+    ['slug' => 'pack-bolsillo-cortesana-nereidas', 'formato' => 'Bolsillo', 'gancho' => ['Las dos novelas en edición de bolsillo.', 'Para empezar o completar la colección.']],
+];
 ?>
 
 <section class="er-tienda-hero">
     <?php if ($er_destacado) : ?>
     <div class="er-tienda-hero__portada">
-        <img src="<?php echo esc_url(get_the_post_thumbnail_url($er_destacado->get_id(), 'full')); ?>" alt="Portada de <?php echo esc_attr($er_destacado->get_name()); ?>">
+        <img src="<?php echo esc_url(er_portada_producto($er_destacado, $er_portadas_planas)); ?>" alt="Portada de <?php echo esc_attr($er_destacado->get_name()); ?>">
     </div>
     <div class="er-tienda-hero__info">
         <div class="lbl">Lo más vendido</div>
@@ -25,6 +42,7 @@ $er_carrusel_slugs = ['los-secretos-de-las-nereidas', 'mangata', 'pack-bolsillo-
         <a class="btn" href="<?php echo esc_url($er_destacado->add_to_cart_url()); ?>">Añadir al carrito</a>
     </div>
     <?php endif; ?>
+    <a class="er-tienda-hero__scroll" href="#carrusel" aria-label="Seguir bajando">↓</a>
 </section>
 
 <div class="er-libros__cabecera er-marquee er-reveal">
@@ -38,44 +56,61 @@ $er_carrusel_slugs = ['los-secretos-de-las-nereidas', 'mangata', 'pack-bolsillo-
     </div>
 </div>
 
-<section class="er-tienda-carrusel">
+<section class="er-tienda-carrusel" id="carrusel">
+    <button class="er-tienda-carrusel__flecha er-tienda-carrusel__flecha--izq" type="button" aria-label="Anteriores">‹</button>
     <div class="er-tienda-carrusel__track">
-        <?php foreach ($er_carrusel_slugs as $slug) :
-            $p = er_producto_por_slug($slug);
+        <?php foreach ($er_carrusel as $item) :
+            $p = er_producto_por_slug($item['slug']);
             if (!$p) continue;
         ?>
         <article class="er-libro">
-            <img class="er-libro__portada" src="<?php echo esc_url(get_the_post_thumbnail_url($p->get_id(), 'full')); ?>" alt="Portada de <?php echo esc_attr($p->get_name()); ?>">
+            <img class="er-libro__portada" src="<?php echo esc_url(er_portada_producto($p, $er_portadas_planas)); ?>" alt="Portada de <?php echo esc_attr($p->get_name()); ?>">
             <h3 class="serif"><?php echo esc_html($p->get_name()); ?></h3>
-            <div class="er-libro__precio"><?php echo wp_kses_post($p->get_price_html()); ?></div>
+            <div class="er-libro__precio">
+                <span><?php echo wp_kses_post($p->get_price_html()); ?></span>
+                <span><?php echo esc_html($item['formato']); ?></span>
+            </div>
+            <div class="er-libro__gancho">
+                <div><?php echo esc_html($item['gancho'][0]); ?></div>
+                <div><?php echo esc_html($item['gancho'][1]); ?></div>
+            </div>
             <a class="btn" href="<?php echo esc_url($p->add_to_cart_url()); ?>">Añadir al carrito</a>
         </article>
         <?php endforeach; ?>
         <article class="er-libro er-libro--proximamente">
             <img class="er-libro__portada" src="<?php echo esc_url(get_theme_file_uri('assets/img/portada-monteros.jpg')); ?>" alt="Portada de Los secretos de los Monteros">
             <h3 class="serif">Los secretos de los Monteros</h3>
-            <div class="er-libro__precio">Próximamente</div>
+            <div class="er-libro__precio">
+                <span>Próximamente</span>
+                <span>Tapa blanda</span>
+            </div>
+            <div class="er-libro__gancho">
+                <div>La nueva novela de Estefanía Ruiz.</div>
+                <div>Disponible muy pronto.</div>
+            </div>
             <a class="btn btn-verde" href="#">Próximamente</a>
         </article>
     </div>
+    <button class="er-tienda-carrusel__flecha er-tienda-carrusel__flecha--der" type="button" aria-label="Siguientes">›</button>
 </section>
 
 <section class="er-faq">
-    <h2 class="serif">Preguntas frecuentes</h2>
-    <?php
-    $er_faq = [
-        ['p' => '¿Puedo personalizar la dedicatoria del libro?', 'r' => 'Sí, en el carrito puedes añadir el nombre o la frase que quieras y la incluiré escrita a mano en el ejemplar antes de enviarlo.'],
-        ['p' => '¿Cuánto tarda en llegar el pedido?', 'r' => 'El envío a Península suele tardar entre 3 y 5 días laborables desde que se confirma el pago.'],
-        ['p' => '¿Hacéis envíos a Canarias, Baleares o fuera de España?', 'r' => 'Por ahora el envío está disponible solo para la Península.'],
-        ['p' => '¿Puedo devolver un libro si no me convence?', 'r' => 'Sí, dispones de 14 días desde la recepción para solicitar la devolución, según nuestras condiciones de venta.'],
-        ['p' => '¿El pack de bolsillo incluye dedicatoria en ambos libros?', 'r' => 'Sí, puedes pedir dedicatoria personalizada para cada uno de los dos libros del pack.'],
-    ];
-    foreach ($er_faq as $item) : ?>
-    <details class="er-faq__item">
-        <summary><?php echo esc_html($item['p']); ?></summary>
-        <p><?php echo esc_html($item['r']); ?></p>
-    </details>
-    <?php endforeach; ?>
+    <div class="er-faq__cabecera">
+        <h2 class="serif">Preguntas frecuentes</h2>
+        <a class="btn" href="#conectamos">Contacto</a>
+    </div>
+    <div class="er-faq__lista">
+        <?php
+        $er_faq = [
+            ['p' => '¿Puedo personalizar la dedicatoria del libro?', 'r' => 'Sí, en el carrito puedes añadir el nombre o la frase que quieras y la incluiré escrita a mano en el ejemplar antes de enviarlo.'],
+        ];
+        foreach ($er_faq as $item) : ?>
+        <details class="er-faq__item">
+            <summary><?php echo esc_html($item['p']); ?></summary>
+            <p><?php echo esc_html($item['r']); ?></p>
+        </details>
+        <?php endforeach; ?>
+    </div>
 </section>
 
 <?php get_footer(); ?>

@@ -63,3 +63,18 @@
 
 	items.forEach(function (el) { observer.observe(el); });
 })();
+
+(function () {
+	document.querySelectorAll('.er-tienda-carrusel').forEach(function (carrusel) {
+		var track = carrusel.querySelector('.er-tienda-carrusel__track');
+		var izq = carrusel.querySelector('.er-tienda-carrusel__flecha--izq');
+		var der = carrusel.querySelector('.er-tienda-carrusel__flecha--der');
+		if (!track) return;
+		function paso() {
+			var libro = track.querySelector('.er-libro');
+			return libro ? libro.getBoundingClientRect().width : 300;
+		}
+		if (izq) izq.addEventListener('click', function () { track.scrollBy({ left: -paso(), behavior: 'smooth' }); });
+		if (der) der.addEventListener('click', function () { track.scrollBy({ left: paso(), behavior: 'smooth' }); });
+	});
+})();

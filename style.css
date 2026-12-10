@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.5.0
+Version: 0.5.1
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -610,21 +610,45 @@ textarea.ul { min-height: 130px; padding-top: 8px; resize: none; }
 
 /* ---------- Tienda (Mis libros) ---------- */
 .er-tienda-hero {
+	position: relative;
 	display: flex;
-	gap: 48px;
-	align-items: flex-start;
-	padding: 64px 48px;
+	gap: 36px;
+	align-items: center;
+	justify-content: center;
+	height: calc(100vh - 76px - 110px);
+	min-height: 360px;
+	padding: 24px 48px;
+	overflow: hidden;
 	border-bottom: 1px solid var(--tinta);
 }
-.er-tienda-hero__portada { flex: 0 0 320px; }
+.er-tienda-hero__portada { flex: 0 0 200px; }
 .er-tienda-hero__portada img { width: 100%; height: auto; aspect-ratio: 2/3; object-fit: cover; box-shadow: 0 24px 40px -20px rgba(66, 43, 35, .35); }
-.er-tienda-hero__info { max-width: 540px; display: flex; flex-direction: column; gap: 14px; }
-.er-tienda-hero__info h1 { margin: 0; font-size: 44px; line-height: 1.1; }
-.er-tienda-hero__desc { font-size: 17px; line-height: 1.6; font-weight: 300; }
-.er-tienda-hero__precio { font-size: 22px; }
-.er-tienda-hero__info .btn { align-self: flex-start; margin-top: 8px; }
+.er-tienda-hero__info { max-width: 460px; display: flex; flex-direction: column; gap: 10px; }
+.er-tienda-hero__info h1 { margin: 0; font-size: 34px; line-height: 1.1; }
+.er-tienda-hero__desc { font-size: 15px; line-height: 1.5; font-weight: 300; }
+.er-tienda-hero__precio { font-size: 19px; }
+.er-tienda-hero__info .btn { align-self: flex-start; margin-top: 6px; }
+.er-tienda-hero__scroll {
+	position: absolute;
+	right: 32px;
+	bottom: 20px;
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	border: 1px solid var(--tinta);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-decoration: none;
+	color: var(--tinta);
+	animation: er-tienda-scroll-nudge 1.6s ease-in-out infinite;
+}
+@keyframes er-tienda-scroll-nudge {
+	0%, 100% { transform: translateY(0); }
+	50% { transform: translateY(6px); }
+}
 
-.er-tienda-carrusel { border-bottom: 1px solid var(--tinta); }
+.er-tienda-carrusel { position: relative; border-bottom: 1px solid var(--tinta); }
 .er-tienda-carrusel__track {
 	display: flex;
 	gap: 0;
@@ -633,14 +657,33 @@ textarea.ul { min-height: 130px; padding-top: 8px; resize: none; }
 	-webkit-overflow-scrolling: touch;
 }
 .er-tienda-carrusel .er-libro {
-	flex: 0 0 300px;
+	flex: 1 1 0;
+	min-width: 260px;
 	scroll-snap-align: start;
 	grid-template-rows: none;
 	grid-row: auto;
 }
+.er-tienda-carrusel__flecha {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	z-index: 2;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	border: 1px solid var(--tinta);
+	background: var(--arena);
+	font-size: 20px;
+	cursor: pointer;
+}
+.er-tienda-carrusel__flecha--izq { left: 12px; }
+.er-tienda-carrusel__flecha--der { right: 12px; }
 
-.er-faq { max-width: 720px; margin: 0 auto; padding: 64px 24px; }
-.er-faq h2 { margin: 0 0 24px; font-size: 32px; }
+.er-faq { display: flex; gap: 48px; padding: 64px 48px; border-top: 1px solid var(--tinta); }
+.er-faq__cabecera { flex: 0 0 300px; display: flex; flex-direction: column; gap: 18px; }
+.er-faq__cabecera h2 { margin: 0; font-size: 32px; }
+.er-faq__cabecera .btn { align-self: flex-start; }
+.er-faq__lista { flex: 1; max-width: 640px; }
 .er-faq__item { border-top: 1px solid var(--tinta); padding: 18px 0; }
 .er-faq__item:last-child { border-bottom: 1px solid var(--tinta); }
 .er-faq__item summary {
@@ -658,7 +701,9 @@ textarea.ul { min-height: 130px; padding-top: 8px; resize: none; }
 .er-faq__item p { margin: 12px 0 0; font-size: 15px; font-weight: 300; line-height: 1.6; }
 
 @media (max-width: 767px) {
-	.er-tienda-hero { flex-direction: column; padding: 32px 20px; }
+	.er-tienda-hero { flex-direction: column; height: auto; padding: 32px 20px; }
 	.er-tienda-hero__portada { flex-basis: auto; width: 60vw; }
+	.er-tienda-hero__scroll { display: none; }
 	.er-tienda-carrusel .er-libro { flex-basis: 78vw; }
+	.er-faq { flex-direction: column; padding: 32px 20px; }
 }
