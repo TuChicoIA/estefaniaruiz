@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.4.0
+Version: 0.5.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -607,3 +607,58 @@ textarea.ul { min-height: 130px; padding-top: 8px; resize: none; }
 .er-hero2__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
 .er-hero2__parrafo { position: absolute; left: 12vw; top: 25vw; width: min(420px, 38vw); margin: 0; font-size: 17px; line-height: 1.55; font-weight: 300; z-index: 1; }
 .er-hero2__boton { position: absolute; left: 12vw; top: calc(25vw + 11em); z-index: 1; }
+
+/* ---------- Tienda (Mis libros) ---------- */
+.er-tienda-hero {
+	display: flex;
+	gap: 48px;
+	align-items: flex-start;
+	padding: 64px 48px;
+	border-bottom: 1px solid var(--tinta);
+}
+.er-tienda-hero__portada { flex: 0 0 320px; }
+.er-tienda-hero__portada img { width: 100%; height: auto; aspect-ratio: 2/3; object-fit: cover; box-shadow: 0 24px 40px -20px rgba(66, 43, 35, .35); }
+.er-tienda-hero__info { max-width: 540px; display: flex; flex-direction: column; gap: 14px; }
+.er-tienda-hero__info h1 { margin: 0; font-size: 44px; line-height: 1.1; }
+.er-tienda-hero__desc { font-size: 17px; line-height: 1.6; font-weight: 300; }
+.er-tienda-hero__precio { font-size: 22px; }
+.er-tienda-hero__info .btn { align-self: flex-start; margin-top: 8px; }
+
+.er-tienda-carrusel { border-bottom: 1px solid var(--tinta); }
+.er-tienda-carrusel__track {
+	display: flex;
+	gap: 0;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	-webkit-overflow-scrolling: touch;
+}
+.er-tienda-carrusel .er-libro {
+	flex: 0 0 300px;
+	scroll-snap-align: start;
+	grid-template-rows: none;
+	grid-row: auto;
+}
+
+.er-faq { max-width: 720px; margin: 0 auto; padding: 64px 24px; }
+.er-faq h2 { margin: 0 0 24px; font-size: 32px; }
+.er-faq__item { border-top: 1px solid var(--tinta); padding: 18px 0; }
+.er-faq__item:last-child { border-bottom: 1px solid var(--tinta); }
+.er-faq__item summary {
+	cursor: pointer;
+	list-style: none;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-size: 17px;
+	font-weight: 500;
+}
+.er-faq__item summary::-webkit-details-marker { display: none; }
+.er-faq__item summary::after { content: '+'; font-size: 22px; font-weight: 300; }
+.er-faq__item[open] summary::after { content: '–'; }
+.er-faq__item p { margin: 12px 0 0; font-size: 15px; font-weight: 300; line-height: 1.6; }
+
+@media (max-width: 767px) {
+	.er-tienda-hero { flex-direction: column; padding: 32px 20px; }
+	.er-tienda-hero__portada { flex-basis: auto; width: 60vw; }
+	.er-tienda-carrusel .er-libro { flex-basis: 78vw; }
+}

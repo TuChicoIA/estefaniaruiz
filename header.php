@@ -13,7 +13,7 @@
         <img src="<?php echo esc_url(get_theme_file_uri('assets/img/logo.png')); ?>" alt="Estefanía Ruiz">
     </a>
     <nav class="er-header__nav" aria-label="Navegación principal">
-        <a class="er-cell" href="#libros">Mis libros</a>
+        <a class="er-cell" href="<?php echo esc_url(home_url('/mis-libros/')); ?>">Mis libros</a>
         <a class="er-cell" href="#conectamos">Contacto</a>
         <details class="er-cell er-lang">
             <summary aria-label="Idioma: Español, desplegar más opciones">
