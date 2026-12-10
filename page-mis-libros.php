@@ -97,7 +97,10 @@ $er_carrusel = [
 
 <section class="er-faq">
     <div class="er-faq__cabecera">
-        <h2 class="er-faq__titulo">Preguntas frecuentes</h2>
+        <h2 class="er-faq__titulo">
+            <span class="er-faq__titulo-a">Preguntas</span>
+            <span class="er-faq__titulo-b">frecuentes</span>
+        </h2>
         <p class="er-faq__intro">Aquí encontrarás respuesta a las dudas más habituales. Si tienes alguna otra pregunta, puedes escribirme directamente o consultar nuestras condiciones de venta y devolución.</p>
         <div class="er-faq__botones">
             <a class="btn" href="#conectamos">Contacto</a>

@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.5.3
+Version: 0.5.4
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -686,12 +686,14 @@ textarea.ul { min-height: 130px; padding-top: 8px; resize: none; }
 	font-style: normal;
 	font-display: swap;
 }
-.er-faq { display: flex; align-items: center; gap: 64px; padding: 80px 56px; border-top: 1px solid var(--tinta); border-bottom: 1px solid var(--tinta); }
-.er-faq__cabecera { flex: 1 0 0; display: flex; flex-direction: column; gap: 16px; }
-.er-faq__titulo { margin: 0 0 4px; font-family: 'DesMontilles', 'Cormorant Garamond', serif; font-size: 52px; line-height: 1; color: #9b1e52; font-weight: normal; }
-.er-faq__intro { margin: 0; max-width: 360px; font-size: 15px; line-height: 1.6; font-weight: 300; }
+.er-faq { display: flex; align-items: center; gap: 24px; padding: 88px 96px; border-top: 1px solid var(--tinta); border-bottom: 1px solid var(--tinta); }
+.er-faq__cabecera { flex: 0 1 380px; display: flex; flex-direction: column; gap: 16px; }
+.er-faq__titulo { margin: 0 0 10px; display: flex; flex-direction: column; font-family: 'DesMontilles', 'Cormorant Garamond', serif; color: #9b1e52; font-weight: normal; }
+.er-faq__titulo-a { font-size: 68px; line-height: .9; transform: rotate(-4deg); }
+.er-faq__titulo-b { align-self: flex-end; margin-top: -6px; font-size: 76px; line-height: .9; transform: rotate(-3deg); }
+.er-faq__intro { margin: 0; max-width: 340px; font-size: 15px; line-height: 1.6; font-weight: 300; }
 .er-faq__botones { display: flex; gap: 14px; margin-top: 6px; }
-.er-faq__lista { flex: 1 0 0; max-width: 560px; margin: 0 auto; }
+.er-faq__lista { flex: 1 1 auto; max-width: 620px; }
 .er-faq__item { border-top: 1px solid var(--tinta); padding: 18px 0; }
 .er-faq__item:last-child { border-bottom: 1px solid var(--tinta); }
 .er-faq__item summary {
