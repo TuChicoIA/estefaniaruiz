@@ -13,6 +13,7 @@ $er_portadas_planas = [
     'los-secretos-de-la-cortesana'       => 'portada-cortesana.jpg',
     'los-secretos-de-las-nereidas'       => 'portada-nereidas.jpg',
     'mangata'                            => 'portada-mangata.jpg',
+    'pack-bolsillo-cortesana-nereidas'    => 'portada-pack.png',
 ];
 function er_portada_producto($p, $planas) {
     $slug = $p->get_slug();
@@ -103,6 +104,10 @@ $er_carrusel = [
         <?php
         $er_faq = [
             ['p' => '¿Puedo personalizar la dedicatoria del libro?', 'r' => 'Sí, en el carrito puedes añadir el nombre o la frase que quieras y la incluiré escrita a mano en el ejemplar antes de enviarlo.'],
+            ['p' => '¿Cuánto tarda en llegar el pedido?', 'r' => 'El envío a Península suele tardar entre 3 y 5 días laborables desde que se confirma el pago.'],
+            ['p' => '¿Hacéis envíos a Canarias, Baleares o fuera de España?', 'r' => 'Por ahora el envío está disponible solo para la Península.'],
+            ['p' => '¿Puedo devolver un libro si no me convence?', 'r' => 'Sí, dispones de 14 días desde la recepción para solicitar la devolución, según nuestras condiciones de venta.'],
+            ['p' => '¿El pack de bolsillo incluye dedicatoria en ambos libros?', 'r' => 'Sí, puedes pedir dedicatoria personalizada para cada uno de los dos libros del pack.'],
         ];
         foreach ($er_faq as $item) : ?>
         <details class="er-faq__item">
