@@ -38,7 +38,7 @@
         </div>
         <label><span class="fl">Asunto</span><input class="ul" type="text"></label>
         <label><span class="fl">Mensaje</span><textarea class="ul"></textarea></label>
-        <div class="er-newsletter__legal">Al enviar este formulario, aceptas que usemos tus datos para responder a tu mensaje según nuestra <a href="#">Política de Privacidad</a>.</div>
+        <div class="er-newsletter__legal">Al enviar este formulario, aceptas que usemos tus datos para responder a tu mensaje según nuestra <a href="<?php echo esc_url(home_url('/legal/#privacidad')); ?>">Política de Privacidad</a>.</div>
         <button class="btn er-conectamos__enviar" type="submit">Enviar</button>
     </form>
     <form class="er-newsletter" id="newsletter" onsubmit="return false">
@@ -58,7 +58,7 @@
                 <option>Otra</option>
             </select>
         </label>
-        <div class="er-newsletter__legal">Al suscribirte, aceptas recibir comunicaciones comerciales por email. Puedes darte de baja en cualquier momento mediante el enlace incluido en nuestros emails. Consulta nuestra <a href="#">Política de Privacidad</a> para obtener más información.</div>
+        <div class="er-newsletter__legal">Al suscribirte, aceptas recibir comunicaciones comerciales por email. Puedes darte de baja en cualquier momento mediante el enlace incluido en nuestros emails. Consulta nuestra <a href="<?php echo esc_url(home_url('/legal/#privacidad')); ?>">Política de Privacidad</a> para obtener más información.</div>
         <button class="btn er-conectamos__enviar" type="submit">Subscribirme</button>
     </form>
 </section>

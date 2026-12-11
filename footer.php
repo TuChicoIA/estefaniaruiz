@@ -26,7 +26,7 @@
     </div>
     <div class="er-footer__barra">
         <span><?php echo esc_html(date('Y')); ?> © Estefanía Ruiz</span>
-        <a href="#">Aviso legal</a><a href="#">Privacidad</a><a href="#">Cookies</a><a href="#">Condiciones de venta</a>
+        <a href="<?php echo esc_url(home_url('/legal/#aviso-legal')); ?>">Aviso legal</a><a href="<?php echo esc_url(home_url('/legal/#privacidad')); ?>">Privacidad</a><a href="<?php echo esc_url(home_url('/legal/#cookies')); ?>">Cookies</a><a href="<?php echo esc_url(home_url('/legal/#condiciones-de-venta')); ?>">Condiciones de venta</a>
     </div>
 </footer>
 
