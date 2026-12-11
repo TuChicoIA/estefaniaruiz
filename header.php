@@ -14,7 +14,7 @@
     </a>
     <nav class="er-header__nav" aria-label="Navegación principal">
         <a class="er-cell" href="<?php echo esc_url(home_url('/mis-libros/')); ?>">Mis libros</a>
-        <a class="er-cell" href="#conectamos">Contacto</a>
+        <a class="er-cell" href="<?php echo esc_url(home_url('/contacto/')); ?>">Contacto</a>
         <details class="er-cell er-lang">
             <summary aria-label="Idioma: Español, desplegar más opciones">
                 ES
