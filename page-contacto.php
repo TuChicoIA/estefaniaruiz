@@ -20,8 +20,12 @@
 </section>
 
 <section class="er-contacto-cita">
-    <blockquote>«Lo único que sé a estas alturas de la vida es que no quiero vivir como esperan los demás, porque yo quiero vivir mi historia. Y cada vez que tropiece, volveré a escribir una página más.»</blockquote>
-    <div class="lbl">Basado en hechos reales</div>
+    <img class="er-contacto-cita__maquina" src="<?php echo esc_url(get_theme_file_uri('assets/img/contacto-maquina.svg')); ?>" alt="" aria-hidden="true">
+    <img class="er-contacto-cita__flor" src="<?php echo esc_url(get_theme_file_uri('assets/img/contacto-flor.png')); ?>" alt="" aria-hidden="true">
+    <div class="er-contacto-cita__texto">
+        <blockquote>«Lo único que sé a estas alturas de la vida es que no quiero vivir como esperan los demás, porque yo quiero vivir mi historia. Y cada vez que tropiece, volveré a escribir una página más.»</blockquote>
+        <div class="lbl">Basado en hechos reales</div>
+    </div>
 </section>
 
 <section class="er-contacto-filas">

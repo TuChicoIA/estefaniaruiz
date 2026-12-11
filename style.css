@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.7.2
+Version: 0.7.3
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -729,14 +729,30 @@ textarea.ul { min-height: 130px; padding-top: 8px; resize: none; }
 .er-contacto-hero__desc { font-size: 16px; line-height: 1.6; font-weight: 300; max-width: 46ch; }
 .er-contacto-hero__botones { display: flex; gap: 14px; }
 
-.er-contacto-cita { padding: 72px 48px; text-align: center; border-bottom: 1px solid var(--tinta); }
+.er-contacto-cita { position: relative; padding: 72px 48px; text-align: center; border-bottom: 1px solid var(--tinta); }
+.er-contacto-cita__texto { position: relative; z-index: 2; }
 .er-contacto-cita blockquote { margin: 0 auto 18px; max-width: 760px; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 28px; line-height: 1.45; font-weight: 400; }
 .er-contacto-cita .lbl { text-align: center; }
+.er-contacto-cita__maquina {
+	position: absolute;
+	left: 6%;
+	top: -40px;
+	width: 180px;
+	z-index: 3;
+}
+.er-contacto-cita__flor {
+	position: absolute;
+	right: 8%;
+	bottom: -60px;
+	width: auto;
+	height: 340px;
+	z-index: 1;
+}
 
 .er-contacto-filas { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--tinta); }
 .er-conectamos__form, .er-newsletter { flex: 1 1 420px; display: flex; flex-direction: column; gap: 22px; padding: 56px; }
 .er-conectamos__form { border-right: 1px solid var(--tinta); }
-.er-newsletter { background: #bad9b5; }
+.er-newsletter { position: relative; z-index: 2; background: #bad9b5; }
 .er-conectamos__form-fila { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 24px; }
 .er-conectamos__form label, .er-newsletter label { display: flex; flex-direction: column; gap: 2px; }
 .er-conectamos__consentimiento { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
