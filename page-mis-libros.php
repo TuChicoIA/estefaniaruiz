@@ -2,25 +2,6 @@
 <?php get_header(); ?>
 
 <?php
-function er_producto_por_slug($slug) {
-    $post = get_page_by_path($slug, OBJECT, 'product');
-    if (!$post || !function_exists('wc_get_product')) return null;
-    return wc_get_product($post->ID);
-}
-
-/* Portadas planas (mismo recurso que la Home) por slug; si no hay, se usa la foto real del producto. */
-$er_portadas_planas = [
-    'los-secretos-de-la-cortesana'       => 'portada-cortesana.jpg',
-    'los-secretos-de-las-nereidas'       => 'portada-nereidas.jpg',
-    'mangata'                            => 'portada-mangata.jpg',
-    'pack-bolsillo-cortesana-nereidas'    => 'portada-pack.png',
-];
-function er_portada_producto($p, $planas) {
-    $slug = $p->get_slug();
-    if (isset($planas[$slug])) return get_theme_file_uri('assets/img/' . $planas[$slug]);
-    return get_the_post_thumbnail_url($p->get_id(), 'full');
-}
-
 $er_destacado = er_producto_por_slug('los-secretos-de-la-cortesana');
 
 $er_carrusel = [
@@ -32,15 +13,17 @@ $er_carrusel = [
 
 <section class="er-tienda-hero">
     <?php if ($er_destacado) : ?>
-    <div class="er-tienda-hero__portada">
-        <img src="<?php echo esc_url(er_portada_producto($er_destacado, $er_portadas_planas)); ?>" alt="Portada de <?php echo esc_attr($er_destacado->get_name()); ?>">
-    </div>
+    <a class="er-tienda-hero__portada" href="<?php echo esc_url($er_destacado->get_permalink()); ?>">
+        <img src="<?php echo esc_url(er_portada_producto($er_destacado)); ?>" alt="Portada de <?php echo esc_attr($er_destacado->get_name()); ?>">
+    </a>
     <div class="er-tienda-hero__info">
         <div class="lbl">Lo más vendido</div>
-        <h1 class="serif"><?php echo esc_html($er_destacado->get_name()); ?></h1>
+        <h1 class="serif"><a href="<?php echo esc_url($er_destacado->get_permalink()); ?>"><?php echo esc_html($er_destacado->get_name()); ?></a></h1>
         <p class="er-tienda-hero__desc"><?php echo wp_kses_post($er_destacado->get_short_description()); ?></p>
-        <div class="er-tienda-hero__precio"><?php echo wp_kses_post($er_destacado->get_price_html()); ?></div>
-        <a class="btn" href="<?php echo esc_url($er_destacado->add_to_cart_url()); ?>">Añadir al carrito</a>
+        <div class="er-tienda-hero__botones">
+            <a class="btn btn-verde" href="<?php echo esc_url($er_destacado->get_permalink()); ?>">Ver ficha</a>
+            <a class="btn" href="<?php echo esc_url($er_destacado->add_to_cart_url()); ?>"><?php echo esc_html(er_boton_precio($er_destacado)); ?></a>
+        </div>
     </div>
     <?php endif; ?>
     <a class="er-tienda-hero__scroll" href="#carrusel" aria-label="Seguir bajando">↓</a>
@@ -65,17 +48,21 @@ $er_carrusel = [
             if (!$p) continue;
         ?>
         <article class="er-libro">
-            <img class="er-libro__portada" src="<?php echo esc_url(er_portada_producto($p, $er_portadas_planas)); ?>" alt="Portada de <?php echo esc_attr($p->get_name()); ?>">
-            <h3 class="serif"><?php echo esc_html($p->get_name()); ?></h3>
+            <a href="<?php echo esc_url($p->get_permalink()); ?>">
+                <img class="er-libro__portada" src="<?php echo esc_url(er_portada_producto($p)); ?>" alt="Portada de <?php echo esc_attr($p->get_name()); ?>">
+            </a>
+            <h3 class="serif"><a href="<?php echo esc_url($p->get_permalink()); ?>"><?php echo esc_html($p->get_name()); ?></a></h3>
             <div class="er-libro__precio">
-                <span><?php echo wp_kses_post($p->get_price_html()); ?></span>
                 <span><?php echo esc_html($item['formato']); ?></span>
             </div>
             <div class="er-libro__gancho">
                 <div><?php echo esc_html($item['gancho'][0]); ?></div>
                 <div><?php echo esc_html($item['gancho'][1]); ?></div>
             </div>
-            <a class="btn" href="<?php echo esc_url($p->add_to_cart_url()); ?>">Añadir al carrito</a>
+            <div class="er-libro__botones">
+                <a class="btn btn-verde" href="<?php echo esc_url($p->get_permalink()); ?>">Ver ficha</a>
+                <a class="btn" href="<?php echo esc_url($p->add_to_cart_url()); ?>"><?php echo esc_html(er_boton_precio($p)); ?></a>
+            </div>
         </article>
         <?php endforeach; ?>
         <article class="er-libro er-libro--proximamente">
