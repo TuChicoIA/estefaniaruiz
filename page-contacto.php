@@ -16,6 +16,11 @@
     </div>
 </section>
 
+<section class="er-contacto-cita">
+    <blockquote>«Lo único que sé a estas alturas de la vida es que no quiero vivir como esperan los demás, porque yo quiero vivir mi historia. Y cada vez que tropiece, volveré a escribir una página más.»</blockquote>
+    <div class="lbl">Basado en hechos reales</div>
+</section>
+
 <section class="er-contacto-filas">
     <form class="er-conectamos__form" onsubmit="return false">
         <div class="lbl">Contacto</div>
@@ -26,8 +31,8 @@
         </div>
         <label><span class="fl">Asunto</span><input class="ul" type="text"></label>
         <label><span class="fl">Mensaje</span><textarea class="ul"></textarea></label>
-        <label class="er-conectamos__consentimiento"><input type="checkbox" style="width:20px;min-height:20px;margin-top:2px">He leído y acepto la política de privacidad</label>
         <label><span class="fl">Captcha: ¿cuánto es 3 + 4?</span><input class="ul" type="text"></label>
+        <div class="er-newsletter__legal">Al enviar este formulario, aceptas que usemos tus datos para responder a tu mensaje según nuestra <a href="#">Política de Privacidad</a>.</div>
         <button class="btn" type="submit" style="align-self:flex-start">Enviar</button>
     </form>
     <form class="er-newsletter" onsubmit="return false">
