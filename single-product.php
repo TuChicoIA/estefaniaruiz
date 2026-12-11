@@ -9,14 +9,24 @@
 
     /* Otros formatos disponibles por producto; se irán ampliando según existan (ebook, audiolibro, serie...). */
     $er_formatos_cortesana = [
-        ['label' => 'Ebook (Kindle)', 'estado' => '', 'url' => 'https://www.amazon.es/dp/B0BHM3WRY2'],
-        ['label' => 'Audiolibro (Spotify)', 'estado' => '', 'url' => 'https://open.spotify.com/show/6lOFGYjd5q5VEDzaTyJJ0f'],
-        ['label' => 'Audiolibro (Amazon)', 'estado' => '', 'url' => 'https://www.amazon.es/dp/B0HBD12MHN'],
-        ['label' => 'La serie (Netflix)', 'estado' => '22 de enero de 2027', 'url' => home_url('/#netflix')],
+        ['label' => 'Ebook', 'estado' => '', 'enlaces' => [
+            ['nombre' => 'Kindle', 'url' => 'https://www.amazon.es/dp/B0BHM3WRY2'],
+        ]],
+        ['label' => 'Audiolibro', 'estado' => '', 'enlaces' => [
+            ['nombre' => 'Spotify', 'url' => 'https://open.spotify.com/show/6lOFGYjd5q5VEDzaTyJJ0f'],
+            ['nombre' => 'Amazon', 'url' => 'https://www.amazon.es/dp/B0HBD12MHN'],
+        ]],
+        ['label' => 'La serie', 'estado' => '22 de enero de 2027', 'enlaces' => [
+            ['nombre' => 'Netflix', 'url' => home_url('/#netflix')],
+        ]],
     ];
     $er_formatos_nereidas = [
-        ['label' => 'Ebook (Kindle)', 'estado' => '', 'url' => 'https://www.amazon.es/dp/B0CW1LP6G9'],
-        ['label' => 'Audiolibro (Amazon)', 'estado' => '', 'url' => 'https://www.amazon.es/dp/B0HJX4NH9K'],
+        ['label' => 'Ebook', 'estado' => '', 'enlaces' => [
+            ['nombre' => 'Kindle', 'url' => 'https://www.amazon.es/dp/B0CW1LP6G9'],
+        ]],
+        ['label' => 'Audiolibro', 'estado' => '', 'enlaces' => [
+            ['nombre' => 'Amazon', 'url' => 'https://www.amazon.es/dp/B0HJX4NH9K'],
+        ]],
     ];
     $er_otros_formatos = [
         'los-secretos-de-la-cortesana'                     => $er_formatos_cortesana,
@@ -24,7 +34,9 @@
         'los-secretos-de-las-nereidas'                      => $er_formatos_nereidas,
         'los-secretos-de-las-nereidas-edicion-de-bolsillo'  => $er_formatos_nereidas,
         'mangata' => [
-            ['label' => 'Ebook (Kindle)', 'estado' => '', 'url' => 'https://www.amazon.es/dp/B0CKS82GDS'],
+            ['label' => 'Ebook', 'estado' => '', 'enlaces' => [
+                ['nombre' => 'Kindle', 'url' => 'https://www.amazon.es/dp/B0CKS82GDS'],
+            ]],
         ],
     ];
     $er_formatos_producto = $er_otros_formatos[$slug] ?? [];
@@ -80,12 +92,14 @@
         <ul class="er-ficha-tabs__formatos">
             <?php foreach ($er_formatos_producto as $f) : ?>
             <li>
-                <?php if ($f['url']) : ?>
-                <a href="<?php echo esc_url($f['url']); ?>"><?php echo esc_html($f['label']); ?></a>
-                <?php else : ?>
                 <span><?php echo esc_html($f['label']); ?></span>
-                <?php endif; ?>
-                <span class="lbl"><?php echo esc_html($f['estado']); ?></span>
+                <span class="lbl er-ficha-tabs__formatos-enlaces">
+                    <?php foreach ($f['enlaces'] as $i => $e) : ?>
+                        <?php if ($i > 0) : ?> - <?php endif; ?>
+                        <a href="<?php echo esc_url($e['url']); ?>"><?php echo esc_html($e['nombre']); ?></a>
+                    <?php endforeach; ?>
+                    <?php if ($f['estado']) : ?> <?php echo esc_html($f['estado']); ?><?php endif; ?>
+                </span>
             </li>
             <?php endforeach; ?>
         </ul>
