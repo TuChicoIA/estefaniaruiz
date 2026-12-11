@@ -8,6 +8,8 @@ $er_carrusel = [
     ['slug' => 'los-secretos-de-las-nereidas', 'formato' => 'Tapa blanda', 'gancho' => ['La continuación que todas esperaban.', 'El regreso de Julia a Palacio.']],
     ['slug' => 'mangata', 'formato' => 'Tapa blanda', 'gancho' => ['Un thriller oscuro y muy distinto.', 'Nada es lo que parece.']],
     ['slug' => 'pack-bolsillo-cortesana-nereidas', 'formato' => 'Bolsillo', 'gancho' => ['Las dos novelas en edición de bolsillo.', 'Para empezar o completar la colección.']],
+    ['slug' => 'los-secretos-de-la-cortesana-edicion-de-bolsillo', 'formato' => 'Bolsillo', 'gancho' => ['Edición revisada por la autora.', 'Para llevarla a cualquier parte.']],
+    ['slug' => 'los-secretos-de-las-nereidas-edicion-de-bolsillo', 'formato' => 'Bolsillo', 'gancho' => ['La continuación, en bolsillo.', 'Para llevarla a cualquier parte.']],
 ];
 ?>
 

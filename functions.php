@@ -31,10 +31,12 @@ function er_producto_por_slug($slug) {
 /* Portadas planas (recurso propio) por slug; si no hay, se usa la foto real del producto. */
 function er_portadas_planas() {
     return [
-        'los-secretos-de-la-cortesana'      => 'portada-cortesana.jpg',
-        'los-secretos-de-las-nereidas'      => 'portada-nereidas.jpg',
-        'mangata'                           => 'portada-mangata.jpg',
-        'pack-bolsillo-cortesana-nereidas'  => 'portada-pack.png',
+        'los-secretos-de-la-cortesana'                      => 'portada-cortesana.jpg',
+        'los-secretos-de-las-nereidas'                      => 'portada-nereidas.jpg',
+        'mangata'                                            => 'portada-mangata.jpg',
+        'pack-bolsillo-cortesana-nereidas'                  => 'portada-pack.png',
+        'los-secretos-de-la-cortesana-edicion-de-bolsillo'  => 'portada-cortesana.jpg',
+        'los-secretos-de-las-nereidas-edicion-de-bolsillo'  => 'portada-nereidas.jpg',
     ];
 }
 function er_portada_producto($p) {
