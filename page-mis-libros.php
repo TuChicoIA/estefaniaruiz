@@ -54,13 +54,13 @@ $er_carrusel = [
             <h3 class="serif"><a href="<?php echo esc_url($p->get_permalink()); ?>"><?php echo esc_html($p->get_name()); ?></a></h3>
             <div class="er-libro__precio">
                 <span><?php echo esc_html($item['formato']); ?></span>
+                <a class="lbl" href="<?php echo esc_url($p->get_permalink()); ?>">Ver ficha</a>
             </div>
             <div class="er-libro__gancho">
                 <div><?php echo esc_html($item['gancho'][0]); ?></div>
                 <div><?php echo esc_html($item['gancho'][1]); ?></div>
             </div>
             <div class="er-libro__botones">
-                <a class="btn btn-verde" href="<?php echo esc_url($p->get_permalink()); ?>">Ver ficha</a>
                 <a class="btn" href="<?php echo esc_url($p->add_to_cart_url()); ?>"><?php echo esc_html(er_boton_precio($p)); ?></a>
             </div>
         </article>
@@ -76,7 +76,7 @@ $er_carrusel = [
                 <div>La nueva novela de Estefanía Ruiz.</div>
                 <div>Disponible muy pronto.</div>
             </div>
-            <a class="btn btn-verde" href="#">Próximamente</a>
+            <a class="btn" href="#">Guardar preventa</a>
         </article>
     </div>
     <button class="er-tienda-carrusel__flecha er-tienda-carrusel__flecha--der" type="button" aria-label="Siguientes">›</button>
