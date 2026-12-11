@@ -78,7 +78,9 @@ $er_carrusel = [
                 <div>La nueva novela de Estefanía Ruiz.</div>
                 <div>Disponible muy pronto.</div>
             </div>
-            <a class="btn" href="#">Guardar preventa</a>
+            <div class="er-libro__botones">
+                <a class="btn" href="#">Guardar preventa</a>
+            </div>
         </article>
     </div>
     <button class="er-tienda-carrusel__flecha er-tienda-carrusel__flecha--der" type="button" aria-label="Siguientes">›</button>

@@ -74,7 +74,15 @@
 			var libro = track.querySelector('.er-libro');
 			return libro ? libro.getBoundingClientRect().width : 300;
 		}
-		if (izq) izq.addEventListener('click', function () { track.scrollBy({ left: -paso(), behavior: 'smooth' }); });
-		if (der) der.addEventListener('click', function () { track.scrollBy({ left: paso(), behavior: 'smooth' }); });
+		function enElInicio() { return track.scrollLeft <= 1; }
+		function enElFinal() { return track.scrollLeft + track.clientWidth >= track.scrollWidth - 1; }
+		if (izq) izq.addEventListener('click', function () {
+			if (enElInicio()) { track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' }); return; }
+			track.scrollBy({ left: -paso(), behavior: 'smooth' });
+		});
+		if (der) der.addEventListener('click', function () {
+			if (enElFinal()) { track.scrollTo({ left: 0, behavior: 'smooth' }); return; }
+			track.scrollBy({ left: paso(), behavior: 'smooth' });
+		});
 	});
 })();
