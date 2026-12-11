@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.7.9
+Version: 0.8.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -739,6 +739,8 @@ textarea.ul { min-height: 130px; padding-top: 8px; resize: none; }
 
 .er-contacto-filas { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--tinta); }
 .er-conectamos__form, .er-newsletter { flex: 1 1 420px; display: flex; flex-direction: column; gap: 22px; padding: 56px; }
+.er-conectamos__form h2, .er-newsletter h2 { font-size: 48px; }
+.er-conectamos__enviar { align-self: flex-start; margin-top: auto; }
 .er-conectamos__form { position: relative; z-index: 2; border-right: 1px solid var(--tinta); }
 .er-newsletter { position: relative; z-index: 2; background: #bad9b5; }
 .er-conectamos__form-fila { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 24px; }
