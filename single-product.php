@@ -8,11 +8,23 @@
     $slug = $p->get_slug();
 
     /* Otros formatos disponibles por producto; se irán ampliando según existan (ebook, audiolibro, serie...). */
+    $er_formatos_cortesana = [
+        ['label' => 'Ebook (Kindle)', 'estado' => '', 'url' => 'https://www.amazon.es/dp/B0BHM3WRY2'],
+        ['label' => 'Audiolibro (Spotify)', 'estado' => '', 'url' => 'https://open.spotify.com/show/6lOFGYjd5q5VEDzaTyJJ0f'],
+        ['label' => 'Audiolibro (Amazon)', 'estado' => '', 'url' => 'https://www.amazon.es/dp/B0HBD12MHN'],
+        ['label' => 'La serie (Netflix)', 'estado' => '22 de enero de 2027', 'url' => home_url('/#netflix')],
+    ];
+    $er_formatos_nereidas = [
+        ['label' => 'Ebook (Kindle)', 'estado' => '', 'url' => 'https://www.amazon.es/dp/B0CW1LP6G9'],
+        ['label' => 'Audiolibro (Amazon)', 'estado' => '', 'url' => 'https://www.amazon.es/dp/B0HJX4NH9K'],
+    ];
     $er_otros_formatos = [
-        'los-secretos-de-la-cortesana' => [
-            ['label' => 'Ebook', 'estado' => 'Próximamente', 'url' => ''],
-            ['label' => 'Audiolibro', 'estado' => 'Próximamente', 'url' => ''],
-            ['label' => 'La serie (Netflix)', 'estado' => '22 de enero de 2027', 'url' => home_url('/#netflix')],
+        'los-secretos-de-la-cortesana'                     => $er_formatos_cortesana,
+        'los-secretos-de-la-cortesana-edicion-de-bolsillo'  => $er_formatos_cortesana,
+        'los-secretos-de-las-nereidas'                      => $er_formatos_nereidas,
+        'los-secretos-de-las-nereidas-edicion-de-bolsillo'  => $er_formatos_nereidas,
+        'mangata' => [
+            ['label' => 'Ebook (Kindle)', 'estado' => '', 'url' => 'https://www.amazon.es/dp/B0CKS82GDS'],
         ],
     ];
     $er_formatos_producto = $er_otros_formatos[$slug] ?? [];
