@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.7.8
+Version: 0.7.9
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -734,8 +734,8 @@ textarea.ul { min-height: 130px; padding-top: 8px; resize: none; }
 .er-contacto-cita blockquote { margin: 0 auto 18px; max-width: 760px; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 28px; line-height: 1.45; font-weight: 400; }
 .er-contacto-cita .lbl { text-align: center; }
 .er-cita-flot--maquina, .er-cita-flot--flor { position: absolute; width: auto; height: auto; transform: rotate(var(--r, 0deg)); }
-.er-cita-flot--maquina { left: 14.23%; top: 46.18%; width: 17.21%; --r: 0.0deg; z-index: 3; }
-.er-cita-flot--flor { left: 58.64%; top: -84.05%; width: 43.02%; --r: 0.0deg; z-index: 2; }
+.er-cita-flot--maquina { left: 12.38%; top: 46.51%; width: 17.21%; --r: 0.0deg; z-index: 3; }
+.er-cita-flot--flor { left: 66.98%; top: -48.17%; width: 33.09%; --r: 0.0deg; z-index: -1; }
 
 .er-contacto-filas { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--tinta); }
 .er-conectamos__form, .er-newsletter { flex: 1 1 420px; display: flex; flex-direction: column; gap: 22px; padding: 56px; }
