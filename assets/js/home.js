@@ -70,19 +70,50 @@
 		var izq = carrusel.querySelector('.er-tienda-carrusel__flecha--izq');
 		var der = carrusel.querySelector('.er-tienda-carrusel__flecha--der');
 		if (!track) return;
+
+		var originales = Array.prototype.slice.call(track.children);
+		var n = originales.length;
+		if (!n) return;
+
+		originales.forEach(function (libro) { track.appendChild(libro.cloneNode(true)); });
+		var copiaAntes = originales.map(function (libro) { return libro.cloneNode(true); });
+		copiaAntes.reverse().forEach(function (libro) { track.insertBefore(libro, track.firstChild); });
+
+		var indice = n;
+		var moviendo = false;
+
 		function paso() {
 			var libro = track.querySelector('.er-libro');
 			return libro ? libro.getBoundingClientRect().width : 300;
 		}
-		function enElInicio() { return track.scrollLeft <= 1; }
-		function enElFinal() { return track.scrollLeft + track.clientWidth >= track.scrollWidth - 1; }
+		function irA(i, animado) {
+			if (!animado) track.classList.add('is-saltando');
+			track.style.transform = 'translateX(' + (-i * paso()) + 'px)';
+			if (!animado) {
+				track.offsetHeight;
+				track.classList.remove('is-saltando');
+			}
+		}
+		irA(indice, false);
+
+		track.addEventListener('transitionend', function () {
+			moviendo = false;
+			if (indice >= 2 * n) { indice -= n; irA(indice, false); }
+			else if (indice < n) { indice += n; irA(indice, false); }
+		});
+
 		if (izq) izq.addEventListener('click', function () {
-			if (enElInicio()) { track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' }); return; }
-			track.scrollBy({ left: -paso(), behavior: 'smooth' });
+			if (moviendo) return;
+			moviendo = true;
+			indice--;
+			irA(indice, true);
 		});
 		if (der) der.addEventListener('click', function () {
-			if (enElFinal()) { track.scrollTo({ left: 0, behavior: 'smooth' }); return; }
-			track.scrollBy({ left: paso(), behavior: 'smooth' });
+			if (moviendo) return;
+			moviendo = true;
+			indice++;
+			irA(indice, true);
 		});
+		window.addEventListener('resize', function () { irA(indice, false); });
 	});
 })();
