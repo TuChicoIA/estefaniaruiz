@@ -128,10 +128,10 @@
 <section class="er-ficha-tabs" data-er-tabs>
     <div class="er-ficha-tabs__nav" role="tablist">
         <button class="er-ficha-tabs__btn is-active" type="button" role="tab" data-tab="sinopsis">Sinopsis</button>
-        <button class="er-ficha-tabs__btn" type="button" role="tab" data-tab="info">Información adicional</button>
-        <button class="er-ficha-tabs__btn" type="button" role="tab" data-tab="condiciones">Condiciones de venta</button>
+        <button class="er-ficha-tabs__btn" type="button" role="tab" data-tab="info">Info adicional</button>
+        <button class="er-ficha-tabs__btn" type="button" role="tab" data-tab="condiciones">Condiciones</button>
         <?php if ($er_formatos_producto) : ?>
-        <button class="er-ficha-tabs__btn" type="button" role="tab" data-tab="formatos">Otros formatos</button>
+        <button class="er-ficha-tabs__btn" type="button" role="tab" data-tab="formatos">Formatos</button>
         <?php endif; ?>
         <?php if ($er_puntos_venta_url) : ?>
         <button class="er-ficha-tabs__btn" type="button" role="tab" data-tab="puntos-venta">Otros puntos de venta</button>
@@ -148,6 +148,9 @@
                 <?php if ($er_ficha_tecnica) : ?>
                     <?php foreach ($er_ficha_tecnica as $campo => $valor) : ?>
                     <tr><th><?php echo esc_html($campo); ?></th><td><?php echo esc_html($valor); ?></td></tr>
+                    <?php if ($campo === 'Dimensiones' && $peso) : ?>
+                    <tr><th>Peso</th><td><?php echo esc_html(str_replace('.', ',', $peso)); ?> kg</td></tr>
+                    <?php endif; ?>
                     <?php endforeach; ?>
                 <?php else : ?>
                     <tr><th>Formato</th><td>Tapa blanda</td></tr>

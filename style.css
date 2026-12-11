@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.10.0
+Version: 0.10.1
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -774,8 +774,8 @@ select.ul { appearance: none; cursor: pointer; }
 .er-ficha__meta a { opacity: 1; text-decoration: underline; }
 
 .er-ficha-tabs { max-width: 680px; margin: 0 auto; padding: 72px 24px 96px; }
-.er-ficha-tabs__nav { display: flex; flex-wrap: wrap; gap: 4px 24px; border-bottom: 1px solid var(--tinta); margin-bottom: 28px; }
-.er-ficha-tabs__btn { background: none; border: 0; cursor: pointer; padding: 0 0 14px; font: inherit; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--tinta); opacity: .5; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.er-ficha-tabs__nav { display: flex; flex-wrap: nowrap; gap: 20px; border-bottom: 1px solid var(--tinta); margin-bottom: 28px; overflow-x: auto; }
+.er-ficha-tabs__btn { background: none; border: 0; cursor: pointer; padding: 0 0 14px; font: inherit; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--tinta); opacity: .5; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; flex-shrink: 0; }
 .er-ficha-tabs__btn.is-active { opacity: 1; border-bottom-color: var(--tinta); }
 .er-ficha-tabs__panel { display: none; }
 .er-ficha-tabs__panel.is-active { display: block; }
