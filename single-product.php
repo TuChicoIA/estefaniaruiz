@@ -128,13 +128,13 @@
 <section class="er-ficha-tabs" data-er-tabs>
     <div class="er-ficha-tabs__nav" role="tablist">
         <button class="er-ficha-tabs__btn is-active" type="button" role="tab" data-tab="sinopsis">Sinopsis</button>
-        <button class="er-ficha-tabs__btn" type="button" role="tab" data-tab="info">Info adicional</button>
-        <button class="er-ficha-tabs__btn" type="button" role="tab" data-tab="condiciones">Condiciones</button>
         <?php if ($er_formatos_producto) : ?>
         <button class="er-ficha-tabs__btn" type="button" role="tab" data-tab="formatos">Formatos</button>
         <?php endif; ?>
+        <button class="er-ficha-tabs__btn" type="button" role="tab" data-tab="info">Detalles</button>
+        <button class="er-ficha-tabs__btn" type="button" role="tab" data-tab="condiciones">Condiciones</button>
         <?php if ($er_puntos_venta_url) : ?>
-        <button class="er-ficha-tabs__btn" type="button" role="tab" data-tab="puntos-venta">Otros puntos de venta</button>
+        <button class="er-ficha-tabs__btn" type="button" role="tab" data-tab="puntos-venta">Puntos de venta</button>
         <?php endif; ?>
     </div>
 
