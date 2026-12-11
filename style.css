@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.9.2
+Version: 0.9.3
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -772,19 +772,33 @@ select.ul { appearance: none; cursor: pointer; }
 .er-ficha__desc { font-size: 15px; line-height: 1.6; font-weight: 300; }
 .er-ficha__botones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
 .er-ficha__meta { font-size: 13px; font-weight: 300; opacity: .75; }
+.er-ficha__meta a { opacity: 1; text-decoration: underline; }
 
-.er-ficha-sinopsis { max-width: 680px; margin: 0 auto; padding: 72px 24px 96px; border-bottom: 1px solid var(--tinta); }
-.er-ficha-sinopsis__texto { margin-top: 18px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; line-height: 1.65; }
-.er-ficha-sinopsis__texto p { margin: 0 0 20px; }
-.er-ficha-sinopsis__texto p:last-child { margin-bottom: 0; }
-.er-ficha-sinopsis__texto em { font-size: 16px; font-family: Jost, system-ui, sans-serif; font-style: normal; letter-spacing: .04em; text-transform: uppercase; }
+.er-ficha-tabs { max-width: 680px; margin: 0 auto; padding: 72px 24px 96px; }
+.er-ficha-tabs__nav { display: flex; flex-wrap: wrap; gap: 4px 24px; border-bottom: 1px solid var(--tinta); margin-bottom: 28px; }
+.er-ficha-tabs__btn { background: none; border: 0; cursor: pointer; padding: 0 0 14px; font: inherit; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--tinta); opacity: .5; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.er-ficha-tabs__btn.is-active { opacity: 1; border-bottom-color: var(--tinta); }
+.er-ficha-tabs__panel { display: none; }
+.er-ficha-tabs__panel.is-active { display: block; }
+.er-ficha-tabs__panel { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; line-height: 1.65; }
+.er-ficha-tabs__panel p { margin: 0 0 20px; }
+.er-ficha-tabs__panel p:last-child { margin-bottom: 0; }
+.er-ficha-tabs__panel em { font-size: 16px; font-family: Jost, system-ui, sans-serif; font-style: normal; letter-spacing: .04em; text-transform: uppercase; }
+.er-ficha-tabs__panel a { text-decoration: underline; }
+.er-ficha-tabs__tabla { width: 100%; border-collapse: collapse; font-family: Jost, system-ui, sans-serif; font-size: 15px; font-weight: 300; }
+.er-ficha-tabs__tabla th, .er-ficha-tabs__tabla td { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--tinta); font-weight: 300; }
+.er-ficha-tabs__tabla th { width: 40%; text-transform: uppercase; font-size: 12px; letter-spacing: .1em; opacity: .7; }
+.er-ficha-tabs__formatos { list-style: none; margin: 0; padding: 0; font-family: Jost, system-ui, sans-serif; }
+.er-ficha-tabs__formatos li { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--tinta); font-size: 16px; font-weight: 400; }
+.er-ficha-tabs__formatos li:first-child { border-top: 1px solid var(--tinta); }
+.er-ficha-tabs__formatos span:not(.lbl) { font-weight: 400; }
 
 @media (max-width: 767px) {
 	.er-ficha { padding: 40px 24px; }
 	.er-ficha__portada { flex-basis: 60vw; }
 	.er-ficha__info h1 { font-size: 32px; }
-	.er-ficha-sinopsis { padding: 56px 20px 72px; }
-	.er-ficha-sinopsis__texto { font-size: 18px; }
+	.er-ficha-tabs { padding: 56px 20px 72px; }
+	.er-ficha-tabs__panel { font-size: 18px; }
 }
 
 /* ---------- Legal ---------- */

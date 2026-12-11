@@ -3,7 +3,7 @@
 
 <?php get_template_part('template-parts/hero-v2'); ?>
 
-<section class="er-netflix">
+<section class="er-netflix" id="netflix">
     <div class="er-netflix__media er-reveal">
         <div class="er-netflix__marco">
             <div class="er-netflix__hueco">

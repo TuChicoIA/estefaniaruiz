@@ -5,6 +5,17 @@
     $p = wc_get_product(get_the_ID());
     if (!$p) continue;
     $peso = $p->get_weight();
+    $slug = $p->get_slug();
+
+    /* Otros formatos disponibles por producto; se irán ampliando según existan (ebook, audiolibro, serie...). */
+    $er_otros_formatos = [
+        'los-secretos-de-la-cortesana' => [
+            ['label' => 'Ebook', 'estado' => 'Próximamente', 'url' => ''],
+            ['label' => 'Audiolibro', 'estado' => 'Próximamente', 'url' => ''],
+            ['label' => 'La serie (Netflix)', 'estado' => '22 de enero de 2027', 'url' => home_url('/#netflix')],
+        ],
+    ];
+    $er_formatos_producto = $er_otros_formatos[$slug] ?? [];
 ?>
 <section class="er-ficha">
     <div class="er-ficha__portada">
@@ -17,18 +28,58 @@
         <div class="er-ficha__botones">
             <a class="btn" href="<?php echo esc_url($p->add_to_cart_url()); ?>"><?php echo esc_html(er_boton_precio($p)); ?></a>
         </div>
-        <?php if ($peso) : ?>
-        <div class="er-ficha__meta">Tapa blanda · Peso: <?php echo esc_html(str_replace('.', ',', $peso)); ?> kg</div>
-        <?php endif; ?>
+        <div class="er-ficha__meta">
+            <?php if ($peso) : ?>Tapa blanda · Peso: <?php echo esc_html(str_replace('.', ',', $peso)); ?> kg · <?php endif; ?>Pago también con Klarna
+        </div>
+        <div class="er-ficha__meta"><a href="<?php echo esc_url(home_url('/legal/#condiciones-de-venta')); ?>">Ver condiciones de venta</a></div>
     </div>
 </section>
 
-<?php if ($p->get_description()) : ?>
-<section class="er-ficha-sinopsis">
-    <div class="lbl">Sinopsis</div>
-    <div class="er-ficha-sinopsis__texto"><?php echo wp_kses_post($p->get_description()); ?></div>
+<section class="er-ficha-tabs" data-er-tabs>
+    <div class="er-ficha-tabs__nav" role="tablist">
+        <button class="er-ficha-tabs__btn is-active" type="button" role="tab" data-tab="sinopsis">Sinopsis</button>
+        <button class="er-ficha-tabs__btn" type="button" role="tab" data-tab="info">Información adicional</button>
+        <button class="er-ficha-tabs__btn" type="button" role="tab" data-tab="condiciones">Condiciones de venta</button>
+        <?php if ($er_formatos_producto) : ?>
+        <button class="er-ficha-tabs__btn" type="button" role="tab" data-tab="formatos">Otros formatos</button>
+        <?php endif; ?>
+    </div>
+
+    <div class="er-ficha-tabs__panel is-active" data-panel="sinopsis">
+        <?php echo wp_kses_post($p->get_description()); ?>
+    </div>
+
+    <div class="er-ficha-tabs__panel" data-panel="info">
+        <table class="er-ficha-tabs__tabla">
+            <tbody>
+                <tr><th>Formato</th><td>Tapa blanda</td></tr>
+                <?php if ($peso) : ?><tr><th>Peso</th><td><?php echo esc_html(str_replace('.', ',', $peso)); ?> kg</td></tr><?php endif; ?>
+                <tr><th>Idioma</th><td>Español</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="er-ficha-tabs__panel" data-panel="condiciones">
+        <p>Los pedidos se envían a Península e Islas Baleares (3,50 €, entre 24 y 72 horas laborables). Dispones de 14 días desde la recepción para desistir de la compra sin necesidad de justificación, salvo en ejemplares con dedicatoria personalizada, que por ser un bien personalizado no admiten devolución. El pago se realiza con tarjeta, Apple Pay, Google Pay o Klarna. Si quieres consultarlo, te aconsejamos leer la <a href="<?php echo esc_url(home_url('/legal/#condiciones-de-venta')); ?>">condición de venta completa aquí</a>.</p>
+    </div>
+
+    <?php if ($er_formatos_producto) : ?>
+    <div class="er-ficha-tabs__panel" data-panel="formatos">
+        <ul class="er-ficha-tabs__formatos">
+            <?php foreach ($er_formatos_producto as $f) : ?>
+            <li>
+                <?php if ($f['url']) : ?>
+                <a href="<?php echo esc_url($f['url']); ?>"><?php echo esc_html($f['label']); ?></a>
+                <?php else : ?>
+                <span><?php echo esc_html($f['label']); ?></span>
+                <?php endif; ?>
+                <span class="lbl"><?php echo esc_html($f['estado']); ?></span>
+            </li>
+            <?php endforeach; ?>
+        </ul>
+    </div>
+    <?php endif; ?>
 </section>
-<?php endif; ?>
 
 <?php endwhile; ?>
 
