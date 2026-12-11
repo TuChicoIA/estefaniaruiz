@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.9.1
+Version: 0.9.2
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -767,14 +767,24 @@ select.ul { appearance: none; cursor: pointer; }
 .er-ficha__portada { flex: 0 0 280px; }
 .er-ficha__portada img { width: 100%; height: auto; aspect-ratio: 2/3; object-fit: cover; box-shadow: 0 24px 40px -20px rgba(66, 43, 35, .35); }
 .er-ficha__info { max-width: 460px; display: flex; flex-direction: column; gap: 14px; }
+.er-ficha__info .lbl a { text-decoration: none; }
 .er-ficha__info h1 { margin: 0; font-size: 44px; line-height: 1.1; }
 .er-ficha__desc { font-size: 15px; line-height: 1.6; font-weight: 300; }
 .er-ficha__botones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.er-ficha__meta { font-size: 13px; font-weight: 300; opacity: .75; }
+
+.er-ficha-sinopsis { max-width: 680px; margin: 0 auto; padding: 72px 24px 96px; border-bottom: 1px solid var(--tinta); }
+.er-ficha-sinopsis__texto { margin-top: 18px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; line-height: 1.65; }
+.er-ficha-sinopsis__texto p { margin: 0 0 20px; }
+.er-ficha-sinopsis__texto p:last-child { margin-bottom: 0; }
+.er-ficha-sinopsis__texto em { font-size: 16px; font-family: Jost, system-ui, sans-serif; font-style: normal; letter-spacing: .04em; text-transform: uppercase; }
 
 @media (max-width: 767px) {
 	.er-ficha { padding: 40px 24px; }
 	.er-ficha__portada { flex-basis: 60vw; }
 	.er-ficha__info h1 { font-size: 32px; }
+	.er-ficha-sinopsis { padding: 56px 20px 72px; }
+	.er-ficha-sinopsis__texto { font-size: 18px; }
 }
 
 /* ---------- Legal ---------- */
