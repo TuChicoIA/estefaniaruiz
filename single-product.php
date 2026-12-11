@@ -40,6 +40,72 @@
         ],
     ];
     $er_formatos_producto = $er_otros_formatos[$slug] ?? [];
+
+    /* Ficha técnica (Información adicional) por producto, según los datos reales de cada edición. */
+    $er_info_adicional = [
+        'los-secretos-de-la-cortesana' => [
+            'Colección' => 'SUMA',
+            'Páginas' => '472',
+            'Target de edad' => 'Adultos',
+            'Tipo de encuadernación' => 'Tapa blanda con solapas',
+            'Idioma' => 'ES',
+            'Fecha de publicación' => '17-11-2022',
+            'Autor' => 'Estefanía Ruiz',
+            'Editorial' => 'SUMA',
+            'Dimensiones' => '155mm x 228mm',
+            'Referencia' => '9788491298151',
+        ],
+        'los-secretos-de-la-cortesana-edicion-de-bolsillo' => [
+            'Colección' => 'Best Seller | Ficción',
+            'Páginas' => '472',
+            'Serie-Saga' => 'Los secretos de la cortesana',
+            'Target de edad' => 'Adultos',
+            'Tipo de encuadernación' => 'Bolsillo',
+            'Idioma' => 'ES',
+            'Fecha de publicación' => '10-04-2025',
+            'Autor' => 'Estefanía Ruiz',
+            'Editorial' => 'PENGUIN BOLSILLO',
+            'Dimensiones' => '126mm x 190mm',
+            'Referencia' => '9788466380010',
+        ],
+        'los-secretos-de-las-nereidas' => [
+            'Colección' => 'SUMA',
+            'Páginas' => '328',
+            'Serie-Saga' => 'Los secretos de la cortesana',
+            'Target de edad' => 'Adultos',
+            'Tipo de encuadernación' => 'Tapa blanda con solapas',
+            'Idioma' => 'ES',
+            'Fecha de publicación' => '07-11-2024',
+            'Autor' => 'Estefanía Ruiz',
+            'Editorial' => 'SUMA',
+            'Dimensiones' => '150mm x 230mm',
+            'Referencia' => '9788491299431',
+        ],
+        'los-secretos-de-las-nereidas-edicion-de-bolsillo' => [
+            'Colección' => 'Best Seller | Ficción',
+            'Páginas' => '328',
+            'Serie-Saga' => 'Los secretos de la cortesana',
+            'Target de edad' => 'Adultos',
+            'Tipo de encuadernación' => 'Bolsillo',
+            'Idioma' => 'ES',
+            'Fecha de publicación' => '28-05-2026',
+            'Autor' => 'Estefanía Ruiz',
+            'Editorial' => 'PENGUIN BOLSILLO',
+            'Dimensiones' => '125mm x 189mm',
+            'Referencia' => '9788466390989',
+        ],
+    ];
+    $er_ficha_tecnica = $er_info_adicional[$slug] ?? null;
+
+    /* Enlace a la ficha del libro en Penguin Libros, con todos los puntos de venta (Amazon, FNAC, Casa del libro...). */
+    $er_puntos_venta = [
+        'los-secretos-de-la-cortesana'                     => 'https://www.penguinlibros.com/es/novela-romantica/367138-libro-los-secretos-de-la-cortesana-los-secretos-de-la-cortesana-1-9788466380010',
+        'los-secretos-de-la-cortesana-edicion-de-bolsillo'  => 'https://www.penguinlibros.com/es/novela-romantica/367138-libro-los-secretos-de-la-cortesana-los-secretos-de-la-cortesana-1-9788466380010',
+        'los-secretos-de-las-nereidas'                      => 'https://www.penguinlibros.com/es/novela-romantica/617430-libro-los-secretos-de-las-nereidas-los-secretos-de-la-cortesana-2-9788466390989',
+        'los-secretos-de-las-nereidas-edicion-de-bolsillo'  => 'https://www.penguinlibros.com/es/novela-romantica/617430-libro-los-secretos-de-las-nereidas-los-secretos-de-la-cortesana-2-9788466390989',
+        'mangata'                                            => 'https://www.penguinlibros.com/es/literatura-contemporanea/332503-libro-mangata-9788491299066',
+    ];
+    $er_puntos_venta_url = $er_puntos_venta[$slug] ?? '';
 ?>
 <section class="er-ficha">
     <div class="er-ficha__portada">
@@ -67,6 +133,9 @@
         <?php if ($er_formatos_producto) : ?>
         <button class="er-ficha-tabs__btn" type="button" role="tab" data-tab="formatos">Otros formatos</button>
         <?php endif; ?>
+        <?php if ($er_puntos_venta_url) : ?>
+        <button class="er-ficha-tabs__btn" type="button" role="tab" data-tab="puntos-venta">Otros puntos de venta</button>
+        <?php endif; ?>
     </div>
 
     <div class="er-ficha-tabs__panel is-active" data-panel="sinopsis">
@@ -76,9 +145,15 @@
     <div class="er-ficha-tabs__panel" data-panel="info">
         <table class="er-ficha-tabs__tabla">
             <tbody>
-                <tr><th>Formato</th><td>Tapa blanda</td></tr>
-                <?php if ($peso) : ?><tr><th>Peso</th><td><?php echo esc_html(str_replace('.', ',', $peso)); ?> kg</td></tr><?php endif; ?>
-                <tr><th>Idioma</th><td>Español</td></tr>
+                <?php if ($er_ficha_tecnica) : ?>
+                    <?php foreach ($er_ficha_tecnica as $campo => $valor) : ?>
+                    <tr><th><?php echo esc_html($campo); ?></th><td><?php echo esc_html($valor); ?></td></tr>
+                    <?php endforeach; ?>
+                <?php else : ?>
+                    <tr><th>Formato</th><td>Tapa blanda</td></tr>
+                    <?php if ($peso) : ?><tr><th>Peso</th><td><?php echo esc_html(str_replace('.', ',', $peso)); ?> kg</td></tr><?php endif; ?>
+                    <tr><th>Idioma</th><td>Español</td></tr>
+                <?php endif; ?>
             </tbody>
         </table>
     </div>
@@ -103,6 +178,12 @@
             </li>
             <?php endforeach; ?>
         </ul>
+    </div>
+    <?php endif; ?>
+
+    <?php if ($er_puntos_venta_url) : ?>
+    <div class="er-ficha-tabs__panel" data-panel="puntos-venta">
+        <p>Descubre los otros puntos de venta <a href="<?php echo esc_url($er_puntos_venta_url); ?>" target="_blank" rel="noopener">aquí</a>.</p>
     </div>
     <?php endif; ?>
 </section>
