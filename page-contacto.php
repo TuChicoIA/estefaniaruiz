@@ -12,7 +12,10 @@
             <span>Ruiz</span>
         </h1>
         <p class="er-contacto-hero__desc">Autora del best seller <em>Los secretos de la cortesana</em>, <em>Los secretos de las nereidas</em> y del trepidante thriller <em>Mangata</em>. Los derechos audiovisuales de su primera novela <em>Los secretos de la cortesana</em> fueron adquiridos por Netflix tan sólo a los tres meses de ser publicada. En la actualidad se encuentran rodando la serie de mano de la productora Zeta Studios, creadores de otros proyectos de éxito como Élite, A tres metros sobre el cielo o La vida breve.</p>
-        <a class="btn" href="<?php echo esc_url(home_url('/mis-libros/')); ?>">Mis libros</a>
+        <div class="er-contacto-hero__botones">
+            <a class="btn" href="#contacto-form">Contacto</a>
+            <a class="btn btn-verde" href="#newsletter">Newsletter</a>
+        </div>
     </div>
 </section>
 
@@ -22,7 +25,7 @@
 </section>
 
 <section class="er-contacto-filas">
-    <form class="er-conectamos__form" onsubmit="return false">
+    <form class="er-conectamos__form" id="contacto-form" onsubmit="return false">
         <div class="lbl">Contacto</div>
         <h2 class="serif">Escríbeme</h2>
         <div class="er-conectamos__form-fila">
@@ -35,7 +38,7 @@
         <div class="er-newsletter__legal">Al enviar este formulario, aceptas que usemos tus datos para responder a tu mensaje según nuestra <a href="#">Política de Privacidad</a>.</div>
         <button class="btn" type="submit" style="align-self:flex-start">Enviar</button>
     </form>
-    <form class="er-newsletter" onsubmit="return false">
+    <form class="er-newsletter" id="newsletter" onsubmit="return false">
         <div class="lbl">Newsletter</div>
         <h2 class="serif">¿Quieres leer lo próximo antes que nadie?</h2>
         <p class="er-newsletter__intro">Suscríbete para recibir novedades sobre mis libros, adelantos exclusivos y cosas especiales que solo comparto con quienes están dentro.</p>
