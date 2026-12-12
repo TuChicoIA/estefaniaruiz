@@ -1,8 +1,9 @@
 <?php if (!defined('ABSPATH')) { exit; } ?>
 <?php
-/* Carrusel de productos reutilizable (home y Mis libros). Espera $er_carrusel y, opcionalmente, $er_carrusel_mod. */
-if (!isset($er_carrusel)) { $er_carrusel = []; }
-$er_mod = isset($er_carrusel_mod) ? ' ' . $er_carrusel_mod : '';
+/* Carrusel de productos reutilizable (home y Mis libros). Espera $args['er_carrusel'] y, opcionalmente, $args['er_carrusel_mod']. */
+$args = isset($args) && is_array($args) ? $args : [];
+$er_carrusel = $args['er_carrusel'] ?? [];
+$er_mod = isset($args['er_carrusel_mod']) ? ' ' . $args['er_carrusel_mod'] : '';
 ?>
 <div class="er-tienda-bloque">
 <section class="er-tienda-carrusel<?php echo esc_attr($er_mod); ?>" id="carrusel">
