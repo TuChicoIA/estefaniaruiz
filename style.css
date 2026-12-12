@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.10.5
+Version: 0.10.6
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -472,7 +472,7 @@ img { max-width: 100%; display: block; }
 	width: 100%;
 	color: var(--tinta);
 }
-textarea.ul { min-height: 130px; padding-top: 8px; resize: none; }
+textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 .er-conectamos__club {
 	flex: 1 1 420px;
 	display: flex;
@@ -723,9 +723,9 @@ textarea.ul { min-height: 130px; padding-top: 8px; resize: none; }
 }
 
 /* ---------- Contacto ---------- */
-.er-contacto-hero { display: flex; flex-wrap: wrap; min-height: 420px; overflow: hidden; border-bottom: 1px solid var(--tinta); }
-.er-contacto-hero__foto { flex: 1 1 420px; min-width: 0; overflow: hidden; }
-.er-contacto-hero__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.er-contacto-hero { display: flex; flex-wrap: wrap; overflow: hidden; border-bottom: 1px solid var(--tinta); }
+.er-contacto-hero__foto { position: relative; flex: 1 1 420px; min-width: 0; min-height: 320px; overflow: hidden; }
+.er-contacto-hero__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
 .er-contacto-hero__info { flex: 1 1 420px; display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 72px; border-left: 1px solid var(--tinta); }
 .er-contacto-hero__titulo { margin: 0; display: flex; flex-direction: column; font-size: 64px; line-height: 1; font-weight: 500; }
 .er-contacto-hero__desc { font-size: 16px; line-height: 1.6; font-weight: 300; max-width: 70ch; }
@@ -740,7 +740,7 @@ textarea.ul { min-height: 130px; padding-top: 8px; resize: none; }
 .er-cita-flot--flor { left: 66.98%; top: -48.17%; width: 33.09%; --r: 0.0deg; z-index: -1; }
 
 .er-contacto-filas { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--tinta); }
-.er-conectamos__form, .er-newsletter { flex: 1 1 420px; display: flex; flex-direction: column; gap: 22px; padding: 56px; }
+.er-conectamos__form, .er-newsletter { flex: 1 1 420px; display: flex; flex-direction: column; gap: 18px; padding: 40px 48px; }
 .er-conectamos__form h2, .er-newsletter h2 { font-size: 48px; }
 .er-conectamos__enviar { align-self: flex-start; margin-top: auto; }
 .er-conectamos__form { position: relative; z-index: 2; border-right: 1px solid var(--tinta); }

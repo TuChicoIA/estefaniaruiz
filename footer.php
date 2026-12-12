@@ -6,7 +6,8 @@
             <div style="font-size:15px;line-height:1.6;font-weight:300">
                 <a href="mailto:hola@estefaniaruiz.com">hola@estefaniaruiz.com</a><br>
                 Email prensa<br>
-                <a href="#conectamos">Newsletter</a>
+                <a href="#conectamos">Newsletter</a><br>
+                <a href="<?php echo esc_url(home_url('/mis-libros/')); ?>">Tienda</a>
             </div>
         </div>
         <div class="er-footer__col er-footer__col--logo">
