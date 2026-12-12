@@ -175,7 +175,7 @@
 	mas.className = 'er-historia__mas';
 	mas.setAttribute('aria-label', 'Leer más');
 	mas.innerHTML = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 7l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-	cuerpo.insertAdjacentElement('afterend', mas);
+	cuerpo.appendChild(mas);
 
 	function actualizar() {
 		if (!window.matchMedia('(max-width: 767px)').matches) {

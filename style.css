@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.13.4
+Version: 0.14.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -457,6 +457,7 @@ img { max-width: 100%; display: block; }
 	margin-right: auto;
 }
 .er-historia__cuerpo p:first-child { margin-top: 0; }
+.er-historia__mas { display: none; }
 .fl { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-style: italic; color: var(--tinta); }
 .ul {
 	font: inherit;
@@ -606,14 +607,19 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 		background: linear-gradient(to bottom, transparent, var(--bg));
 	}
 	.er-historia__mas {
+		position: absolute;
+		right: 0;
+		bottom: 2px;
 		display: none;
-		margin: 14px auto 0;
+		padding: 0;
 		border: 0;
 		background: none;
+		appearance: none;
 		color: var(--tinta);
 		cursor: pointer;
+		line-height: 0;
 	}
-	.er-historia__mas.is-visible { display: flex; }
+	.er-historia__mas.is-visible { display: block; }
 	.er-historia__mas svg { animation: er-historia-mas-pulso 1.6s ease-in-out infinite; }
 	@keyframes er-historia-mas-pulso {
 		0%, 100% { transform: translateY(0); }
@@ -622,13 +628,16 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 
 	.er-conectamos__club { padding: 32px 24px; border-left: 0; border-top: 1px solid var(--tinta); }
 	.er-stamp {
-		padding: 28px 22px;
-		gap: 10px;
+		padding: 36px 26px;
+		gap: 8px;
 		overflow: hidden;
 	}
-	.er-stamp h3 { font-size: 24px; }
-	.er-stamp p { font-size: 13px; line-height: 1.5; }
-	.er-stamp__legal { font-size: 10px; }
+	.er-stamp h3 { font-size: 20px; }
+	.er-stamp p { font-size: 12px; line-height: 1.4; }
+	.er-stamp .fl { font-size: 9px; }
+	.er-stamp input.ul { min-height: 34px; }
+	.er-stamp .btn { min-height: 36px; padding: 0 20px; font-size: 11px; }
+	.er-stamp__legal { font-size: 9px; line-height: 1.35; }
 
 	.er-footer__columnas { flex-direction: column; }
 	.er-footer__col { flex-basis: auto; gap: 10px; }
@@ -824,11 +833,12 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 	.er-tienda-hero__scroll { display: none; }
 	.er-tienda-carrusel .er-libro { flex-basis: 78vw; }
 	.er-faq { flex-direction: column; padding: 32px 20px; gap: 24px; }
+	.er-faq__cabecera { align-items: center; text-align: center; }
 	.er-faq__titulo-a { font-size: 48px; }
-	.er-faq__titulo-b { margin: 2px 0 0 24px; font-size: 56px; }
+	.er-faq__titulo-b { margin: 2px 0 0; font-size: 56px; }
 	.er-faq__intro { max-width: none; }
-	.er-faq__botones { gap: 10px; }
-	.er-faq__botones .btn { flex: 1 1 auto; text-align: center; }
+	.er-faq__botones { justify-content: center; gap: 10px; }
+	.er-faq__botones .btn { flex: 0 1 auto; min-height: 36px; padding: 0 18px; font-size: 11px; }
 }
 
 /* ---------- Contacto ---------- */
