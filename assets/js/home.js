@@ -99,7 +99,8 @@
 			if (izq) izq.style.display = n <= 1 ? 'none' : '';
 			if (der) der.style.display = n <= 1 ? 'none' : '';
 			if (n <= 1) {
-				track.style.transform = 'translateX(0)';
+				indice = 0;
+				irA(indice, false);
 				return;
 			}
 			originales.forEach(function (libro) { track.appendChild(libro.cloneNode(true)); });
@@ -111,6 +112,7 @@
 
 		track.addEventListener('transitionend', function () {
 			moviendo = false;
+			if (n <= 1) return;
 			if (indice >= 2 * n) { indice -= n; irA(indice, false); }
 			else if (indice < n) { indice += n; irA(indice, false); }
 		});
