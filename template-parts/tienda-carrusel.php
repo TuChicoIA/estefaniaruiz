@@ -1,6 +1,7 @@
 <?php if (!defined('ABSPATH')) { exit; } ?>
 <?php
 /* Carrusel de productos reutilizable (home y Mis libros). Espera $er_carrusel y, opcionalmente, $er_carrusel_mod. */
+if (!isset($er_carrusel)) { $er_carrusel = []; }
 $er_mod = isset($er_carrusel_mod) ? ' ' . $er_carrusel_mod : '';
 ?>
 <div class="er-tienda-bloque">

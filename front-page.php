@@ -47,8 +47,10 @@
         ['slug' => 'los-secretos-de-la-cortesana-edicion-de-bolsillo', 'formato' => 'Bolsillo', 'categoria' => 'cortesana', 'gancho' => ['Edición revisada por la autora.', 'Para llevarla a cualquier parte.']],
         ['slug' => 'los-secretos-de-las-nereidas-edicion-de-bolsillo', 'formato' => 'Bolsillo', 'categoria' => 'cortesana', 'gancho' => ['La continuación, en bolsillo.', 'Para llevarla a cualquier parte.']],
     ];
-    $er_carrusel_mod = 'er-tienda-carrusel--home';
-    get_template_part('template-parts/tienda-carrusel');
+    get_template_part('template-parts/tienda-carrusel', null, [
+        'er_carrusel' => $er_carrusel,
+        'er_carrusel_mod' => 'er-tienda-carrusel--home',
+    ]);
     ?>
 </section>
 

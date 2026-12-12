@@ -42,7 +42,7 @@ $er_carrusel = [
     </div>
 </div>
 
-<?php get_template_part('template-parts/tienda-carrusel'); ?>
+<?php get_template_part('template-parts/tienda-carrusel', null, ['er_carrusel' => $er_carrusel]); ?>
 
 <section class="er-faq">
     <div class="er-faq__cabecera">
