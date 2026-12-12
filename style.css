@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.14.0
+Version: 0.15.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -545,6 +545,7 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 	padding: 22px 40px;
 	font-size: 13px;
 }
+.er-footer-m { display: none; }
 
 /* ---------- Móvil ---------- */
 @media (max-width: 767px) {
@@ -639,17 +640,42 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 	.er-stamp .btn { min-height: 36px; padding: 0 20px; font-size: 11px; }
 	.er-stamp__legal { font-size: 9px; line-height: 1.35; }
 
-	.er-footer__columnas { flex-direction: column; }
-	.er-footer__col { flex-basis: auto; gap: 10px; }
-	.er-footer__col--logo { order: 1; padding: 28px 24px 8px; }
-	.er-footer__col--contacto { order: 2; padding: 6px 24px; }
-	.er-footer__col--sigueme { order: 3; padding: 6px 24px 24px; }
-	.er-footer__col--logo img { height: 150px; }
-	.er-footer__enlaces { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 4px 0; font-size: 13px; }
-	.er-footer__enlaces > *:not(:last-child)::after { content: "—"; margin: 0 6px; opacity: .5; }
-	.er-footer__enlaces--social a { font-size: 11px; }
+	.er-footer__columnas, .er-footer__barra { display: none; }
 
-	.er-footer__col--divisor::before { display: none; }
+	.er-footer-m { display: block; }
+	.er-footer-m__fila {
+		border-top: 1px solid var(--tinta);
+		padding: 14px 20px;
+		text-align: center;
+	}
+	.er-footer-m__fila:first-child { border-top: 0; padding: 28px 20px 18px; }
+	.er-footer-m__fila--logo img { height: 150px; width: auto; }
+	.er-footer-m__fila--enlaces,
+	.er-footer-m__fila--social,
+	.er-footer-m__fila--legal {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 4px 0;
+	}
+	.er-footer-m__fila--enlaces a,
+	.er-footer-m__fila--social a {
+		font-size: 13px;
+		font-weight: 300;
+		text-decoration: none;
+		letter-spacing: .1em;
+		text-transform: uppercase;
+	}
+	.er-footer-m__fila--enlaces > *:not(:last-child)::after,
+	.er-footer-m__fila--social > *:not(:last-child)::after,
+	.er-footer-m__fila--legal > *:not(:last-child)::after {
+		content: "—";
+		margin: 0 6px;
+		opacity: .5;
+	}
+	.er-footer-m__fila--mail a { font-size: 14px; }
+	.er-footer-m__fila--legal a, .er-footer-m__fila--legal { font-size: 11px; }
+	.er-footer-m__fila--copy { font-size: 12px; }
 }
 
 /* ---------- Colibrí que sigue al cursor ---------- */

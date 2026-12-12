@@ -118,7 +118,7 @@
                 <p>Estudié Derecho y Administración de Empresas, e hice un máster en Marketing, pero mi verdadera pasión siempre fue escribir de madrugada. Gracias a Penguin Random House y Suma de Letras, mi primera novela, <em>Los secretos de la cortesana</em>, se convirtió en un bestseller, cumpliendo el sueño de infancia que tuve paseando por la librería Picasso. Y ahora Netflix ha comprado los derechos para convertirla en serie: Julia y Gonzalo cobrarán vida en pantalla.</p>
             </div>
         </div>
-        <div class="er-conectamos__club">
+        <div id="club" class="er-conectamos__club">
             <div class="er-stamp">
                 <div class="lbl">Club de cartas</div>
                 <h3 class="serif">¿Te atreves a unirte?</h3>
