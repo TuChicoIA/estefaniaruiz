@@ -95,7 +95,13 @@
 			var originales = Array.prototype.slice.call(track.children);
 			n = originales.length;
 			moviendo = false;
-			if (!n) return;
+			track.classList.toggle('er-tienda-carrusel__track--pocos', n <= 1);
+			if (izq) izq.style.display = n <= 1 ? 'none' : '';
+			if (der) der.style.display = n <= 1 ? 'none' : '';
+			if (n <= 1) {
+				track.style.transform = 'translateX(0)';
+				return;
+			}
 			originales.forEach(function (libro) { track.appendChild(libro.cloneNode(true)); });
 			var copiaAntes = originales.map(function (libro) { return libro.cloneNode(true); });
 			copiaAntes.reverse().forEach(function (libro) { track.insertBefore(libro, track.firstChild); });
