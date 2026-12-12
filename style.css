@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.12.3
+Version: 0.13.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -531,6 +531,8 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 	background: var(--tinta);
 }
 .er-footer__col--logo img { height: 190px; width: auto; }
+.er-footer__enlaces { display: flex; flex-direction: column; gap: 4px; font-size: 15px; font-weight: 300; }
+.er-footer__enlaces--social a { text-decoration: none; letter-spacing: .1em; text-transform: uppercase; font-size: 13px; }
 .er-footer__barra {
 	display: flex;
 	flex-wrap: wrap;
@@ -543,19 +545,98 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 /* ---------- Móvil ---------- */
 @media (max-width: 767px) {
 	.er-header__nav { display: none; }
-	.er-menu-toggle { display: flex; }
+	.er-menu-toggle { display: flex; align-self: center; width: 48px; height: 48px; }
+	.er-menu-toggle svg { width: 26px; height: 26px; }
+
+	.er-header.is-menu-abierto .er-header__nav {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		position: absolute;
+		top: 100%;
+		left: 0;
+		right: 0;
+		background: var(--bg);
+		border-bottom: 1px solid var(--tinta);
+		z-index: 99;
+	}
+	.er-header.is-menu-abierto .er-cell {
+		border-left: 0;
+		border-top: 1px solid var(--tinta);
+		justify-content: flex-start;
+		padding: 16px 24px;
+	}
+	.er-header.is-menu-abierto .er-lang__opciones { position: static; border: 0; }
 
 	.er-netflix { grid-template-columns: 1fr; }
-	.er-netflix__texto { padding: 32px 24px; }
+	.er-netflix__media { padding: 20px; }
+	.er-netflix__texto { padding: 16px 24px 32px; gap: 18px; }
+	.er-netflix__texto .btn { align-self: center; }
 	.er-netflix__fecha { font-size: 32px; }
 
 	.er-libros__grid { grid-template-columns: 1fr; }
 	.er-libro { border-left: 0; border-top: 1px solid var(--tinta); }
 	.er-libro:first-child { border-top: 0; }
 
+	.er-tienda-filtro { flex-wrap: nowrap; gap: 2px; padding: 10px 14px; }
+	.er-tienda-filtro button { padding: 4px 5px; font-size: 10.5px; letter-spacing: .01em; }
+
+	.er-testimonios__avatar { width: 30px; height: 30px; font-size: 13px; }
+	.er-testimonios__nombre { font-size: 12.5px; }
+	.er-testimonios__lugar { font-size: 11px; }
+	.er-testimonios__quien { gap: 8px; }
+
 	.er-conectamos__bio { padding: 40px 24px; }
 	.er-conectamos__bio h2 { font-size: 40px; }
+	.er-conectamos__bio-titulo { max-width: 220px; }
+
+	.er-historia__cuerpo.is-clamped {
+		max-height: 148px;
+		overflow: hidden;
+		position: relative;
+		transition: max-height .6s ease;
+	}
+	.er-historia__cuerpo.is-clamped::after {
+		content: "";
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		height: 56px;
+		background: linear-gradient(to bottom, transparent, var(--bg));
+	}
+	.er-historia__mas {
+		display: none;
+		margin: 14px auto 0;
+		border: 0;
+		background: none;
+		color: var(--tinta);
+		cursor: pointer;
+	}
+	.er-historia__mas.is-visible { display: flex; }
+	.er-historia__mas svg { animation: er-historia-mas-pulso 1.6s ease-in-out infinite; }
+	@keyframes er-historia-mas-pulso {
+		0%, 100% { transform: translateY(0); }
+		50% { transform: translateY(5px); }
+	}
+
 	.er-conectamos__club { padding: 32px 24px; border-left: 0; border-top: 1px solid var(--tinta); }
+	.er-stamp {
+		padding: 28px 22px;
+		gap: 10px;
+		overflow: hidden;
+	}
+	.er-stamp h3 { font-size: 24px; }
+	.er-stamp p { font-size: 13px; line-height: 1.5; }
+	.er-stamp__legal { font-size: 10px; }
+
+	.er-footer__columnas { flex-direction: column; }
+	.er-footer__col--logo { padding: 28px 24px 16px; }
+	.er-footer__col--logo img { height: 110px; }
+	.er-footer__col { padding: 20px 24px; }
+	.er-footer__enlaces { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 4px 0; font-size: 13px; }
+	.er-footer__enlaces > *:not(:last-child)::after { content: "—"; margin: 0 6px; opacity: .5; }
+	.er-footer__enlaces--social a { font-size: 11px; }
 
 	.er-footer__col { border-top: 1px solid var(--tinta); }
 	.er-footer__col:first-child { border-top: 0; }

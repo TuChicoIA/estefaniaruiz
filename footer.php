@@ -1,27 +1,27 @@
 <?php if (!defined('ABSPATH')) { exit; } ?>
 <footer class="er-footer">
     <div class="er-footer__columnas">
-        <div class="er-footer__col">
-            <div class="lbl">Contacto</div>
-            <div style="font-size:15px;line-height:1.6;font-weight:300">
-                <a href="mailto:hola@estefaniaruiz.com">hola@estefaniaruiz.com</a><br>
-                Email prensa<br>
-                <a href="#conectamos">Newsletter</a><br>
-                <a href="<?php echo esc_url(home_url('/mis-libros/')); ?>">Tienda</a>
-            </div>
-        </div>
         <div class="er-footer__col er-footer__col--logo">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/img/ovalo-estef.png')); ?>" alt="Estefanía Ruiz">
         </div>
         <div class="er-footer__col">
+            <div class="lbl">Contacto</div>
+            <div class="er-footer__enlaces">
+                <a href="mailto:hola@estefaniaruiz.com">hola@estefaniaruiz.com</a>
+                <span>Email prensa</span>
+                <a href="#conectamos">Newsletter</a>
+                <a href="<?php echo esc_url(home_url('/mis-libros/')); ?>">Tienda</a>
+            </div>
+        </div>
+        <div class="er-footer__col">
             <div class="lbl">Sígueme</div>
-            <div style="font-size:15px;line-height:1.6;font-weight:300;display:flex;flex-direction:column;gap:4px">
-                <a href="#" style="text-decoration:none;letter-spacing:.1em;text-transform:uppercase;font-size:13px">Instagram</a>
-                <a href="#" style="text-decoration:none;letter-spacing:.1em;text-transform:uppercase;font-size:13px">YouTube</a>
-                <a href="#" style="text-decoration:none;letter-spacing:.1em;text-transform:uppercase;font-size:13px">TikTok</a>
-                <a href="#" style="text-decoration:none;letter-spacing:.1em;text-transform:uppercase;font-size:13px">Facebook</a>
-                <a href="#" style="text-decoration:none;letter-spacing:.1em;text-transform:uppercase;font-size:13px">Goodreads</a>
-                <a href="#" style="text-decoration:none;letter-spacing:.1em;text-transform:uppercase;font-size:13px">Pinterest</a>
+            <div class="er-footer__enlaces er-footer__enlaces--social">
+                <a href="#">Instagram</a>
+                <a href="#">YouTube</a>
+                <a href="#">TikTok</a>
+                <a href="#">Facebook</a>
+                <a href="#">Goodreads</a>
+                <a href="#">Pinterest</a>
             </div>
         </div>
     </div>
