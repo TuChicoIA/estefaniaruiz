@@ -31,7 +31,7 @@ $er_mod = isset($args['er_carrusel_mod']) ? ' ' . $args['er_carrusel_mod'] : '';
             </div>
         </article>
         <?php endforeach; ?>
-        <article class="er-libro er-libro--proximamente" data-categoria="cortesana">
+        <article class="er-libro er-libro--proximamente" data-categoria="saga-cortesana">
             <img class="er-libro__portada" src="<?php echo esc_url(get_theme_file_uri('assets/img/portada-monteros.jpg')); ?>" alt="Portada de Los secretos de los Monteros">
             <h3 class="serif">Los secretos de los Monteros</h3>
             <div class="er-libro__precio">
@@ -51,7 +51,7 @@ $er_mod = isset($args['er_carrusel_mod']) ? ' ' . $args['er_carrusel_mod'] : '';
 </section>
 <div class="er-tienda-filtro" role="group" aria-label="Filtrar por colección">
     <button type="button" class="is-active" data-categoria="todos">Todos</button>
-    <button type="button" data-categoria="cortesana">Saga cortesana</button>
+    <button type="button" data-categoria="saga-cortesana">Saga cortesana</button>
     <button type="button" data-categoria="packs">Packs</button>
     <button type="button" data-categoria="otros">Otros</button>
 </div>

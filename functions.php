@@ -51,3 +51,65 @@ function er_boton_precio($p) {
     $precio = html_entity_decode(wp_strip_all_tags(wc_price($p->get_price())), ENT_QUOTES, 'UTF-8');
     return 'Añadir por ' . $precio;
 }
+
+/*
+ * Copy editorial (formato y gancho de dos líneas) para los productos ya curados.
+ * Un producto nuevo que no esté aquí se genera automáticamente a partir de sus propios datos
+ * (atributo "Formato" y descripción corta); no hace falta tocar este archivo para que aparezca.
+ */
+function er_carrusel_copy() {
+    return [
+        'los-secretos-de-la-cortesana' => ['formato' => 'Tapa blanda', 'gancho' => ['El bestseller que lo empezó todo.', 'Próximamente en Netflix.']],
+        'los-secretos-de-las-nereidas' => ['formato' => 'Tapa blanda', 'gancho' => ['La continuación que todas esperaban.', 'El regreso de Julia a Palacio.']],
+        'mangata' => ['formato' => 'Tapa blanda', 'gancho' => ['Un thriller oscuro y muy distinto.', 'Nada es lo que parece.']],
+        'pack-bolsillo-cortesana-nereidas' => ['formato' => 'Bolsillo', 'gancho' => ['Las dos novelas en edición de bolsillo.', 'Para empezar o completar la colección.']],
+        'los-secretos-de-la-cortesana-edicion-de-bolsillo' => ['formato' => 'Bolsillo', 'gancho' => ['Edición revisada por la autora.', 'Para llevarla a cualquier parte.']],
+        'los-secretos-de-las-nereidas-edicion-de-bolsillo' => ['formato' => 'Bolsillo', 'gancho' => ['La continuación, en bolsillo.', 'Para llevarla a cualquier parte.']],
+    ];
+}
+
+/* Formato de un producto: copy editorial > atributo "Formato" de WooCommerce > valor por defecto. */
+function er_formato_producto($p) {
+    $copy = er_carrusel_copy();
+    $slug = $p->get_slug();
+    if (isset($copy[$slug]['formato'])) return $copy[$slug]['formato'];
+    $attr = $p->get_attribute('formato');
+    return $attr ? $attr : 'Tapa blanda';
+}
+
+/* Gancho de dos líneas: copy editorial > resumen automático de la descripción corta. */
+function er_gancho_producto($p) {
+    $copy = er_carrusel_copy();
+    $slug = $p->get_slug();
+    if (isset($copy[$slug]['gancho'])) return $copy[$slug]['gancho'];
+    $texto = trim(wp_strip_all_tags($p->get_short_description()));
+    $frases = $texto ? preg_split('/(?<=[.!?])\s+/', $texto, 3, PREG_SPLIT_NO_EMPTY) : [];
+    return [$frases[0] ?? 'Descúbrelo en la tienda.', $frases[1] ?? ''];
+}
+
+/* Categorías de WooCommerce del producto (slugs separados por espacio), usadas por el filtro del carrusel. */
+function er_categoria_producto($p) {
+    $terms = wp_get_post_terms($p->get_id(), 'product_cat', ['fields' => 'slugs']);
+    return is_array($terms) ? implode(' ', $terms) : '';
+}
+
+/*
+ * Productos publicados para los carruseles de tienda (home y Mis libros).
+ * La categoría de cada uno sale de "Productos > Categorías" en WordPress: para que un
+ * producto nuevo aparezca en el filtro correcto (Saga cortesana / Packs / Otros) basta con
+ * asignarle esa categoría al crear su ficha, sin tocar código.
+ */
+function er_carrusel_productos() {
+    if (!function_exists('wc_get_products')) return [];
+    $productos = wc_get_products(['status' => 'publish', 'limit' => -1, 'orderby' => 'menu_order', 'order' => 'ASC']);
+    $items = [];
+    foreach ($productos as $p) {
+        $items[] = [
+            'slug' => $p->get_slug(),
+            'formato' => er_formato_producto($p),
+            'categoria' => er_categoria_producto($p),
+            'gancho' => er_gancho_producto($p),
+        ];
+    }
+    return $items;
+}

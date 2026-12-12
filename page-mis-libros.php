@@ -3,15 +3,7 @@
 
 <?php
 $er_destacado = er_producto_por_slug('los-secretos-de-la-cortesana');
-
-$er_carrusel = [
-    ['slug' => 'los-secretos-de-la-cortesana', 'formato' => 'Tapa blanda', 'categoria' => 'cortesana', 'gancho' => ['El bestseller que lo empezó todo.', 'Próximamente en Netflix.']],
-    ['slug' => 'los-secretos-de-las-nereidas', 'formato' => 'Tapa blanda', 'categoria' => 'cortesana', 'gancho' => ['La continuación que todas esperaban.', 'El regreso de Julia a Palacio.']],
-    ['slug' => 'mangata', 'formato' => 'Tapa blanda', 'categoria' => 'otros', 'gancho' => ['Un thriller oscuro y muy distinto.', 'Nada es lo que parece.']],
-    ['slug' => 'pack-bolsillo-cortesana-nereidas', 'formato' => 'Bolsillo', 'categoria' => 'cortesana packs', 'gancho' => ['Las dos novelas en edición de bolsillo.', 'Para empezar o completar la colección.']],
-    ['slug' => 'los-secretos-de-la-cortesana-edicion-de-bolsillo', 'formato' => 'Bolsillo', 'categoria' => 'cortesana', 'gancho' => ['Edición revisada por la autora.', 'Para llevarla a cualquier parte.']],
-    ['slug' => 'los-secretos-de-las-nereidas-edicion-de-bolsillo', 'formato' => 'Bolsillo', 'categoria' => 'cortesana', 'gancho' => ['La continuación, en bolsillo.', 'Para llevarla a cualquier parte.']],
-];
+$er_carrusel = er_carrusel_productos();
 ?>
 
 <section class="er-tienda-hero">
