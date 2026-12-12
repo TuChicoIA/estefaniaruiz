@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.15.0
+Version: 0.16.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -429,12 +429,13 @@ img { max-width: 100%; display: block; }
 	padding: 32px 56px 88px;
 }
 .er-conectamos__bio-titulo {
-	width: 100%;
-	max-width: 380px;
-	aspect-ratio: 595.28 / 124;
-	background: var(--tinta);
-	-webkit-mask: url("assets/img/mi-historia.svg") center/100% 100% no-repeat;
-	mask: url("assets/img/mi-historia.svg") center/100% 100% no-repeat;
+	margin: 0;
+	font-family: 'DesMontilles', 'Cormorant Garamond', serif;
+	font-weight: normal;
+	color: var(--tinta);
+	font-size: 90px;
+	line-height: 1;
+	transform: rotate(-5deg);
 }
 .er-historia__luna { position: relative; width: 150px; height: 44px; margin-top: -8px; }
 .er-historia__luna span {
@@ -590,7 +591,7 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 
 	.er-conectamos__bio { padding: 40px 24px; }
 	.er-conectamos__bio h2 { font-size: 40px; }
-	.er-conectamos__bio-titulo { max-width: 220px; }
+	.er-conectamos__bio-titulo { font-size: 46px; }
 
 	.er-historia__cuerpo.is-clamped {
 		max-height: 148px;
@@ -605,7 +606,7 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 		right: 0;
 		bottom: 0;
 		height: 56px;
-		background: linear-gradient(to bottom, transparent, var(--bg));
+		background: linear-gradient(to bottom, transparent, var(--arena));
 	}
 	.er-historia__mas {
 		position: absolute;
@@ -649,6 +650,7 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 		text-align: center;
 	}
 	.er-footer-m__fila:first-child { border-top: 0; padding: 28px 20px 18px; }
+	.er-footer-m__fila--logo + .er-footer-m__fila { border-top: 0; }
 	.er-footer-m__fila--logo img { height: 150px; width: auto; }
 	.er-footer-m__fila--enlaces,
 	.er-footer-m__fila--social,
@@ -667,12 +669,12 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 		text-transform: uppercase;
 	}
 	.er-footer-m__fila--enlaces > *:not(:last-child)::after,
-	.er-footer-m__fila--social > *:not(:last-child)::after,
-	.er-footer-m__fila--legal > *:not(:last-child)::after {
+	.er-footer-m__fila--social > *:not(:last-child)::after {
 		content: "—";
 		margin: 0 6px;
 		opacity: .5;
 	}
+	.er-footer-m__fila--legal { gap: 4px 14px; }
 	.er-footer-m__fila--mail a { font-size: 14px; }
 	.er-footer-m__fila--legal a, .er-footer-m__fila--legal { font-size: 11px; }
 	.er-footer-m__fila--copy { font-size: 12px; }
