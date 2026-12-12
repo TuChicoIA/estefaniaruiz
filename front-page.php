@@ -97,11 +97,11 @@
         ['cita' => 'Es un placer para mí invitaros a entrar a otra época con los mismos secretos y cuartos rojos.', 'autor' => 'Rayden', 'lugar' => ''],
         ['cita' => 'Magnética. Mágica. Cautivadora. Sensual. Culta. Intensa. Divertida. Arrolladora. Romántica. Poderosa. Soñadora. Adictiva. Valiente. Apasionante. Parecería que estoy describiendo esta obra, que también, pero me estoy refiriendo a su autora. Estefanía es brillante y en este libro podemos encontrar toda su luz.', 'autor' => 'Cristina Pedroche', 'lugar' => ''],
         ['cita' => 'Estefanía logra con éxito en este libro abrirnos las puertas a sus fantasías y a su mundo interior. Y nos ayuda a viajar a través del tiempo a una época donde la sexualidad de la mujer estaba completamente oprimida.', 'autor' => 'Lucía Rivera', 'lugar' => ''],
-        /* Cards provisionales: ocupan el espacio hasta tener mas testimonios reales. */
-        ['cita' => '[Testimonio pendiente]', 'autor' => '[Nombre]', 'lugar' => '[Ciudad]'],
-        ['cita' => '[Testimonio pendiente]', 'autor' => '[Nombre]', 'lugar' => '[Ciudad]'],
-        ['cita' => '[Testimonio pendiente]', 'autor' => '[Nombre]', 'lugar' => '[Ciudad]'],
-        ['cita' => '[Testimonio pendiente]', 'autor' => '[Nombre]', 'lugar' => '[Ciudad]'],
+        ['cita' => 'La trama más apasionante que leerás este año. Con un toque de picantón, aroma de liberación y esencia de amor.', 'autor' => 'Xuso Jones', 'lugar' => ''],
+        ['cita' => 'No os perdáis la versión castiza de Los Bridgerton.', 'autor' => 'Cecilia Múzquiz', 'lugar' => 'Directora revista Cosmopolitan'],
+        ['cita' => 'El feminismo implícito en Los secretos de las nereidas no es una declaración beligerante, sino una celebración de la sororidad. Estefanía retrata una sociedad secreta donde las mujeres encuentran fuerza en la unidad, un mensaje que, tres siglos después, sigue siendo profundamente relevante.', 'autor' => 'Rodrigo Díaz Peco', 'lugar' => 'El Generacional'],
+        ['cita' => 'Una historia donde la sexualidad y la sangre dan paso a los sueños y a las pesadillas.', 'autor' => 'Myriam Renedo Estévez', 'autor_url' => 'https://elgeneracionalpost.com/author/myriamrenedo', 'lugar' => 'El Generacional'],
+        ['cita' => 'La novela erótica de la almeriense Estefanía Ruiz da el salto a Netflix: ya tiene fecha de estreno y primeras imágenes.', 'autor' => 'La Voz de Almería', 'lugar' => ''],
     ];
     ?>
     <div class="er-testimonios__fondo" aria-hidden="true">
@@ -115,7 +115,13 @@
                 <div class="er-testimonios__quien">
                     <span class="er-testimonios__avatar" aria-hidden="true"><?php echo esc_html(mb_strtoupper(mb_substr($t['autor'], 0, 1))); ?></span>
                     <span>
-                        <span class="er-testimonios__nombre"><?php echo esc_html($t['autor']); ?></span>
+                        <span class="er-testimonios__nombre">
+                            <?php if (!empty($t['autor_url'])) : ?>
+                            <a href="<?php echo esc_url($t['autor_url']); ?>" target="_blank" rel="noopener"><?php echo esc_html($t['autor']); ?></a>
+                            <?php else : ?>
+                            <?php echo esc_html($t['autor']); ?>
+                            <?php endif; ?>
+                        </span>
                         <span class="er-testimonios__lugar"><?php echo esc_html($t['lugar']); ?></span>
                     </span>
                 </div>
