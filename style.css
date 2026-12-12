@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.12.0
+Version: 0.12.1
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -543,12 +543,34 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 	font-size: 13px;
 }
 
+/* ---------- Tablet y móvil (hero apilado, sin posicionamiento absoluto en vw) ---------- */
+@media (max-width: 1024px) {
+	.er-hero2 {
+		height: auto;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 20px;
+		padding: 32px 24px 48px;
+	}
+	.er-hero2__titulo { order: 1; width: 100%; max-width: 440px; margin: 0 auto; }
+	.er-hero2__foto {
+		order: 2;
+		position: static;
+		width: 100%;
+		max-width: 360px;
+		height: auto;
+		aspect-ratio: 3 / 4;
+	}
+	.er-hero2__guion { order: 3; position: static; width: 70%; max-width: 280px; }
+	.er-hero2__parrafo { order: 4; position: static; width: 100%; max-width: 440px; text-align: center; }
+	.er-hero2__boton { order: 5; position: static; }
+}
+
 /* ---------- Móvil ---------- */
 @media (max-width: 767px) {
 	.er-header__nav { display: none; }
 	.er-menu-toggle { display: flex; }
-
-	/* Hero: composición móvil pendiente (ver traspaso); de momento se reescala igual que en escritorio. */
 
 	.er-netflix { grid-template-columns: 1fr; }
 	.er-netflix__texto { padding: 32px 24px; }
