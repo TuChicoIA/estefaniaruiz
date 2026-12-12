@@ -39,56 +39,17 @@
             <?php endfor; ?>
         </div>
     </div>
-    <div class="er-libros__grid er-reveal-stagger">
-        <?php
-        /* Catálogo temporal: pasará a WC_Product_Query en cuanto existan los productos de WooCommerce. */
-        $er_libros = [
-            [
-                'portada' => 'portada-cortesana.jpg',
-                'titulo'  => 'Los secretos de la cortesana',
-                'precio'  => '21,90 €',
-                'boton'   => 'Añadir al carrito',
-            ],
-            [
-                'portada' => 'portada-nereidas.jpg',
-                'titulo'  => 'Los secretos de las nereidas',
-                'precio'  => '21,90 €',
-                'boton'   => 'Añadir al carrito',
-            ],
-            [
-                'portada' => 'portada-mangata.jpg',
-                'titulo'  => 'Mangata',
-                'precio'  => '19,90 €',
-                'boton'   => 'Añadir al carrito',
-            ],
-            [
-                'portada' => null,
-                'titulo'  => 'Los secretos de los Monteros',
-                'precio'  => 'Próximamente',
-                'boton'   => 'Próximamente',
-            ],
-        ];
-        foreach ($er_libros as $libro) :
-        ?>
-        <article class="er-libro">
-            <?php if ($libro['portada']) : ?>
-                <img class="er-libro__portada" src="<?php echo esc_url(get_theme_file_uri('assets/img/' . $libro['portada'])); ?>" alt="Portada de <?php echo esc_attr($libro['titulo']); ?>">
-            <?php else : ?>
-                <div class="er-libro__placeholder">[Portada · pendiente]</div>
-            <?php endif; ?>
-            <h3 class="serif"><?php echo esc_html($libro['titulo']); ?></h3>
-            <div class="er-libro__precio">
-                <span><?php echo esc_html($libro['precio']); ?></span>
-                <span>[Formato]</span>
-            </div>
-            <div class="er-libro__gancho">
-                <div>[Gancho · una línea]</div>
-                <div>[Dedicatoria]</div>
-            </div>
-            <a class="btn<?php echo $libro['portada'] ? '' : ' btn-verde'; ?>" href="#"><?php echo esc_html($libro['boton']); ?></a>
-        </article>
-        <?php endforeach; ?>
-    </div>
+    <?php
+    $er_carrusel = [
+        ['slug' => 'los-secretos-de-las-nereidas', 'formato' => 'Tapa blanda', 'categoria' => 'cortesana', 'gancho' => ['La continuación que todas esperaban.', 'El regreso de Julia a Palacio.']],
+        ['slug' => 'mangata', 'formato' => 'Tapa blanda', 'categoria' => 'otros', 'gancho' => ['Un thriller oscuro y muy distinto.', 'Nada es lo que parece.']],
+        ['slug' => 'pack-bolsillo-cortesana-nereidas', 'formato' => 'Bolsillo', 'categoria' => 'cortesana packs', 'gancho' => ['Las dos novelas en edición de bolsillo.', 'Para empezar o completar la colección.']],
+        ['slug' => 'los-secretos-de-la-cortesana-edicion-de-bolsillo', 'formato' => 'Bolsillo', 'categoria' => 'cortesana', 'gancho' => ['Edición revisada por la autora.', 'Para llevarla a cualquier parte.']],
+        ['slug' => 'los-secretos-de-las-nereidas-edicion-de-bolsillo', 'formato' => 'Bolsillo', 'categoria' => 'cortesana', 'gancho' => ['La continuación, en bolsillo.', 'Para llevarla a cualquier parte.']],
+    ];
+    $er_carrusel_mod = 'er-tienda-carrusel--home';
+    get_template_part('template-parts/tienda-carrusel');
+    ?>
 </section>
 
 <section class="er-testimonios" aria-roledescription="carrusel" aria-label="Testimonios">

@@ -5,11 +5,11 @@
 $er_destacado = er_producto_por_slug('los-secretos-de-la-cortesana');
 
 $er_carrusel = [
-    ['slug' => 'los-secretos-de-las-nereidas', 'formato' => 'Tapa blanda', 'gancho' => ['La continuación que todas esperaban.', 'El regreso de Julia a Palacio.']],
-    ['slug' => 'mangata', 'formato' => 'Tapa blanda', 'gancho' => ['Un thriller oscuro y muy distinto.', 'Nada es lo que parece.']],
-    ['slug' => 'pack-bolsillo-cortesana-nereidas', 'formato' => 'Bolsillo', 'gancho' => ['Las dos novelas en edición de bolsillo.', 'Para empezar o completar la colección.']],
-    ['slug' => 'los-secretos-de-la-cortesana-edicion-de-bolsillo', 'formato' => 'Bolsillo', 'gancho' => ['Edición revisada por la autora.', 'Para llevarla a cualquier parte.']],
-    ['slug' => 'los-secretos-de-las-nereidas-edicion-de-bolsillo', 'formato' => 'Bolsillo', 'gancho' => ['La continuación, en bolsillo.', 'Para llevarla a cualquier parte.']],
+    ['slug' => 'los-secretos-de-las-nereidas', 'formato' => 'Tapa blanda', 'categoria' => 'cortesana', 'gancho' => ['La continuación que todas esperaban.', 'El regreso de Julia a Palacio.']],
+    ['slug' => 'mangata', 'formato' => 'Tapa blanda', 'categoria' => 'otros', 'gancho' => ['Un thriller oscuro y muy distinto.', 'Nada es lo que parece.']],
+    ['slug' => 'pack-bolsillo-cortesana-nereidas', 'formato' => 'Bolsillo', 'categoria' => 'cortesana packs', 'gancho' => ['Las dos novelas en edición de bolsillo.', 'Para empezar o completar la colección.']],
+    ['slug' => 'los-secretos-de-la-cortesana-edicion-de-bolsillo', 'formato' => 'Bolsillo', 'categoria' => 'cortesana', 'gancho' => ['Edición revisada por la autora.', 'Para llevarla a cualquier parte.']],
+    ['slug' => 'los-secretos-de-las-nereidas-edicion-de-bolsillo', 'formato' => 'Bolsillo', 'categoria' => 'cortesana', 'gancho' => ['La continuación, en bolsillo.', 'Para llevarla a cualquier parte.']],
 ];
 ?>
 
@@ -42,49 +42,7 @@ $er_carrusel = [
     </div>
 </div>
 
-<section class="er-tienda-carrusel" id="carrusel">
-    <button class="er-tienda-carrusel__flecha er-tienda-carrusel__flecha--izq" type="button" aria-label="Anteriores">‹</button>
-    <div class="er-tienda-carrusel__track">
-        <?php foreach ($er_carrusel as $item) :
-            $p = er_producto_por_slug($item['slug']);
-            if (!$p) continue;
-        ?>
-        <article class="er-libro">
-            <a href="<?php echo esc_url($p->get_permalink()); ?>">
-                <img class="er-libro__portada" src="<?php echo esc_url(er_portada_producto($p)); ?>" alt="Portada de <?php echo esc_attr($p->get_name()); ?>">
-            </a>
-            <h3 class="serif"><a href="<?php echo esc_url($p->get_permalink()); ?>"><?php echo esc_html($p->get_name()); ?></a></h3>
-            <div class="er-libro__precio">
-                <span><?php echo esc_html($item['formato']); ?></span>
-                <a class="lbl" href="<?php echo esc_url($p->get_permalink()); ?>">Ver ficha</a>
-            </div>
-            <div class="er-libro__gancho">
-                <div><?php echo esc_html($item['gancho'][0]); ?></div>
-                <div><?php echo esc_html($item['gancho'][1]); ?></div>
-            </div>
-            <div class="er-libro__botones">
-                <a class="btn" href="<?php echo esc_url($p->add_to_cart_url()); ?>"><?php echo esc_html(er_boton_precio($p)); ?></a>
-            </div>
-        </article>
-        <?php endforeach; ?>
-        <article class="er-libro er-libro--proximamente">
-            <img class="er-libro__portada" src="<?php echo esc_url(get_theme_file_uri('assets/img/portada-monteros.jpg')); ?>" alt="Portada de Los secretos de los Monteros">
-            <h3 class="serif">Los secretos de los Monteros</h3>
-            <div class="er-libro__precio">
-                <span>Próximamente</span>
-                <span>Tapa blanda</span>
-            </div>
-            <div class="er-libro__gancho">
-                <div>La nueva novela de Estefanía Ruiz.</div>
-                <div>Disponible muy pronto.</div>
-            </div>
-            <div class="er-libro__botones">
-                <a class="btn" href="#">Guardar preventa</a>
-            </div>
-        </article>
-    </div>
-    <button class="er-tienda-carrusel__flecha er-tienda-carrusel__flecha--der" type="button" aria-label="Siguientes">›</button>
-</section>
+<?php get_template_part('template-parts/tienda-carrusel'); ?>
 
 <section class="er-faq">
     <div class="er-faq__cabecera">

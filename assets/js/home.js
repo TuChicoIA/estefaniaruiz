@@ -65,22 +65,17 @@
 })();
 
 (function () {
-	document.querySelectorAll('.er-tienda-carrusel').forEach(function (carrusel) {
+	document.querySelectorAll('.er-tienda-bloque').forEach(function (bloque) {
+		var carrusel = bloque.querySelector('.er-tienda-carrusel');
+		if (!carrusel) return;
 		var track = carrusel.querySelector('.er-tienda-carrusel__track');
 		var izq = carrusel.querySelector('.er-tienda-carrusel__flecha--izq');
 		var der = carrusel.querySelector('.er-tienda-carrusel__flecha--der');
+		var filtro = bloque.querySelector('.er-tienda-filtro');
 		if (!track) return;
 
-		var originales = Array.prototype.slice.call(track.children);
-		var n = originales.length;
-		if (!n) return;
-
-		originales.forEach(function (libro) { track.appendChild(libro.cloneNode(true)); });
-		var copiaAntes = originales.map(function (libro) { return libro.cloneNode(true); });
-		copiaAntes.reverse().forEach(function (libro) { track.insertBefore(libro, track.firstChild); });
-
-		var indice = n;
-		var moviendo = false;
+		var maestro = Array.prototype.slice.call(track.children);
+		var n = 0, indice = 0, moviendo = false;
 
 		function paso() {
 			var libro = track.querySelector('.er-libro');
@@ -94,7 +89,19 @@
 				track.classList.remove('is-saltando');
 			}
 		}
-		irA(indice, false);
+		function construir(items) {
+			track.innerHTML = '';
+			items.forEach(function (libro) { track.appendChild(libro.cloneNode(true)); });
+			var originales = Array.prototype.slice.call(track.children);
+			n = originales.length;
+			moviendo = false;
+			if (!n) return;
+			originales.forEach(function (libro) { track.appendChild(libro.cloneNode(true)); });
+			var copiaAntes = originales.map(function (libro) { return libro.cloneNode(true); });
+			copiaAntes.reverse().forEach(function (libro) { track.insertBefore(libro, track.firstChild); });
+			indice = n;
+			irA(indice, false);
+		}
 
 		track.addEventListener('transitionend', function () {
 			moviendo = false;
@@ -103,17 +110,35 @@
 		});
 
 		if (izq) izq.addEventListener('click', function () {
-			if (moviendo) return;
+			if (moviendo || !n) return;
 			moviendo = true;
 			indice--;
 			irA(indice, true);
 		});
 		if (der) der.addEventListener('click', function () {
-			if (moviendo) return;
+			if (moviendo || !n) return;
 			moviendo = true;
 			indice++;
 			irA(indice, true);
 		});
-		window.addEventListener('resize', function () { irA(indice, false); });
+		window.addEventListener('resize', function () { if (n) irA(indice, false); });
+
+		construir(maestro);
+
+		if (filtro) {
+			var botones = Array.prototype.slice.call(filtro.querySelectorAll('button'));
+			botones.forEach(function (btn) {
+				btn.addEventListener('click', function () {
+					botones.forEach(function (b) { b.classList.remove('is-active'); });
+					btn.classList.add('is-active');
+					var cat = btn.getAttribute('data-categoria');
+					var items = (cat === 'todos') ? maestro : maestro.filter(function (libro) {
+						var cs = (libro.getAttribute('data-categoria') || '').split(' ');
+						return cs.indexOf(cat) !== -1;
+					});
+					construir(items);
+				});
+			});
+		}
 	});
 })();
