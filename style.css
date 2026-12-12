@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.13.1
+Version: 0.13.2
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -521,7 +521,10 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 	gap: 18px;
 	padding: 40px 24px;
 }
-.er-footer__col:not(:first-child)::before {
+.er-footer__col--contacto { order: 1; }
+.er-footer__col--logo { order: 2; }
+.er-footer__col--sigueme { order: 3; }
+.er-footer__col--divisor::before {
 	content: "";
 	position: absolute;
 	left: 0;
@@ -628,16 +631,15 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 	.er-stamp__legal { font-size: 10px; }
 
 	.er-footer__columnas { flex-direction: column; }
-	.er-footer__col--logo { padding: 28px 24px 16px; }
-	.er-footer__col--logo img { height: 110px; }
-	.er-footer__col { padding: 20px 24px; }
+	.er-footer__col--logo { order: 1; padding: 28px 24px 8px; }
+	.er-footer__col--contacto { order: 2; padding: 6px 24px; }
+	.er-footer__col--sigueme { order: 3; padding: 6px 24px 24px; }
+	.er-footer__col--logo img { height: 150px; }
 	.er-footer__enlaces { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 4px 0; font-size: 13px; }
 	.er-footer__enlaces > *:not(:last-child)::after { content: "—"; margin: 0 6px; opacity: .5; }
 	.er-footer__enlaces--social a { font-size: 11px; }
 
-	.er-footer__col { border-top: 1px solid var(--tinta); }
-	.er-footer__col:first-child { border-top: 0; }
-	.er-footer__col::before { display: none; }
+	.er-footer__col--divisor::before { display: none; }
 }
 
 /* ---------- Colibrí que sigue al cursor ---------- */
@@ -820,7 +822,12 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 	.er-tienda-hero__portada { flex-basis: auto; width: 60vw; }
 	.er-tienda-hero__scroll { display: none; }
 	.er-tienda-carrusel .er-libro { flex-basis: 78vw; }
-	.er-faq { flex-direction: column; padding: 32px 20px; }
+	.er-faq { flex-direction: column; padding: 32px 20px; gap: 24px; }
+	.er-faq__titulo-a { font-size: 48px; }
+	.er-faq__titulo-b { margin: 2px 0 0 24px; font-size: 56px; }
+	.er-faq__intro { max-width: none; }
+	.er-faq__botones { gap: 10px; }
+	.er-faq__botones .btn { flex: 1 1 auto; text-align: center; }
 }
 
 /* ---------- Contacto ---------- */
