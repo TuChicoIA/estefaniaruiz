@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.12.2
+Version: 0.12.3
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -417,9 +417,6 @@ img { max-width: 100%; display: block; }
 .er-flot--carta { left: 39.41%; top: 72.49%; width: 12.93%; --r: 7deg; z-index: 4; --d: .22s; }
 @media (prefers-reduced-motion: reduce) {
 	.er-flot { transition: none; opacity: 1; transform: rotate(var(--r, 0deg)); }
-}
-@media (max-width: 767px) {
-	.er-historia__flotantes { display: none; }
 }
 .er-conectamos__bio {
 	flex: 1 1 420px;
@@ -872,4 +869,8 @@ select.ul { appearance: none; cursor: pointer; }
 	.er-hero2__guion { order: 3; position: static; width: 70%; max-width: 280px; }
 	.er-hero2__parrafo { order: 4; position: static; width: 100%; max-width: 440px; text-align: center; }
 	.er-hero2__boton { order: 5; position: static; }
+
+	/* Las decoraciones flotantes se posicionan en % sobre toda la fila bio+club; al apilarse en dos
+	   filas acaban flotando sobre el sello, así que se ocultan mientras dure el apilado. */
+	.er-historia__flotantes { display: none; }
 }
