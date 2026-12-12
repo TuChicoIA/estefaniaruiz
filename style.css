@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.10.4
+Version: 0.10.5
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -237,7 +237,7 @@ img { max-width: 100%; display: block; }
 .er-libros__cabecera.er-marquee {
 	display: block;
 	overflow: hidden;
-	padding: 28px 0;
+	padding: 16px 0;
 	border-bottom: 1px solid var(--tinta);
 }
 .er-marquee__track {
@@ -254,7 +254,7 @@ img { max-width: 100%; display: block; }
 	padding: 0 40px;
 	white-space: nowrap;
 }
-.er-marquee__item .serif { font-size: 44px; font-weight: 500; }
+.er-marquee__item .serif { font-size: 26px; font-weight: 500; }
 @keyframes er-marquee-scroll {
 	from { transform: translateX(0); }
 	to { transform: translateX(-16.6667%); }
@@ -395,8 +395,8 @@ img { max-width: 100%; display: block; }
 
 /* ---------- Conectamos (incluye "mi historia") ---------- */
 .er-conectamos { border-bottom: 1px solid var(--tinta); }
-.er-conectamos__cabecera { padding: 32px 40px; border-bottom: 1px solid var(--tinta); }
-.er-conectamos__cabecera h2 { margin: 0; font-size: 44px; font-weight: 500; }
+.er-conectamos__cabecera { padding: 20px 40px; border-bottom: 1px solid var(--tinta); }
+.er-conectamos__cabecera h2 { margin: 0; font-size: 28px; font-weight: 500; }
 .er-conectamos__cuerpo { display: flex; flex-wrap: wrap; position: relative; overflow: hidden; }
 .er-historia__flotantes { position: absolute; inset: 0; pointer-events: none; }
 .er-flot {
@@ -483,16 +483,16 @@ textarea.ul { min-height: 130px; padding-top: 8px; resize: none; }
 	background: url("assets/img/conectamos-fondo.jpg") center/cover no-repeat;
 }
 .er-stamp {
-	padding: 48px;
+	padding: 64px 48px;
 	background: #efebce;
 	display: flex;
 	flex-direction: column;
+	justify-content: space-between;
 	gap: 18px;
 	width: 100%;
 	max-width: 560px;
 	aspect-ratio: 595.28 / 736;
 	box-sizing: border-box;
-	justify-content: center;
 	-webkit-mask: url("assets/img/sello-marco-2.svg") center/100% 100% no-repeat;
 	mask: url("assets/img/sello-marco-2.svg") center/100% 100% no-repeat;
 }
@@ -723,12 +723,12 @@ textarea.ul { min-height: 130px; padding-top: 8px; resize: none; }
 }
 
 /* ---------- Contacto ---------- */
-.er-contacto-hero { display: flex; flex-wrap: wrap; height: calc(100vh - 76px); overflow: hidden; border-bottom: 1px solid var(--tinta); }
-.er-contacto-hero__foto { flex: 1 1 420px; min-width: 0; height: 100%; overflow: hidden; }
+.er-contacto-hero { display: flex; flex-wrap: wrap; min-height: 420px; overflow: hidden; border-bottom: 1px solid var(--tinta); }
+.er-contacto-hero__foto { flex: 1 1 420px; min-width: 0; overflow: hidden; }
 .er-contacto-hero__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
 .er-contacto-hero__info { flex: 1 1 420px; display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 72px; border-left: 1px solid var(--tinta); }
 .er-contacto-hero__titulo { margin: 0; display: flex; flex-direction: column; font-size: 64px; line-height: 1; font-weight: 500; }
-.er-contacto-hero__desc { font-size: 16px; line-height: 1.6; font-weight: 300; max-width: 46ch; }
+.er-contacto-hero__desc { font-size: 16px; line-height: 1.6; font-weight: 300; max-width: 70ch; }
 .er-contacto-hero__botones { display: flex; gap: 14px; }
 
 .er-contacto-cita { position: relative; padding: 72px 48px; text-align: center; border-bottom: 1px solid var(--tinta); }
