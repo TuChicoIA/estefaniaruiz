@@ -63,6 +63,8 @@ function er_seo_titulo() {
     return wp_strip_all_tags(get_the_title()) . ' — Estefanía Ruiz';
 }
 
+remove_action('wp_head', 'rel_canonical');
+
 add_action('wp_head', function () {
     if (is_admin()) return;
 
