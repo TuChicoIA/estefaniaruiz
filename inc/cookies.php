@@ -31,13 +31,18 @@ add_action('wp_footer', function () {
     }
     ?>
     <div id="er-cookies" class="er-cookies" role="region" aria-label="Preferencias de cookies">
-        <form id="er-cookies-form">
-            <p>Usamos cookies técnicas, necesarias para que la tienda funcione, y cookies de estadísticas y atribución de ventas que solo activamos si las aceptas. Más info en la <a href="<?php echo esc_url(home_url('/legal/cookies/')); ?>">Política de cookies</a>.</p>
-            <label class="er-cookies__opcion"><input type="checkbox" name="analitica"> Estadísticas y atribución de ventas</label>
+        <div class="er-cookies__vista" data-vista="simple">
+            <p>Usamos cookies técnicas, necesarias para que la tienda funcione, y cookies de estadísticas y atribución de ventas que solo activamos si las aceptas. Puedes revisarlas en los <button type="button" class="er-cookies__enlace" data-accion="ajustes">ajustes</button> o leer la <a href="<?php echo esc_url(home_url('/legal/cookies/')); ?>">Política de cookies</a>.</p>
             <div class="er-cookies__botones">
                 <button type="button" class="btn" data-accion="rechazar">Rechazar</button>
-                <button type="submit" class="btn">Guardar preferencias</button>
                 <button type="button" class="btn btn-verde" data-accion="aceptar">Aceptar todas</button>
+            </div>
+        </div>
+        <form id="er-cookies-form" class="er-cookies__vista" data-vista="ajustes" hidden>
+            <label class="er-cookies__opcion"><input type="checkbox" name="analitica"> Estadísticas y atribución de ventas</label>
+            <div class="er-cookies__botones">
+                <button type="button" class="btn" data-accion="volver">Volver</button>
+                <button type="submit" class="btn btn-verde">Guardar preferencias</button>
             </div>
         </form>
     </div>

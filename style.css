@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.24.0
+Version: 0.25.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -962,14 +962,27 @@ select.ul { appearance: none; cursor: pointer; }
 @media (max-width: 767px) {
 	.er-pagina { padding: 56px 20px 80px; }
 }
-.er-cookies { position: fixed; left: 0; right: 0; bottom: 0; z-index: 999; background: var(--arena); border-top: 1px solid var(--tinta); padding: 20px 24px; }
-.er-cookies form { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
-.er-cookies p { margin: 0; flex: 1 1 420px; font-size: 13px; line-height: 1.5; }
+.er-cookies {
+	position: fixed;
+	left: 50%;
+	bottom: 24px;
+	transform: translateX(-50%);
+	z-index: 999;
+	width: calc(100% - 48px);
+	max-width: 620px;
+	background: var(--arena);
+	border: 1px solid var(--tinta);
+	padding: 24px 28px;
+}
+.er-cookies__vista { display: flex; flex-direction: column; gap: 16px; }
+.er-cookies p { margin: 0; font-size: 13px; line-height: 1.6; }
 .er-cookies p a { text-decoration: underline; }
-.er-cookies__opcion { display: flex; align-items: center; gap: 8px; font-size: 13px; flex: 0 0 auto; white-space: nowrap; }
-.er-cookies__botones { display: flex; flex-wrap: wrap; gap: 10px; flex: 1 1 100%; justify-content: flex-end; }
+.er-cookies__enlace { font: inherit; color: inherit; text-decoration: underline; background: none; border: 0; padding: 0; cursor: pointer; }
+.er-cookies__opcion { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.er-cookies__botones { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
 .er-cookies .btn { min-height: 40px; padding: 0 20px; font-size: 12px; }
 @media (max-width: 600px) {
+	.er-cookies { width: calc(100% - 24px); bottom: 12px; padding: 20px; }
 	.er-cookies__botones { justify-content: stretch; }
 	.er-cookies__botones .btn { flex: 1 1 auto; }
 }

@@ -4,6 +4,18 @@
 
     var form = document.getElementById('er-cookies-form');
     var checkbox = form.querySelector('input[name="analitica"]');
+    var vistaSimple = banner.querySelector('[data-vista="simple"]');
+    var vistaAjustes = banner.querySelector('[data-vista="ajustes"]');
+
+    function mostrarAjustes() {
+        vistaSimple.hidden = true;
+        vistaAjustes.hidden = false;
+    }
+
+    function mostrarSimple() {
+        vistaAjustes.hidden = true;
+        vistaSimple.hidden = false;
+    }
 
     function guardar(analitica) {
         var valor = JSON.stringify({ analitica: analitica });
@@ -29,4 +41,7 @@
     banner.querySelector('[data-accion="rechazar"]').addEventListener('click', function () {
         guardar(false);
     });
+
+    banner.querySelector('[data-accion="ajustes"]').addEventListener('click', mostrarAjustes);
+    banner.querySelector('[data-accion="volver"]').addEventListener('click', mostrarSimple);
 })();
