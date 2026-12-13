@@ -118,3 +118,4 @@ function er_carrusel_productos() {
 require get_theme_file_path('inc/seguridad-seo.php');
 require get_theme_file_path('inc/formularios.php');
 require get_theme_file_path('inc/cookies.php');
+require get_theme_file_path('inc/seo.php');
