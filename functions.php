@@ -12,14 +12,14 @@ function estefania_ruiz_setup() {
 add_action('after_setup_theme', 'estefania_ruiz_setup');
 
 function estefania_ruiz_assets() {
-    wp_enqueue_style('estefania-ruiz-fonts', 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap', [], null);
-    wp_enqueue_style('estefania-ruiz-style', get_stylesheet_uri(), ['estefania-ruiz-fonts'], wp_get_theme()->get('Version'));
+    wp_enqueue_style('estefania-ruiz-style', get_stylesheet_uri(), [], wp_get_theme()->get('Version'));
     wp_enqueue_script('estefania-ruiz-home', get_theme_file_uri('assets/js/home.js'), [], wp_get_theme()->get('Version'), true);
     wp_enqueue_script('estefania-ruiz-colibri-cursor', get_theme_file_uri('assets/js/colibri-cursor.js'), [], wp_get_theme()->get('Version'), true);
     wp_enqueue_script('estefania-ruiz-historia-ajustar', get_theme_file_uri('assets/js/historia-ajustar.js'), [], wp_get_theme()->get('Version'), true);
     wp_enqueue_script('estefania-ruiz-netflix-video', get_theme_file_uri('assets/js/netflix-video.js'), [], wp_get_theme()->get('Version'), true);
     wp_enqueue_script('estefania-ruiz-ficha-tabs', get_theme_file_uri('assets/js/ficha-tabs.js'), [], wp_get_theme()->get('Version'), true);
     wp_enqueue_script('estefania-ruiz-formularios', get_theme_file_uri('assets/js/formularios.js'), [], wp_get_theme()->get('Version'), true);
+    wp_enqueue_script('estefania-ruiz-cookies', get_theme_file_uri('assets/js/cookies.js'), [], wp_get_theme()->get('Version'), true);
 }
 add_action('wp_enqueue_scripts', 'estefania_ruiz_assets');
 
@@ -117,3 +117,4 @@ function er_carrusel_productos() {
 
 require get_theme_file_path('inc/seguridad-seo.php');
 require get_theme_file_path('inc/formularios.php');
+require get_theme_file_path('inc/cookies.php');
