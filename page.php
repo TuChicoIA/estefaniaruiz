@@ -8,7 +8,7 @@
 </main>
 
 <?php if (function_exists('is_cart') && is_cart()) : ?>
-<div class="er-libros__cabecera er-marquee er-reveal">
+<div class="er-libros__cabecera er-marquee er-marquee--carrito er-reveal">
     <div class="er-marquee__track" aria-hidden="true">
         <?php for ($i = 0; $i < 6; $i++) : ?>
         <span class="er-marquee__item">
