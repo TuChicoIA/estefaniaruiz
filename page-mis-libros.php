@@ -47,7 +47,7 @@ $er_carrusel = er_carrusel_productos();
         <p class="er-faq__intro">Aquí encontrarás respuesta a las dudas más habituales. Si tienes alguna otra pregunta, puedes escribirme directamente o consultar nuestras condiciones de venta y devolución.</p>
         <div class="er-faq__botones">
             <a class="btn" href="<?php echo esc_url(home_url('/contacto/')); ?>">Contacto</a>
-            <a class="btn btn-verde" href="<?php echo esc_url(home_url('/legal/#condiciones-de-venta')); ?>">Condiciones de venta</a>
+            <a class="btn btn-verde" href="<?php echo esc_url(home_url('/legal/condiciones-de-venta/')); ?>">Condiciones de venta</a>
         </div>
     </div>
     <div class="er-faq__lista">

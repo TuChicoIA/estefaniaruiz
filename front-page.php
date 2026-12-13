@@ -128,7 +128,7 @@
                 <form class="er-ajax-form" data-accion="suscribir" data-origen="club_cartas">
                     <input type="text" name="web" class="er-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
                     <label><span class="fl">Email</span><input class="ul" type="email" name="email" required></label>
-                    <label class="er-conectamos__consentimiento"><input type="checkbox" name="acepta" required><span>Acepto la <a href="<?php echo esc_url(home_url('/legal/#privacidad')); ?>" target="_blank">Política de privacidad</a> para recibir el Club de Cartas por email.</span></label>
+                    <label class="er-conectamos__consentimiento"><input type="checkbox" name="acepta" required><span>Acepto la <a href="<?php echo esc_url(home_url('/legal/privacidad/')); ?>" target="_blank">Política de privacidad</a> para recibir el Club de Cartas por email.</span></label>
                     <button class="btn" type="submit" style="align-self:flex-start">Apuntarme</button>
                     <div class="er-form-msg" role="status" aria-live="polite"></div>
                 </form>

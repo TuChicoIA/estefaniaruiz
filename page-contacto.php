@@ -40,7 +40,7 @@
         </div>
         <label><span class="fl">Asunto</span><input class="ul" type="text" name="asunto"></label>
         <label><span class="fl">Mensaje</span><textarea class="ul" name="mensaje" required></textarea></label>
-        <label class="er-conectamos__consentimiento"><input type="checkbox" name="acepta" required><span>Acepto que uséis mis datos para responder a mi mensaje según la <a href="<?php echo esc_url(home_url('/legal/#privacidad')); ?>">Política de Privacidad</a>.</span></label>
+        <label class="er-conectamos__consentimiento"><input type="checkbox" name="acepta" required><span>Acepto que uséis mis datos para responder a mi mensaje según la <a href="<?php echo esc_url(home_url('/legal/privacidad/')); ?>">Política de Privacidad</a>.</span></label>
         <button class="btn er-conectamos__enviar" type="submit">Enviar</button>
         <div class="er-form-msg" role="status" aria-live="polite"></div>
     </form>
@@ -59,7 +59,7 @@
                 <?php endforeach; ?>
             </select>
         </label>
-        <label class="er-conectamos__consentimiento"><input type="checkbox" name="acepta" required><span>Acepto recibir comunicaciones por email. Puedo darme de baja cuando quiera. Consulta la <a href="<?php echo esc_url(home_url('/legal/#privacidad')); ?>">Política de Privacidad</a>.</span></label>
+        <label class="er-conectamos__consentimiento"><input type="checkbox" name="acepta" required><span>Acepto recibir comunicaciones por email. Puedo darme de baja cuando quiera. Consulta la <a href="<?php echo esc_url(home_url('/legal/privacidad/')); ?>">Política de Privacidad</a>.</span></label>
         <button class="btn er-conectamos__enviar" type="submit">Subscribirme</button>
         <div class="er-form-msg" role="status" aria-live="polite"></div>
     </form>
