@@ -137,6 +137,13 @@ add_filter('wp_sitemaps_add_provider', function ($provider, $name) {
     return $name === 'users' ? false : $provider;
 }, 10, 2);
 
+add_filter('robots_txt', function ($output) {
+    if (!get_option('blog_public')) {
+        $output = "User-agent: *\nDisallow: /\n\n" . $output;
+    }
+    return $output;
+});
+
 add_filter('wp_sitemaps_posts_query_args', function ($args, $post_type) {
     if ($post_type !== 'page' || !function_exists('wc_get_page_id')) return $args;
     $excluir = array_filter([wc_get_page_id('cart'), wc_get_page_id('checkout'), wc_get_page_id('myaccount')]);
