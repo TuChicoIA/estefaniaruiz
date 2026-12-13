@@ -123,9 +123,13 @@
                 <div class="lbl">Club de cartas</div>
                 <h3 class="serif">¿Te atreves a unirte?</h3>
                 <p>Mi amor por lo que ya fue me hace añorar cuando todo podía escribirse en una carta. Desde pequeña escribía cartas que nunca enviaba, hasta ahora. Por eso creé el Club de Cartas: un lugar para recuperar ese hábito olvidado. Cada domingo recibirás en tu email una carta que nunca me atreví a enviar, o la de algún invitado especial.</p>
-                <label><span class="fl">Email</span><input class="ul" type="email"></label>
-                <button class="btn" type="button" style="align-self:flex-start">Apuntarme</button>
-                <div class="er-stamp__legal">Al suscribirte, aceptas los <a href="https://estefanaruiz.substack.com/tos?utm_source=embed_publication" target="_blank" rel="noopener">Términos de uso de Substack</a>, <a href="https://estefanaruiz.substack.com/privacy?utm_source=embed_publication" target="_blank" rel="noopener">nuestra Política de privacidad</a> y <a href="https://substack.com/ccpa?utm_source=embed_publication#personal-data-collected" target="_blank" rel="noopener">nuestro aviso de recopilación de información</a>.</div>
+                <form class="er-ajax-form" data-accion="suscribir" data-origen="club_cartas">
+                    <input type="text" name="web" class="er-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <label><span class="fl">Email</span><input class="ul" type="email" name="email" required></label>
+                    <label class="er-conectamos__consentimiento"><input type="checkbox" name="acepta" required><span>Acepto la <a href="<?php echo esc_url(home_url('/legal/#privacidad')); ?>" target="_blank">Política de privacidad</a> para recibir el Club de Cartas por email.</span></label>
+                    <button class="btn" type="submit" style="align-self:flex-start">Apuntarme</button>
+                    <div class="er-form-msg" role="status" aria-live="polite"></div>
+                </form>
             </div>
         </div>
     </div>

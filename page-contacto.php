@@ -29,37 +29,38 @@
 </section>
 
 <section class="er-contacto-filas">
-    <form class="er-conectamos__form" id="contacto-form" onsubmit="return false">
+    <form class="er-conectamos__form er-ajax-form" id="contacto-form" data-accion="contacto">
         <div class="lbl">Contacto</div>
         <h2 class="serif">Escríbeme</h2>
+        <input type="text" name="web" class="er-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="er-conectamos__form-fila">
-            <label><span class="fl">Nombre</span><input class="ul" type="text"></label>
-            <label><span class="fl">Email</span><input class="ul" type="email"></label>
+            <label><span class="fl">Nombre</span><input class="ul" type="text" name="nombre" required></label>
+            <label><span class="fl">Email</span><input class="ul" type="email" name="email" required></label>
         </div>
-        <label><span class="fl">Asunto</span><input class="ul" type="text"></label>
-        <label><span class="fl">Mensaje</span><textarea class="ul"></textarea></label>
-        <div class="er-newsletter__legal">Al enviar este formulario, aceptas que usemos tus datos para responder a tu mensaje según nuestra <a href="<?php echo esc_url(home_url('/legal/#privacidad')); ?>">Política de Privacidad</a>.</div>
+        <label><span class="fl">Asunto</span><input class="ul" type="text" name="asunto"></label>
+        <label><span class="fl">Mensaje</span><textarea class="ul" name="mensaje" required></textarea></label>
+        <label class="er-conectamos__consentimiento"><input type="checkbox" name="acepta" required><span>Acepto que uséis mis datos para responder a mi mensaje según la <a href="<?php echo esc_url(home_url('/legal/#privacidad')); ?>">Política de Privacidad</a>.</span></label>
         <button class="btn er-conectamos__enviar" type="submit">Enviar</button>
+        <div class="er-form-msg" role="status" aria-live="polite"></div>
     </form>
-    <form class="er-newsletter" id="newsletter" onsubmit="return false">
+    <form class="er-newsletter er-ajax-form" id="newsletter" data-accion="suscribir" data-origen="contacto">
         <div class="lbl">Newsletter</div>
         <h2 class="serif">¿Quieres leer lo próximo antes que nadie?</h2>
         <p class="er-newsletter__intro">Suscríbete para recibir novedades sobre mis libros, adelantos exclusivos y cosas especiales que solo comparto con quienes están dentro.</p>
-        <label><span class="fl">Email</span><input class="ul" type="email" placeholder="Pon tu email..."></label>
-        <label><span class="fl">Nombre</span><input class="ul" type="text" placeholder="Pon tu nombre..."></label>
+        <input type="text" name="web" class="er-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label><span class="fl">Email</span><input class="ul" type="email" name="email" placeholder="Pon tu email..." required></label>
+        <label><span class="fl">Nombre</span><input class="ul" type="text" name="nombre" placeholder="Pon tu nombre..."></label>
         <label><span class="fl">Provincia</span>
-            <select class="ul">
+            <select class="ul" name="provincia">
                 <option value="">Selecciona una opción...</option>
-                <option>Almería</option>
-                <option>Madrid</option>
-                <option>Barcelona</option>
-                <option>Valencia</option>
-                <option>Sevilla</option>
-                <option>Otra</option>
+                <?php foreach (er_provincias() as $provincia): ?>
+                    <option><?php echo esc_html($provincia); ?></option>
+                <?php endforeach; ?>
             </select>
         </label>
-        <div class="er-newsletter__legal">Al suscribirte, aceptas recibir comunicaciones comerciales por email. Puedes darte de baja en cualquier momento mediante el enlace incluido en nuestros emails. Consulta nuestra <a href="<?php echo esc_url(home_url('/legal/#privacidad')); ?>">Política de Privacidad</a> para obtener más información.</div>
+        <label class="er-conectamos__consentimiento"><input type="checkbox" name="acepta" required><span>Acepto recibir comunicaciones por email. Puedo darme de baja cuando quiera. Consulta la <a href="<?php echo esc_url(home_url('/legal/#privacidad')); ?>">Política de Privacidad</a>.</span></label>
         <button class="btn er-conectamos__enviar" type="submit">Subscribirme</button>
+        <div class="er-form-msg" role="status" aria-live="polite"></div>
     </form>
 </section>
 
