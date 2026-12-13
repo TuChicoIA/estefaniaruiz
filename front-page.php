@@ -114,7 +114,7 @@
             <h2 class="er-conectamos__bio-titulo">Mi historia</h2>
             <div class="er-historia__luna" aria-hidden="true"><span></span></div>
             <div class="er-historia__cuerpo">
-                <p>Me llamo Estefanía Ruiz, nací en Almería y me considero una persona rara en una sociedad donde todos se creen especiales. Amo la historia, la fotografía analógica, las piedras naturales y creo en el poder de las energías y la luna llena. Me fascinan las conexiones instantáneas, el erotismo, las mentes brillantes y las pelis basadas en hechos reales de Antena 3. Escribo cartas que nunca envío, aunque ahora tengo un Club de Cartas y mando una cada viernes.</p>
+                <p>Me llamo Estefanía Ruiz, nací en Almería y me considero una persona rara en una sociedad donde todos se creen especiales. Amo la historia, la fotografía analógica, las piedras naturales y creo en el poder de las energías y la luna llena. Me fascinan las conexiones instantáneas, el erotismo, las mentes brillantes y las pelis basadas en hechos reales de Antena 3. Escribo cartas que nunca envío, aunque ahora tengo un Club de Cartas y mando una cada domingo.</p>
                 <p>Estudié Derecho y Administración de Empresas, e hice un máster en Marketing, pero mi verdadera pasión siempre fue escribir de madrugada. Gracias a Penguin Random House y Suma de Letras, mi primera novela, <em>Los secretos de la cortesana</em>, se convirtió en un bestseller, cumpliendo el sueño de infancia que tuve paseando por la librería Picasso. Y ahora Netflix ha comprado los derechos para convertirla en serie: Julia y Gonzalo cobrarán vida en pantalla.</p>
             </div>
         </div>
