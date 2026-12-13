@@ -1,6 +1,7 @@
 <?php if (!defined('ABSPATH')) { exit; } ?>
 <?php get_header(); ?>
 
+<main id="main">
 <section class="er-legal">
     <header class="er-legal__cabecera">
         <div class="lbl">Información legal</div>
@@ -220,5 +221,6 @@
         </p>
     </article>
 </section>
+</main>
 
 <?php get_footer(); ?>

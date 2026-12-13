@@ -6,6 +6,7 @@ $er_destacado = er_producto_por_slug('los-secretos-de-la-cortesana');
 $er_carrusel = er_carrusel_productos();
 ?>
 
+<main id="main">
 <section class="er-tienda-hero">
     <?php if ($er_destacado) : ?>
     <a class="er-tienda-hero__portada" href="<?php echo esc_url($er_destacado->get_permalink()); ?>">
@@ -16,7 +17,7 @@ $er_carrusel = er_carrusel_productos();
         <h1 class="serif"><a href="<?php echo esc_url($er_destacado->get_permalink()); ?>"><?php echo esc_html($er_destacado->get_name()); ?></a></h1>
         <p class="er-tienda-hero__desc"><?php echo wp_kses_post($er_destacado->get_short_description()); ?></p>
         <div class="er-tienda-hero__botones">
-            <a class="btn btn-verde" href="<?php echo esc_url($er_destacado->get_permalink()); ?>">Ver ficha</a>
+            <a class="btn btn-verde" href="<?php echo esc_url($er_destacado->get_permalink()); ?>" aria-label="Ver ficha de <?php echo esc_attr($er_destacado->get_name()); ?>">Ver ficha</a>
             <a class="btn" href="<?php echo esc_url($er_destacado->add_to_cart_url()); ?>"><?php echo esc_html(er_boton_precio($er_destacado)); ?></a>
         </div>
     </div>
@@ -25,11 +26,11 @@ $er_carrusel = er_carrusel_productos();
 </section>
 
 <div class="er-libros__cabecera er-marquee er-reveal">
-    <div class="er-marquee__track">
+    <div class="er-marquee__track" aria-hidden="true">
         <?php for ($i = 0; $i < 6; $i++) : ?>
         <span class="er-marquee__item">
             <span class="serif">Consigue mis libros con dedicatoria personalizada</span>
-            <a href="#" class="lbl">Ir a tienda</a>
+            <a href="#carrusel" class="lbl" tabindex="-1">Ir a tienda</a>
         </span>
         <?php endfor; ?>
     </div>
@@ -66,5 +67,6 @@ $er_carrusel = er_carrusel_productos();
         <?php endforeach; ?>
     </div>
 </section>
+</main>
 
 <?php get_footer(); ?>

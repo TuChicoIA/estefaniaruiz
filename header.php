@@ -8,6 +8,8 @@
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
+<a class="er-skip-link" href="#main">Saltar al contenido</a>
+
 <header class="er-header">
     <a class="er-header__logo" href="<?php echo esc_url(home_url('/')); ?>">
         <img src="<?php echo esc_url(get_theme_file_uri('assets/img/logo.png')); ?>" alt="Estefanía Ruiz">

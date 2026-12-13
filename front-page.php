@@ -1,6 +1,8 @@
 <?php if (!defined('ABSPATH')) { exit; } ?>
 <?php get_header(); ?>
 
+<main id="main">
+<h1 class="er-oculto">Estefanía Ruiz</h1>
 <?php get_template_part('template-parts/hero-v2'); ?>
 
 <section class="er-netflix" id="netflix">
@@ -30,11 +32,11 @@
 
 <section id="libros">
     <div class="er-libros__cabecera er-marquee er-reveal">
-        <div class="er-marquee__track">
+        <div class="er-marquee__track" aria-hidden="true">
             <?php for ($i = 0; $i < 6; $i++) : ?>
             <span class="er-marquee__item">
                 <span class="serif">Consigue mis libros con dedicatoria personalizada</span>
-                <a href="#" class="lbl">Ir a tienda</a>
+                <a href="<?php echo esc_url(home_url('/mis-libros/')); ?>" class="lbl" tabindex="-1">Ir a tienda</a>
             </span>
             <?php endfor; ?>
         </div>
@@ -134,5 +136,6 @@
         </div>
     </div>
 </section>
+</main>
 
 <?php get_footer(); ?>

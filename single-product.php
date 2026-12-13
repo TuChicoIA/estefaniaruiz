@@ -107,6 +107,7 @@
     ];
     $er_puntos_venta_url = $er_puntos_venta[$slug] ?? '';
 ?>
+<main id="main">
 <section class="er-ficha">
     <div class="er-ficha__portada">
         <img src="<?php echo esc_url(er_portada_producto($p)); ?>" alt="Portada de <?php echo esc_attr($p->get_name()); ?>">
@@ -127,22 +128,22 @@
 
 <section class="er-ficha-tabs" data-er-tabs>
     <div class="er-ficha-tabs__nav" role="tablist">
-        <button class="er-ficha-tabs__btn is-active" type="button" role="tab" data-tab="sinopsis">Sinopsis</button>
+        <button id="tab-sinopsis" class="er-ficha-tabs__btn is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-sinopsis" data-tab="sinopsis">Sinopsis</button>
         <?php if ($er_formatos_producto) : ?>
-        <button class="er-ficha-tabs__btn" type="button" role="tab" data-tab="formatos">Formatos</button>
+        <button id="tab-formatos" class="er-ficha-tabs__btn" type="button" role="tab" aria-selected="false" aria-controls="panel-formatos" data-tab="formatos">Formatos</button>
         <?php endif; ?>
-        <button class="er-ficha-tabs__btn" type="button" role="tab" data-tab="info">Detalles</button>
-        <button class="er-ficha-tabs__btn" type="button" role="tab" data-tab="condiciones">Condiciones</button>
+        <button id="tab-info" class="er-ficha-tabs__btn" type="button" role="tab" aria-selected="false" aria-controls="panel-info" data-tab="info">Detalles</button>
+        <button id="tab-condiciones" class="er-ficha-tabs__btn" type="button" role="tab" aria-selected="false" aria-controls="panel-condiciones" data-tab="condiciones">Condiciones</button>
         <?php if ($er_puntos_venta_url) : ?>
-        <button class="er-ficha-tabs__btn" type="button" role="tab" data-tab="puntos-venta">Puntos de venta</button>
+        <button id="tab-puntos-venta" class="er-ficha-tabs__btn" type="button" role="tab" aria-selected="false" aria-controls="panel-puntos-venta" data-tab="puntos-venta">Puntos de venta</button>
         <?php endif; ?>
     </div>
 
-    <div class="er-ficha-tabs__panel is-active" data-panel="sinopsis">
+    <div id="panel-sinopsis" class="er-ficha-tabs__panel is-active" data-panel="sinopsis" role="tabpanel" aria-labelledby="tab-sinopsis">
         <?php echo wp_kses_post($p->get_description()); ?>
     </div>
 
-    <div class="er-ficha-tabs__panel" data-panel="info">
+    <div id="panel-info" class="er-ficha-tabs__panel" data-panel="info" role="tabpanel" aria-labelledby="tab-info">
         <table class="er-ficha-tabs__tabla">
             <tbody>
                 <?php if ($er_ficha_tecnica) : ?>
@@ -161,12 +162,12 @@
         </table>
     </div>
 
-    <div class="er-ficha-tabs__panel" data-panel="condiciones">
+    <div id="panel-condiciones" class="er-ficha-tabs__panel" data-panel="condiciones" role="tabpanel" aria-labelledby="tab-condiciones">
         <p>Los pedidos se envían a Península e Islas Baleares (3,50 €, entre 24 y 72 horas laborables). Dispones de 14 días desde la recepción para desistir de la compra sin necesidad de justificación, salvo en ejemplares con dedicatoria personalizada, que por ser un bien personalizado no admiten devolución. El pago se realiza con tarjeta, Apple Pay, Google Pay o Klarna. Si quieres consultarlo, te aconsejamos leer la <a href="<?php echo esc_url(home_url('/legal/#condiciones-de-venta')); ?>">condición de venta completa aquí</a>.</p>
     </div>
 
     <?php if ($er_formatos_producto) : ?>
-    <div class="er-ficha-tabs__panel" data-panel="formatos">
+    <div id="panel-formatos" class="er-ficha-tabs__panel" data-panel="formatos" role="tabpanel" aria-labelledby="tab-formatos">
         <ul class="er-ficha-tabs__formatos">
             <?php foreach ($er_formatos_producto as $f) : ?>
             <li>
@@ -185,11 +186,12 @@
     <?php endif; ?>
 
     <?php if ($er_puntos_venta_url) : ?>
-    <div class="er-ficha-tabs__panel" data-panel="puntos-venta">
+    <div id="panel-puntos-venta" class="er-ficha-tabs__panel" data-panel="puntos-venta" role="tabpanel" aria-labelledby="tab-puntos-venta">
         <p>Descubre los otros puntos de venta <a href="<?php echo esc_url($er_puntos_venta_url); ?>" target="_blank" rel="noopener">aquí</a>.</p>
     </div>
     <?php endif; ?>
 </section>
+</main>
 
 <?php endwhile; ?>
 

@@ -1,6 +1,7 @@
 <?php if (!defined('ABSPATH')) { exit; } ?>
 <?php get_header(); ?>
 
+<main id="main">
 <section class="er-contacto-hero">
     <div class="er-contacto-hero__foto">
         <img src="<?php echo esc_url(get_theme_file_uri('assets/img/hero-retrato.jpg')); ?>" alt="Estefanía Ruiz">
@@ -63,5 +64,6 @@
         <div class="er-form-msg" role="status" aria-live="polite"></div>
     </form>
 </section>
+</main>
 
 <?php get_footer(); ?>

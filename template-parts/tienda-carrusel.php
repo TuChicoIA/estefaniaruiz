@@ -20,7 +20,7 @@ $er_mod = isset($args['er_carrusel_mod']) ? ' ' . $args['er_carrusel_mod'] : '';
             <h3 class="serif"><a href="<?php echo esc_url($p->get_permalink()); ?>"><?php echo esc_html($p->get_name()); ?></a></h3>
             <div class="er-libro__precio">
                 <span><?php echo esc_html($item['formato']); ?></span>
-                <a class="lbl" href="<?php echo esc_url($p->get_permalink()); ?>">Ver ficha</a>
+                <a class="lbl" href="<?php echo esc_url($p->get_permalink()); ?>" aria-label="Ver ficha de <?php echo esc_attr($p->get_name()); ?>">Ver ficha</a>
             </div>
             <div class="er-libro__gancho">
                 <div><?php echo esc_html($item['gancho'][0]); ?></div>
