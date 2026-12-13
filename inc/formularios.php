@@ -115,17 +115,23 @@ function er_manejar_contacto() {
         er_respuesta_json(false, 'Tienes que aceptar la política de privacidad.');
     }
 
-    $destino = get_option('admin_email');
+    $destino = 'hola@estefaniaruiz.com';
     $cuerpo = "Nombre: $nombre\nEmail: $email\nAsunto: $asunto\n\n$mensaje";
+
+    $forzar_remitente = function () use ($destino) {
+        return $destino;
+    };
+    add_filter('wp_mail_from', $forzar_remitente);
     $enviado = wp_mail(
         $destino,
         'Contacto web: ' . ($asunto !== '' ? $asunto : 'Sin asunto'),
         $cuerpo,
         ['Reply-To: ' . $nombre . ' <' . $email . '>']
     );
+    remove_filter('wp_mail_from', $forzar_remitente);
 
     if (!$enviado) {
-        er_respuesta_json(false, 'No se ha podido enviar. Prueba de nuevo o escribe a ' . esc_html($destino) . '.');
+        er_respuesta_json(false, 'No se ha podido enviar. Prueba de nuevo o escríbenos directamente a ' . esc_html($destino) . '.');
     }
     er_respuesta_json(true, '¡Gracias! Te responderé en cuanto pueda.');
 }
