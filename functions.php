@@ -35,7 +35,7 @@ function er_portadas_planas() {
         'los-secretos-de-la-cortesana'                      => 'portada-cortesana.jpg',
         'los-secretos-de-las-nereidas'                      => 'portada-nereidas.jpg',
         'mangata'                                            => 'portada-mangata.jpg',
-        'pack-bolsillo-cortesana-nereidas'                  => 'portada-pack.png',
+        'pack-bolsillo-cortesana-nereidas'                  => 'portada-pack.webp',
         'los-secretos-de-la-cortesana-edicion-de-bolsillo'  => 'portada-cortesana.jpg',
         'los-secretos-de-las-nereidas-edicion-de-bolsillo'  => 'portada-nereidas.jpg',
     ];
