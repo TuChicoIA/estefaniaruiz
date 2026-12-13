@@ -15,7 +15,7 @@
 
     <article class="er-legal__bloque" id="aviso-legal">
         <h2 class="serif">Aviso legal</h2>
-        <p class="lbl">Última actualización: 15 de noviembre de 2026.</p>
+        <p class="lbl">Última actualización: 13 de diciembre de 2026.</p>
 
         <h3>1. Datos identificativos</h3>
         <p>En cumplimiento del artículo 10 de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa de que el sitio web estefaniaruiz.com es titularidad de:</p>
@@ -34,7 +34,7 @@
         <p>Los textos, fotografías, portadas, logotipos y demás contenidos de este sitio pertenecen a su titular o se usan con autorización de sus propietarios. Queda prohibida su reproducción, distribución o transformación sin permiso expreso, salvo para uso personal y privado.</p>
 
         <h3>4. Responsabilidad</h3>
-        <p>La titular no se hace responsable de los daños derivados de interrupciones o fallos técnicos ajenos a su control, ni del uso indebido de la información publicada. Los enlaces a sitios de terceros (redes sociales, Substack) se ofrecen como referencia; la titular no controla ni responde de su contenido.</p>
+        <p>La titular no se hace responsable de los daños derivados de interrupciones o fallos técnicos ajenos a su control, ni del uso indebido de la información publicada. Los enlaces a redes sociales se ofrecen como referencia; la titular no controla ni responde de su contenido.</p>
 
         <h3>5. Protección de datos y cookies</h3>
         <p>El tratamiento de datos personales se explica en la <a href="#privacidad">Política de privacidad</a> y el uso de cookies, en la <a href="#cookies">Política de cookies</a>.</p>
@@ -45,7 +45,7 @@
 
     <article class="er-legal__bloque" id="privacidad">
         <h2 class="serif">Política de Privacidad</h2>
-        <p class="lbl">Última actualización: 15 de noviembre de 2026.</p>
+        <p class="lbl">Última actualización: 13 de diciembre de 2026.</p>
 
         <h3>1. Responsable del tratamiento</h3>
         <p>Estefanía Ruiz Sánchez, NIF 75717934W, domicilio a efectos de notificaciones en Avenida de la Estación 12, 04005 Almería. Email: hola@estefaniaruiz.com.</p>
@@ -97,11 +97,11 @@
             <li>Pagos: WooPayments (Automattic) y Stripe, que procesan el pago, y Klarna si eliges el pago aplazado. Los datos de la tarjeta los recibe directamente la pasarela.</li>
             <li>Envíos: la empresa de transporte que lleve cada pedido, que recibe tu nombre, dirección y teléfono para entregarlo.</li>
             <li>Estadísticas: Automattic (Jetpack Estadísticas) y WooCommerce (atribución de pedidos), solo si lo aceptas en el aviso de cookies.</li>
-            <li>Newsletter: Substack, Inc. (Estados Unidos).</li>
         </ul>
+        <p>La newsletter «Club de cartas» la gestionamos nosotros mismos, con nuestro propio alojamiento (IONOS): no cedemos tu email a ningún proveedor externo de newsletter.</p>
 
         <h3>4. Transferencias internacionales</h3>
-        <p>Algunos proveedores (Automattic, Stripe, Substack) pertenecen a grupos con sede en Estados Unidos y pueden tratar datos fuera del Espacio Económico Europeo. Lo hacen con las garantías previstas en el RGPD, como el Marco de Privacidad de Datos UE-EE. UU. o las cláusulas contractuales tipo de la Comisión Europea.</p>
+        <p>Algunos proveedores (Automattic, Stripe) pertenecen a grupos con sede en Estados Unidos y pueden tratar datos fuera del Espacio Económico Europeo. Lo hacen con las garantías previstas en el RGPD, como el Marco de Privacidad de Datos UE-EE. UU. o las cláusulas contractuales tipo de la Comisión Europea.</p>
 
         <h3>5. Tus derechos</h3>
         <p>Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a hola@estefaniaruiz.com. Si has dado tu consentimiento, puedes retirarlo en cualquier momento. Si consideras que no hemos tratado bien tus datos, puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).</p>
@@ -112,7 +112,7 @@
 
     <article class="er-legal__bloque" id="cookies">
         <h2 class="serif">Política de Cookies</h2>
-        <p class="lbl">Última actualización: 15 de noviembre de 2026.</p>
+        <p class="lbl">Última actualización: 13 de diciembre de 2026.</p>
 
         <h3>¿Qué son las cookies?</h3>
         <p>Son pequeños archivos que una web guarda en tu navegador para recordar información, por ejemplo qué libros tienes en el carrito o cuántas veces has visitado la web.</p>
@@ -150,11 +150,10 @@
                     <tr><td>sbjs_session</td><td>Esta web (WooCommerce)</td><td>Registrar de dónde llegaste en la visita actual para saber qué canales generan ventas</td><td>30 minutos</td></tr>
                     <tr><td>sbjs_first, sbjs_current, sbjs_first_add, sbjs_current_add, sbjs_udata, sbjs_migrations</td><td>Esta web (WooCommerce)</td><td>Registrar el origen de tu primera visita y de la última (por ejemplo, Instagram o una búsqueda) para saber qué canales generan ventas</td><td>6 meses</td></tr>
                     <tr><td>Jetpack Estadísticas (scripts de stats.wp.com y pixel.wp.com)</td><td>Automattic</td><td>Contar las visitas a las páginas de forma agregada</td><td>Según la política de Automattic; solo se carga si aceptas las estadísticas</td></tr>
-                    <tr><td>Formulario de Substack (página «Club de cartas»)</td><td>Substack, Inc.</td><td>Formulario de suscripción a la newsletter; puede instalar cookies de Substack</td><td>Según la política de Substack; solo se carga si lo aceptas</td></tr>
                 </tbody>
             </table>
         </div>
-        <p>Automattic y Substack pueden tratar datos fuera del Espacio Económico Europeo con las garantías previstas en el RGPD (ver <a href="#privacidad">Política de privacidad</a>).</p>
+        <p>Automattic puede tratar datos fuera del Espacio Económico Europeo con las garantías previstas en el RGPD (ver <a href="#privacidad">Política de privacidad</a>).</p>
 
         <h3>Cómo aceptar, rechazar o cambiar tu elección</h3>
         <p>La primera vez que entras te mostramos un aviso para que aceptes, rechaces o configures las cookies que no son técnicas. Puedes cambiar de opinión cuando quieras desde la pestaña «Gestionar consentimiento» que aparece abajo a la derecha, o borrarlas desde la configuración de tu navegador.</p>

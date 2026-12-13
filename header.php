@@ -25,9 +25,9 @@
                 <a href="#" aria-label="Français">FR</a>
             </div>
         </details>
-        <a class="er-cell" href="#" aria-label="Carrito">
+        <a class="er-cell" href="<?php echo function_exists('wc_get_cart_url') ? esc_url(wc_get_cart_url()) : '#'; ?>" aria-label="Carrito">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#422B23" stroke-width="1.5" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"></path><circle cx="9" cy="19" r="1.4"></circle><circle cx="17" cy="19" r="1.4"></circle></svg>
-            <span>0</span>
+            <span><?php echo (function_exists('WC') && WC()->cart) ? intval(WC()->cart->get_cart_contents_count()) : 0; ?></span>
         </a>
     </nav>
     <button class="er-menu-toggle" type="button" aria-label="Menú">
