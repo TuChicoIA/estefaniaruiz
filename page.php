@@ -7,4 +7,8 @@
     <?php endwhile; ?>
 </main>
 
+<?php if (function_exists('is_cart') && is_cart()) : ?>
+<?php get_template_part('template-parts/tienda-carrusel', null, ['er_carrusel' => er_carrusel_productos()]); ?>
+<?php endif; ?>
+
 <?php get_footer(); ?>
