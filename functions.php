@@ -20,6 +20,9 @@ function estefania_ruiz_assets() {
     wp_enqueue_script('estefania-ruiz-ficha-tabs', get_theme_file_uri('assets/js/ficha-tabs.js'), [], wp_get_theme()->get('Version'), true);
     wp_enqueue_script('estefania-ruiz-formularios', get_theme_file_uri('assets/js/formularios.js'), [], wp_get_theme()->get('Version'), true);
     wp_enqueue_script('estefania-ruiz-cookies', get_theme_file_uri('assets/js/cookies.js'), [], wp_get_theme()->get('Version'), true);
+    if (function_exists('is_cart') && is_cart()) {
+        wp_enqueue_script('estefania-ruiz-cart-legal', get_theme_file_uri('assets/js/cart-legal.js'), [], wp_get_theme()->get('Version'), true);
+    }
 }
 add_action('wp_enqueue_scripts', 'estefania_ruiz_assets');
 
