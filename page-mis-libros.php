@@ -49,10 +49,20 @@ $er_carrusel = er_carrusel_productos();
         </article>
         <?php endif; ?>
 
-        <article class="er-tienda-slider__slide er-tienda-slider__slide--boceto" data-slide="2">
+        <article class="er-tienda-slider__slide" data-slide="2">
+            <img class="er-ornamento er-ornamento--tienda" src="<?php echo esc_url(get_theme_file_uri('assets/img/ornamento-mis-libros.svg')); ?>" alt="" aria-hidden="true">
+            <img class="er-ornamento er-ornamento--tienda-derecha" src="<?php echo esc_url(get_theme_file_uri('assets/img/ornamento-mis-libros.svg')); ?>" alt="" aria-hidden="true">
+            <a class="er-tienda-slider__portada" href="#">
+                <img src="<?php echo esc_url(get_theme_file_uri('assets/img/portada-monteros.jpg')); ?>" alt="Portada de Los secretos de los Monteros">
+            </a>
             <div class="er-tienda-slider__info">
                 <div class="lbl">Próximamente</div>
-                <h2 class="serif">La saga completa</h2>
+                <h2 class="serif"><a href="#">Los secretos de los Monteros</a></h2>
+                <p class="er-tienda-slider__desc">Julia regresa a Madrid dispuesta a enfrentarse al pasado que dejó atrás. En una corte donde el amor, el poder y la traición se entrelazan, nadie está a salvo. A la venta el 18 de marzo. Ficha e información, próximamente disponibles.</p>
+                <div class="er-tienda-slider__botones">
+                    <a class="btn" href="#" aria-label="Ver ficha de Los secretos de los Monteros">Ver ficha</a>
+                    <a class="btn btn-verde" href="#">Preventa</a>
+                </div>
             </div>
         </article>
 
