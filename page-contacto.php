@@ -10,7 +10,7 @@
         <button type="button" class="er-contacto-hero__panel" aria-label="Ver foto de Estefanía de bebé">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/img/hero-bebe.jpg')); ?>" alt="Estefanía de bebé">
         </button>
-        <button type="button" class="er-contacto-hero__panel er-contacto-hero__panel--retrato is-activo" aria-label="Ver retrato de Estefanía">
+        <button type="button" class="er-contacto-hero__panel er-contacto-hero__panel--retrato" aria-label="Retrato de Estefanía" tabindex="-1">
             <img src="<?php echo esc_url(get_theme_file_uri('assets/img/hero-retrato.jpg')); ?>" alt="Estefanía Ruiz">
         </button>
     </div>
