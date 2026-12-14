@@ -151,41 +151,107 @@
 		fotoWrap.style.cssText = 'margin-top:10px;padding-top:8px;border-top:1px solid #444;';
 		var fotoLabel = document.createElement('div');
 		fotoLabel.style.cssText = 'margin-bottom:2px;font-weight:bold;color:#9ad;';
-		fotoLabel.textContent = 'Foto del pack (ancho)';
+		fotoLabel.textContent = 'Foto del pack';
 		var fotoStats = document.createElement('div');
 		fotoStats.style.cssText = 'margin-bottom:6px;color:#bbb;';
-		var fotoRow = document.createElement('div');
-		var fotoMinus = mkBtn('− ancho');
-		var fotoPlus = mkBtn('+ ancho');
-		fotoRow.appendChild(fotoMinus);
-		fotoRow.appendChild(fotoPlus);
-		var fotoCss = document.createElement('textarea');
-		fotoCss.readOnly = true;
-		fotoCss.style.cssText = 'margin-top:8px;width:100%;height:40px;background:transparent;color:#eee;' +
+
+		var fRow1 = document.createElement('div');
+		var fMinus = mkBtn('− tamaño');
+		var fPlus = mkBtn('+ tamaño');
+		fRow1.appendChild(fMinus);
+		fRow1.appendChild(fPlus);
+
+		var fRow2 = document.createElement('div');
+		var fRotL = mkBtn('⟲ rotar');
+		var fRotR = mkBtn('rotar ⟳');
+		fRow2.appendChild(fRotL);
+		fRow2.appendChild(fRotR);
+
+		var fRow3 = document.createElement('div');
+		var fBack = mkBtn('⬇ atrás');
+		var fFront = mkBtn('adelante ⬆');
+		fRow3.appendChild(fBack);
+		fRow3.appendChild(fFront);
+
+		var fRow4 = document.createElement('div');
+		var fLeft = mkBtn('← mover');
+		var fRight = mkBtn('mover →');
+		fRow4.appendChild(fLeft);
+		fRow4.appendChild(fRight);
+
+		var fHint = document.createElement('div');
+		fHint.style.cssText = 'margin-top:6px;color:#999;';
+		fHint.textContent = 'Arrastra la foto para moverla.';
+
+		var fCss = document.createElement('textarea');
+		fCss.readOnly = true;
+		fCss.style.cssText = 'margin-top:8px;width:100%;height:80px;background:transparent;color:#eee;' +
 			'font:11px/1.5 monospace;border:0;border-top:1px solid #444;padding-top:6px;resize:vertical;';
-		fotoCss.addEventListener('click', function () { fotoCss.select(); });
-		fotoCss.addEventListener('focus', function () { fotoCss.select(); });
+		fCss.addEventListener('click', function () { fCss.select(); });
+		fCss.addEventListener('focus', function () { fCss.select(); });
 
-		var fotoWidth = fotoEl.getBoundingClientRect().width;
+		var fWidth = fotoEl.getBoundingClientRect().width;
+		var fRot = 0;
+		var fX = 0, fY = 0;
+		var fZ = parseInt(getComputedStyle(fotoEl).zIndex, 10);
+		if (isNaN(fZ)) fZ = 1;
 
-		function renderFoto() {
-			fotoStats.textContent = 'ancho: ' + Math.round(fotoWidth) + 'px';
-			fotoCss.value = '.er-tienda-slider__portada--foto { flex-basis: ' + Math.round(fotoWidth) + 'px; }';
+		function renderFotoFull() {
+			fotoEl.style.transform = 'translate(' + fX.toFixed(0) + 'px, ' + fY.toFixed(0) + 'px) rotate(' + fRot.toFixed(1) + 'deg)';
+			fotoEl.style.zIndex = fZ;
+			fotoStats.textContent = 'ancho: ' + Math.round(fWidth) + 'px · rot: ' + fRot.toFixed(1) +
+				'° · z: ' + fZ + ' · x: ' + fX.toFixed(0) + 'px · y: ' + fY.toFixed(0) + 'px';
+			fCss.value = '.er-tienda-slider__portada--foto {\n  flex-basis: ' + Math.round(fWidth) +
+				'px;\n  transform: translate(' + fX.toFixed(0) + 'px, ' + fY.toFixed(0) + 'px) rotate(' +
+				fRot.toFixed(1) + 'deg);\n  z-index: ' + fZ + ';\n}';
 		}
-		function resizeFoto(delta) {
-			fotoWidth = Math.max(60, fotoWidth + delta);
-			fotoEl.style.flexBasis = fotoWidth + 'px';
-			renderFoto();
+		function resizeFotoFull(delta) {
+			fWidth = Math.max(60, fWidth + delta);
+			fotoEl.style.flexBasis = fWidth + 'px';
+			renderFotoFull();
 		}
-		fotoMinus.addEventListener('click', function () { resizeFoto(-10); });
-		fotoPlus.addEventListener('click', function () { resizeFoto(10); });
+		function rotateFotoFull(delta) { fRot += delta; renderFotoFull(); }
+		function moveFotoFull(dx, dy) { fX += dx; fY += dy; renderFotoFull(); }
+		function zFotoFull(front) { fZ += front ? 1 : -1; renderFotoFull(); }
+
+		fMinus.addEventListener('click', function () { resizeFotoFull(-10); });
+		fPlus.addEventListener('click', function () { resizeFotoFull(10); });
+		fRotL.addEventListener('click', function () { rotateFotoFull(-3); });
+		fRotR.addEventListener('click', function () { rotateFotoFull(3); });
+		fBack.addEventListener('click', function () { zFotoFull(false); });
+		fFront.addEventListener('click', function () { zFotoFull(true); });
+		fLeft.addEventListener('click', function () { moveFotoFull(-10, 0); });
+		fRight.addEventListener('click', function () { moveFotoFull(10, 0); });
+
+		fotoEl.style.cursor = 'move';
+		fotoEl.addEventListener('click', function (ev) { ev.preventDefault(); });
+		fotoEl.addEventListener('mousedown', function (startEv) {
+			startEv.preventDefault();
+			var startX = startEv.clientX, startY = startEv.clientY;
+			var baseX = fX, baseY = fY;
+			function onMove(ev) {
+				fX = baseX + (ev.clientX - startX);
+				fY = baseY + (ev.clientY - startY);
+				renderFotoFull();
+			}
+			function onUp() {
+				document.removeEventListener('mousemove', onMove);
+				document.removeEventListener('mouseup', onUp);
+			}
+			document.addEventListener('mousemove', onMove);
+			document.addEventListener('mouseup', onUp);
+		});
 
 		fotoWrap.appendChild(fotoLabel);
 		fotoWrap.appendChild(fotoStats);
-		fotoWrap.appendChild(fotoRow);
-		fotoWrap.appendChild(fotoCss);
+		fotoWrap.appendChild(fRow1);
+		fotoWrap.appendChild(fRow2);
+		fotoWrap.appendChild(fRow3);
+		fotoWrap.appendChild(fRow4);
+		fotoWrap.appendChild(fHint);
+		fotoWrap.appendChild(fCss);
 		hud.appendChild(fotoWrap);
-		renderFoto();
+		renderFotoFull();
 	}
 
 	document.body.appendChild(hud);
