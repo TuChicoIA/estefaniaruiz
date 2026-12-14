@@ -118,6 +118,17 @@ function er_carrusel_productos() {
     return $items;
 }
 
+/* La tienda real del sitio es Mis libros; la página "Shop" de WooCommerce no se usa. */
+add_filter('woocommerce_get_shop_page_permalink', function () {
+    return home_url('/mis-libros/');
+});
+add_action('template_redirect', function () {
+    if (function_exists('is_shop') && is_shop()) {
+        wp_safe_redirect(home_url('/mis-libros/'), 301);
+        exit;
+    }
+});
+
 require get_theme_file_path('inc/seguridad-seo.php');
 require get_theme_file_path('inc/formularios.php');
 require get_theme_file_path('inc/cookies.php');
