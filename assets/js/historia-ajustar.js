@@ -17,7 +17,8 @@
 	var GRUPOS = [
 		{ reveal: '.er-conectamos__cuerpo', wrap: '.er-historia__flotantes' },
 		{ reveal: null, wrap: '.er-testimonios__fondo' },
-		{ reveal: null, wrap: '.er-contacto-cita' }
+		{ reveal: null, wrap: '.er-contacto-cita' },
+		{ reveal: null, wrap: '.er-tienda-slider__slide' }
 	];
 
 	var items = [];
