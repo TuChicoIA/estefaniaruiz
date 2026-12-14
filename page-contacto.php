@@ -3,8 +3,16 @@
 
 <main id="main">
 <section class="er-contacto-hero">
-    <div class="er-contacto-hero__foto">
-        <img src="<?php echo esc_url(get_theme_file_uri('assets/img/hero-retrato.jpg')); ?>" alt="Estefanía Ruiz">
+    <div class="er-contacto-hero__acordeon">
+        <button type="button" class="er-contacto-hero__panel" aria-label="Ver foto de paisaje">
+            <img src="<?php echo esc_url(get_theme_file_uri('assets/img/hero-paisaje.jpg')); ?>" alt="Atardecer en la costa">
+        </button>
+        <button type="button" class="er-contacto-hero__panel" aria-label="Ver foto de Estefanía de bebé">
+            <img src="<?php echo esc_url(get_theme_file_uri('assets/img/hero-bebe.jpg')); ?>" alt="Estefanía de bebé">
+        </button>
+        <button type="button" class="er-contacto-hero__panel is-activo" aria-label="Ver retrato de Estefanía">
+            <img src="<?php echo esc_url(get_theme_file_uri('assets/img/hero-retrato.jpg')); ?>" alt="Estefanía Ruiz">
+        </button>
     </div>
     <div class="er-contacto-hero__info">
         <div class="lbl">Hablemos</div>

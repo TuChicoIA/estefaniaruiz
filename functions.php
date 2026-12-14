@@ -26,6 +26,9 @@ function estefania_ruiz_assets() {
     if (is_page('mis-libros')) {
         wp_enqueue_script('estefania-ruiz-tienda-slider', get_theme_file_uri('assets/js/tienda-slider.js'), [], wp_get_theme()->get('Version'), true);
     }
+    if (is_page('contacto')) {
+        wp_enqueue_script('estefania-ruiz-contacto-acordeon', get_theme_file_uri('assets/js/contacto-acordeon.js'), [], wp_get_theme()->get('Version'), true);
+    }
 }
 add_action('wp_enqueue_scripts', 'estefania_ruiz_assets');
 
