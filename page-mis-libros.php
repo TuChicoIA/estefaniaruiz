@@ -53,6 +53,60 @@ $er_carrusel = er_carrusel_productos();
     <a class="er-tienda-hero__scroll" href="#carrusel" aria-label="Seguir bajando">↓</a>
 </section>
 
+<?php if (isset($_GET['ajuste'])) : ?>
+<script>
+(function () {
+    var fondo = document.querySelector('.er-tienda-slider__fondo');
+    if (!fondo) return;
+    var slide = fondo.closest('.er-tienda-slider__slide');
+
+    var m = window.location.hash.match(/ajuste-h(\d+)-x(\d+)-y(\d+)/);
+    var h = m ? parseInt(m[1], 10) : 135;
+    var x = m ? parseInt(m[2], 10) : 54;
+    var y = m ? parseInt(m[3], 10) : 50;
+
+    fondo.style.cursor = 'grab';
+    fondo.style.pointerEvents = 'auto';
+    fondo.style.outline = '2px dashed #422B23';
+
+    function aplicar() {
+        fondo.style.height = h + '%';
+        fondo.style.transform = 'translate(-' + x + '%, -' + y + '%)';
+        var url = new URL(window.location.href);
+        url.hash = 'ajuste-h' + Math.round(h) + '-x' + Math.round(x) + '-y' + Math.round(y);
+        history.replaceState(null, '', url);
+    }
+    aplicar();
+
+    var arrastrando = false, startX, startY, startX0, startY0, rectSlide;
+    fondo.addEventListener('mousedown', function (e) {
+        arrastrando = true;
+        fondo.style.cursor = 'grabbing';
+        startX = e.clientX; startY = e.clientY;
+        startX0 = x; startY0 = y;
+        rectSlide = slide.getBoundingClientRect();
+        e.preventDefault();
+    });
+    window.addEventListener('mousemove', function (e) {
+        if (!arrastrando) return;
+        var dx = e.clientX - startX, dy = e.clientY - startY;
+        x = Math.max(0, Math.min(100, startX0 - (dx / rectSlide.width) * 100));
+        y = Math.max(0, Math.min(100, startY0 - (dy / rectSlide.height) * 100));
+        aplicar();
+    });
+    window.addEventListener('mouseup', function () {
+        arrastrando = false;
+        fondo.style.cursor = 'grab';
+    });
+    fondo.addEventListener('wheel', function (e) {
+        e.preventDefault();
+        h = Math.max(40, Math.min(260, h - e.deltaY * 0.2));
+        aplicar();
+    }, { passive: false });
+})();
+</script>
+<?php endif; ?>
+
 <div class="er-libros__cabecera er-marquee er-reveal">
     <div class="er-marquee__track" aria-hidden="true">
         <?php for ($i = 0; $i < 6; $i++) : ?>
