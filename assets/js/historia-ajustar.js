@@ -48,7 +48,8 @@
 		});
 	});
 
-	if (!items.length) return;
+	var fotoEl = document.querySelector('.er-tienda-slider__portada--foto');
+	if (!items.length && !fotoEl) return;
 
 	function cls(img) {
 		return Array.prototype.find.call(img.classList, function (c) { return c.indexOf('--') !== -1; });
@@ -144,6 +145,49 @@
 	hud.appendChild(pre);
 	hud.appendChild(btnCopy);
 	hud.appendChild(hint);
+
+	if (fotoEl) {
+		var fotoWrap = document.createElement('div');
+		fotoWrap.style.cssText = 'margin-top:10px;padding-top:8px;border-top:1px solid #444;';
+		var fotoLabel = document.createElement('div');
+		fotoLabel.style.cssText = 'margin-bottom:2px;font-weight:bold;color:#9ad;';
+		fotoLabel.textContent = 'Foto del pack (ancho)';
+		var fotoStats = document.createElement('div');
+		fotoStats.style.cssText = 'margin-bottom:6px;color:#bbb;';
+		var fotoRow = document.createElement('div');
+		var fotoMinus = mkBtn('− ancho');
+		var fotoPlus = mkBtn('+ ancho');
+		fotoRow.appendChild(fotoMinus);
+		fotoRow.appendChild(fotoPlus);
+		var fotoCss = document.createElement('textarea');
+		fotoCss.readOnly = true;
+		fotoCss.style.cssText = 'margin-top:8px;width:100%;height:40px;background:transparent;color:#eee;' +
+			'font:11px/1.5 monospace;border:0;border-top:1px solid #444;padding-top:6px;resize:vertical;';
+		fotoCss.addEventListener('click', function () { fotoCss.select(); });
+		fotoCss.addEventListener('focus', function () { fotoCss.select(); });
+
+		var fotoWidth = fotoEl.getBoundingClientRect().width;
+
+		function renderFoto() {
+			fotoStats.textContent = 'ancho: ' + Math.round(fotoWidth) + 'px';
+			fotoCss.value = '.er-tienda-slider__portada--foto { flex-basis: ' + Math.round(fotoWidth) + 'px; }';
+		}
+		function resizeFoto(delta) {
+			fotoWidth = Math.max(60, fotoWidth + delta);
+			fotoEl.style.flexBasis = fotoWidth + 'px';
+			renderFoto();
+		}
+		fotoMinus.addEventListener('click', function () { resizeFoto(-10); });
+		fotoPlus.addEventListener('click', function () { resizeFoto(10); });
+
+		fotoWrap.appendChild(fotoLabel);
+		fotoWrap.appendChild(fotoStats);
+		fotoWrap.appendChild(fotoRow);
+		fotoWrap.appendChild(fotoCss);
+		hud.appendChild(fotoWrap);
+		renderFoto();
+	}
+
 	document.body.appendChild(hud);
 
 	var selected = null;
@@ -265,6 +309,8 @@
 		}
 	});
 
-	select(items[0]);
-	render();
+	if (items.length) {
+		select(items[0]);
+		render();
+	}
 })();
