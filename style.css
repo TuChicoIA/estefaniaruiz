@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.32.1
+Version: 0.33.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -806,8 +806,9 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 	transition: opacity .7s ease;
 }
 .er-tienda-slider__slide.is-active { opacity: 1; visibility: visible; pointer-events: auto; }
-.er-ornamento { position: absolute; width: auto; height: auto; z-index: 0; pointer-events: none; transform: rotate(var(--r, 0deg)); }
-.er-ornamento--tienda { left: 4%; top: -12%; width: 50%; --r: 0deg; }
+.er-ornamento { position: absolute; width: auto; height: auto; z-index: 0; pointer-events: none; opacity: .8; transform: rotate(var(--r, 0deg)); }
+.er-ornamento--tienda { left: 4.75%; top: -1.05%; width: 31.98%; --r: 0deg; }
+.er-ornamento--tienda-derecha { left: 63.27%; top: -1.05%; width: 31.98%; --r: 0deg; }
 .er-tienda-slider__portada,
 .er-tienda-slider__info { position: relative; z-index: 1; }
 .er-tienda-slider__portada { flex: 0 0 200px; display: block; }
@@ -973,6 +974,7 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 	.er-tienda-slider__slide.is-active { display: flex; }
 	.er-tienda-slider__portada { flex-basis: auto; width: 60vw; }
 	.er-ornamento--tienda { width: 70%; }
+	.er-ornamento--tienda-derecha { display: none; }
 	.er-tienda-hero__scroll { display: none; }
 	.er-tienda-carrusel .er-libro { flex-basis: 78vw; }
 	.er-faq { flex-direction: column; padding: 32px 20px; gap: 24px; }
