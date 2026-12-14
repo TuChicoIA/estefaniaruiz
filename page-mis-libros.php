@@ -3,6 +3,7 @@
 
 <?php
 $er_destacado = er_producto_por_slug('los-secretos-de-la-cortesana');
+$er_pack = er_producto_por_slug('pack-bolsillo-cortesana-nereidas');
 $er_carrusel = er_carrusel_productos();
 ?>
 
@@ -29,12 +30,24 @@ $er_carrusel = er_carrusel_productos();
         </article>
         <?php endif; ?>
 
-        <article class="er-tienda-slider__slide er-tienda-slider__slide--boceto" data-slide="1">
+        <?php if ($er_pack) : ?>
+        <article class="er-tienda-slider__slide" data-slide="1">
+            <img class="er-ornamento er-ornamento--tienda" src="<?php echo esc_url(get_theme_file_uri('assets/img/ornamento-mis-libros.svg')); ?>" alt="" aria-hidden="true">
+            <img class="er-ornamento er-ornamento--tienda-derecha" src="<?php echo esc_url(get_theme_file_uri('assets/img/ornamento-mis-libros.svg')); ?>" alt="" aria-hidden="true">
+            <a class="er-tienda-slider__portada er-tienda-slider__portada--foto" href="<?php echo esc_url($er_pack->get_permalink()); ?>">
+                <img src="<?php echo esc_url(get_theme_file_uri('assets/img/pack-foto.webp')); ?>" alt="Estefanía Ruiz con los dos libros del pack de bolsillo">
+            </a>
             <div class="er-tienda-slider__info">
-                <div class="lbl">Próximamente</div>
-                <h2 class="serif">La saga completa</h2>
+                <div class="lbl">El pack completo</div>
+                <h2 class="serif"><a href="<?php echo esc_url($er_pack->get_permalink()); ?>">Pack edición de bolsillo</a></h2>
+                <p class="er-tienda-slider__desc">Julia cae, y con ella arrastra a palacio entero. <em>Los secretos de la cortesana</em> y <em>Los secretos de las Nereidas</em>, juntas en edición de bolsillo, para empezar la historia o para no soltarla hasta el final.</p>
+                <div class="er-tienda-slider__botones">
+                    <a class="btn btn-verde" href="<?php echo esc_url($er_pack->get_permalink()); ?>" aria-label="Ver ficha del pack de bolsillo">Ver ficha</a>
+                    <a class="btn btn-comprar" href="<?php echo esc_url($er_pack->add_to_cart_url()); ?>"><?php echo esc_html(er_boton_precio($er_pack)); ?></a>
+                </div>
             </div>
         </article>
+        <?php endif; ?>
 
         <article class="er-tienda-slider__slide er-tienda-slider__slide--boceto" data-slide="2">
             <div class="er-tienda-slider__info">
