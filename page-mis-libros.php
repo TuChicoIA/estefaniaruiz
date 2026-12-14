@@ -15,7 +15,7 @@ $er_carrusel = er_carrusel_productos();
             <img class="er-ornamento er-ornamento--tienda" src="<?php echo esc_url(get_theme_file_uri('assets/img/ornamento-mis-libros.svg')); ?>" alt="" aria-hidden="true">
             <img class="er-ornamento er-ornamento--tienda-derecha" src="<?php echo esc_url(get_theme_file_uri('assets/img/ornamento-mis-libros.svg')); ?>" alt="" aria-hidden="true">
             <a class="er-tienda-slider__portada er-reveal" href="<?php echo esc_url($er_destacado->get_permalink()); ?>">
-                <img src="<?php echo esc_url(er_portada_producto($er_destacado)); ?>" alt="Portada de <?php echo esc_attr($er_destacado->get_name()); ?>">
+                <img src="<?php echo esc_url(get_theme_file_uri('assets/img/portada-cortesana-3d.png')); ?>" alt="Portada de <?php echo esc_attr($er_destacado->get_name()); ?>">
             </a>
             <div class="er-tienda-slider__info er-reveal-stagger">
                 <div class="lbl">Lo más vendido</div>
