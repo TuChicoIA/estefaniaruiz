@@ -190,24 +190,42 @@
 		fCss.addEventListener('click', function () { fCss.select(); });
 		fCss.addEventListener('focus', function () { fCss.select(); });
 
-		var fWidth = fotoEl.getBoundingClientRect().width;
-		var fRot = 0;
-		var fX = 0, fY = 0;
+		// El tamaño base (flex-basis) nunca cambia: así la caja que reserva la foto en la
+		// fila nunca empuja el bloque de texto. El tamaño visual se controla con "scale",
+		// que es puramente visual y no afecta al layout de los hermanos.
+		var FOTO_BASE_PX = 320;
+
+		function parseFotoTransform() {
+			var m = getComputedStyle(fotoEl).transform;
+			if (!m || m === 'none') return { x: 0, y: 0, rot: 0, scale: 1 };
+			var match = m.match(/matrix\(([^)]+)\)/);
+			if (!match) return { x: 0, y: 0, rot: 0, scale: 1 };
+			var p = match[1].split(',').map(parseFloat);
+			return {
+				x: p[4], y: p[5],
+				rot: Math.atan2(p[1], p[0]) * 180 / Math.PI,
+				scale: Math.sqrt(p[0] * p[0] + p[1] * p[1])
+			};
+		}
+
+		var fInit = parseFotoTransform();
+		var fX = fInit.x, fY = fInit.y, fRot = fInit.rot, fScale = fInit.scale;
 		var fZ = parseInt(getComputedStyle(fotoEl).zIndex, 10);
 		if (isNaN(fZ)) fZ = 1;
 
 		function renderFotoFull() {
-			fotoEl.style.transform = 'translate(' + fX.toFixed(0) + 'px, ' + fY.toFixed(0) + 'px) rotate(' + fRot.toFixed(1) + 'deg)';
+			fotoEl.style.transform = 'translate(' + fX.toFixed(0) + 'px, ' + fY.toFixed(0) + 'px) rotate(' +
+				fRot.toFixed(1) + 'deg) scale(' + fScale.toFixed(3) + ')';
 			fotoEl.style.zIndex = fZ;
-			fotoStats.textContent = 'ancho: ' + Math.round(fWidth) + 'px · rot: ' + fRot.toFixed(1) +
+			fotoStats.textContent = 'ancho: ' + Math.round(FOTO_BASE_PX * fScale) + 'px · rot: ' + fRot.toFixed(1) +
 				'° · z: ' + fZ + ' · x: ' + fX.toFixed(0) + 'px · y: ' + fY.toFixed(0) + 'px';
-			fCss.value = '.er-tienda-slider__portada--foto {\n  flex-basis: ' + Math.round(fWidth) +
+			fCss.value = '.er-tienda-slider__portada--foto {\n  flex-basis: ' + FOTO_BASE_PX +
 				'px;\n  transform: translate(' + fX.toFixed(0) + 'px, ' + fY.toFixed(0) + 'px) rotate(' +
-				fRot.toFixed(1) + 'deg);\n  z-index: ' + fZ + ';\n}';
+				fRot.toFixed(1) + 'deg) scale(' + fScale.toFixed(3) + ');\n  z-index: ' + fZ + ';\n}';
 		}
-		function resizeFotoFull(delta) {
-			fWidth = Math.max(60, fWidth + delta);
-			fotoEl.style.flexBasis = fWidth + 'px';
+		function resizeFotoFull(deltaPx) {
+			var widthPx = Math.max(60, FOTO_BASE_PX * fScale + deltaPx);
+			fScale = widthPx / FOTO_BASE_PX;
 			renderFotoFull();
 		}
 		function rotateFotoFull(delta) { fRot += delta; renderFotoFull(); }
