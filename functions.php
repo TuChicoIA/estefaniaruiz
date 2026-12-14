@@ -23,6 +23,9 @@ function estefania_ruiz_assets() {
     if (function_exists('is_cart') && is_cart()) {
         wp_enqueue_script('estefania-ruiz-cart-legal', get_theme_file_uri('assets/js/cart-legal.js'), [], wp_get_theme()->get('Version'), true);
     }
+    if (is_page('mis-libros')) {
+        wp_enqueue_script('estefania-ruiz-tienda-slider', get_theme_file_uri('assets/js/tienda-slider.js'), [], wp_get_theme()->get('Version'), true);
+    }
 }
 add_action('wp_enqueue_scripts', 'estefania_ruiz_assets');
 

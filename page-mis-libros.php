@@ -7,21 +7,49 @@ $er_carrusel = er_carrusel_productos();
 ?>
 
 <main id="main">
-<section class="er-tienda-hero">
-    <?php if ($er_destacado) : ?>
-    <a class="er-tienda-hero__portada" href="<?php echo esc_url($er_destacado->get_permalink()); ?>">
-        <img src="<?php echo esc_url(er_portada_producto($er_destacado)); ?>" alt="Portada de <?php echo esc_attr($er_destacado->get_name()); ?>">
-    </a>
-    <div class="er-tienda-hero__info">
-        <div class="lbl">Lo más vendido</div>
-        <h1 class="serif"><a href="<?php echo esc_url($er_destacado->get_permalink()); ?>"><?php echo esc_html($er_destacado->get_name()); ?></a></h1>
-        <p class="er-tienda-hero__desc"><?php echo wp_kses_post($er_destacado->get_short_description()); ?></p>
-        <div class="er-tienda-hero__botones">
-            <a class="btn btn-verde" href="<?php echo esc_url($er_destacado->get_permalink()); ?>" aria-label="Ver ficha de <?php echo esc_attr($er_destacado->get_name()); ?>">Ver ficha</a>
-            <a class="btn btn-comprar" href="<?php echo esc_url($er_destacado->add_to_cart_url()); ?>"><?php echo esc_html(er_boton_precio($er_destacado)); ?></a>
-        </div>
+<section class="er-tienda-slider">
+    <div class="er-tienda-slider__viewport">
+
+        <?php if ($er_destacado) : ?>
+        <article class="er-tienda-slider__slide is-active" data-slide="0">
+            <div class="er-tienda-slider__fondo" aria-hidden="true"></div>
+            <a class="er-tienda-slider__portada er-reveal" href="<?php echo esc_url($er_destacado->get_permalink()); ?>">
+                <img src="<?php echo esc_url(er_portada_producto($er_destacado)); ?>" alt="Portada de <?php echo esc_attr($er_destacado->get_name()); ?>">
+            </a>
+            <div class="er-tienda-slider__info er-reveal-stagger">
+                <div class="lbl">Lo más vendido</div>
+                <h1 class="serif"><a href="<?php echo esc_url($er_destacado->get_permalink()); ?>"><?php echo esc_html($er_destacado->get_name()); ?></a></h1>
+                <p class="er-tienda-slider__desc"><?php echo wp_kses_post($er_destacado->get_short_description()); ?></p>
+                <div class="er-tienda-slider__botones">
+                    <a class="btn btn-verde" href="<?php echo esc_url($er_destacado->get_permalink()); ?>" aria-label="Ver ficha de <?php echo esc_attr($er_destacado->get_name()); ?>">Ver ficha</a>
+                    <a class="btn btn-comprar" href="<?php echo esc_url($er_destacado->add_to_cart_url()); ?>"><?php echo esc_html(er_boton_precio($er_destacado)); ?></a>
+                </div>
+            </div>
+        </article>
+        <?php endif; ?>
+
+        <article class="er-tienda-slider__slide er-tienda-slider__slide--boceto" data-slide="1">
+            <div class="er-tienda-slider__info">
+                <div class="lbl">Próximamente</div>
+                <h2 class="serif">La saga completa</h2>
+            </div>
+        </article>
+
+        <article class="er-tienda-slider__slide er-tienda-slider__slide--boceto" data-slide="2">
+            <div class="er-tienda-slider__info">
+                <div class="lbl">Próximamente</div>
+                <h2 class="serif">Pack edición de bolsillo</h2>
+            </div>
+        </article>
+
     </div>
-    <?php endif; ?>
+
+    <div class="er-tienda-slider__dots" role="tablist" aria-label="Diapositivas destacadas">
+        <button type="button" class="is-active" role="tab" aria-selected="true" aria-label="Diapositiva 1"></button>
+        <button type="button" role="tab" aria-selected="false" aria-label="Diapositiva 2"></button>
+        <button type="button" role="tab" aria-selected="false" aria-label="Diapositiva 3"></button>
+    </div>
+
     <a class="er-tienda-hero__scroll" href="#carrusel" aria-label="Seguir bajando">↓</a>
 </section>
 
