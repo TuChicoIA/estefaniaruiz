@@ -27,7 +27,7 @@ $er_mod = isset($args['er_carrusel_mod']) ? ' ' . $args['er_carrusel_mod'] : '';
                 <div><?php echo esc_html($item['gancho'][1]); ?></div>
             </div>
             <div class="er-libro__botones">
-                <a class="btn" href="<?php echo esc_url($p->add_to_cart_url()); ?>"><?php echo esc_html(er_boton_precio($p)); ?></a>
+                <a class="btn btn-comprar" href="<?php echo esc_url($p->add_to_cart_url()); ?>"><?php echo esc_html(er_boton_precio($p)); ?></a>
             </div>
         </article>
         <?php endforeach; ?>

@@ -117,7 +117,7 @@
         <h1 class="serif"><?php echo esc_html($p->get_name()); ?></h1>
         <div class="er-ficha__desc"><?php echo wp_kses_post($p->get_short_description()); ?></div>
         <div class="er-ficha__botones">
-            <a class="btn" href="<?php echo esc_url($p->add_to_cart_url()); ?>"><?php echo esc_html(er_boton_precio($p)); ?></a>
+            <a class="btn btn-comprar" href="<?php echo esc_url($p->add_to_cart_url()); ?>"><?php echo esc_html(er_boton_precio($p)); ?></a>
         </div>
         <div class="er-ficha__meta">
             <?php if ($peso) : ?>Tapa blanda · Peso: <?php echo esc_html(str_replace('.', ',', $peso)); ?> kg · <?php endif; ?>Pago también con Klarna
