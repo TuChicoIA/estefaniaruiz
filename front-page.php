@@ -25,7 +25,7 @@
     <div class="er-netflix__texto er-reveal er-reveal--d1">
         <div class="lbl">Próximamente en Netflix</div>
         <div class="serif er-netflix__fecha">La serie de <em>Los secretos de la cortesana</em> llega el <em>22 de enero de 2027</em></div>
-        <p class="er-netflix__parrafo">En menos de tres meses desde su publicación, el éxito de Estefanía Ruiz fue adquirido por Netflix para dar vida a la historia de Julia y Gonzalo en Palacio, de la mano de Z Studio, responsable también de series como <em>Élite</em>, <em>3 metros sobre el cielo</em> y <em>La vida breve</em>.</p>
+        <p class="er-netflix__parrafo">En menos de tres meses desde su publicación, el éxito de Estefanía Ruiz fue adquirido por Netflix para dar vida a la historia de Julia y Gonzalo en Palacio, de la mano de Zeta Studio, responsable también de series como <em>Élite</em>, <em>A 3 metros sobre el cielo</em> y <em>La vida breve</em>.</p>
         <a class="btn" href="#">Ver tráiler</a>
     </div>
 </section>

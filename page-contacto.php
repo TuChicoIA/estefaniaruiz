@@ -20,7 +20,7 @@
             <span>Estefanía</span>
             <span>Ruiz</span>
         </h1>
-        <p class="er-contacto-hero__desc">Autora del best seller <em>Los secretos de la cortesana</em>, <em>Los secretos de las nereidas</em> y del trepidante thriller <em>Mangata</em>. Los derechos audiovisuales de su primera novela <em>Los secretos de la cortesana</em> fueron adquiridos por Netflix tan sólo a los tres meses de ser publicada. En la actualidad se encuentran rodando la serie de mano de la productora Zeta Studios, creadores de otros proyectos de éxito como Élite, A tres metros sobre el cielo o La vida breve.</p>
+        <p class="er-contacto-hero__desc">Autora del best seller <em>Los secretos de la cortesana</em>, <em>Los secretos de las nereidas</em> y del trepidante thriller <em>Mangata</em>. Los derechos audiovisuales de su primera novela <em>Los secretos de la cortesana</em> fueron adquiridos por Netflix tan sólo a los tres meses de ser publicada. En la actualidad se encuentran rodando la serie de mano de la productora Zeta Studio, creadores de otros proyectos de éxito como Élite, A 3 metros sobre el cielo o La vida breve.</p>
         <div class="er-contacto-hero__botones">
             <a class="btn" href="#contacto-form">Contacto</a>
             <a class="btn btn-verde" href="#newsletter">Newsletter</a>
