@@ -31,7 +31,7 @@
 
         <h3>5. Envíos y plazos</h3>
         <ul>
-            <li>Zona de envío: España peninsular e Islas Baleares. Por ahora no se envía a Canarias, Ceuta ni Melilla.</li>
+            <li>Zona de envío: España peninsular. Por ahora no se envía a Canarias, Baleares, Ceuta ni Melilla.</li>
             <li>Coste: 3,50 € por pedido.</li>
             <li>Plazo de entrega: entre 24 y 72 horas laborables desde la confirmación del pago, también para los ejemplares dedicados.</li>
             <li>El envío lo realiza la empresa de transporte que elija la vendedora para cada pedido.</li>
