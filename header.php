@@ -32,7 +32,7 @@
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#422B23" stroke-width="1.5" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"></path><circle cx="9" cy="19" r="1.4"></circle><circle cx="17" cy="19" r="1.4"></circle></svg>
                 <span id="er-cart-count"><?php echo (function_exists('WC') && WC()->cart) ? intval(WC()->cart->get_cart_contents_count()) : 0; ?></span>
             </a>
-            <div class="er-mini-cart" id="er-mini-cart" hidden>
+            <div class="er-mini-cart" id="er-mini-cart">
                 <div class="er-mini-cart__cabecera">
                     <span>✓ Artículo agregado a tu carrito</span>
                     <button type="button" class="er-mini-cart__cerrar" aria-label="Cerrar">&times;</button>

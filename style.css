@@ -170,6 +170,7 @@ img { max-width: 100%; display: block; }
 
 .er-cart-anchor { position: relative; display: flex; align-items: stretch; }
 .er-mini-cart {
+	display: none;
 	position: absolute;
 	top: 100%;
 	right: 0;
@@ -180,11 +181,11 @@ img { max-width: 100%; display: block; }
 	border-radius: 0 0 10px 10px;
 	box-shadow: 0 14px 32px rgba(0, 0, 0, .15);
 	padding: 18px;
-	display: flex;
 	flex-direction: column;
 	gap: 14px;
 	z-index: 200;
 }
+.er-mini-cart.is-abierto { display: flex; }
 .er-mini-cart__cabecera { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 500; }
 .er-mini-cart__cerrar { border: 0; background: none; font-size: 20px; line-height: 1; cursor: pointer; color: var(--tinta); padding: 0; }
 .er-mini-cart__item { display: flex; align-items: center; gap: 12px; }

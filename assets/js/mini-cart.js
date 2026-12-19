@@ -16,13 +16,13 @@
 	verBtn.href = erMiniCart.cartUrl;
 	pagarBtn.href = erMiniCart.checkoutUrl;
 
-	function cerrarPanel() { panel.hidden = true; }
-	function abrirPanel() { panel.hidden = false; }
+	function cerrarPanel() { panel.classList.remove('is-abierto'); }
+	function abrirPanel() { panel.classList.add('is-abierto'); }
 
 	cerrar.addEventListener('click', cerrarPanel);
 	seguir.addEventListener('click', cerrarPanel);
 	document.addEventListener('click', function (ev) {
-		if (!panel.hidden && !panel.contains(ev.target) && ev.target !== cartLink && !cartLink.contains(ev.target)) {
+		if (panel.classList.contains('is-abierto') && !panel.contains(ev.target) && ev.target !== cartLink && !cartLink.contains(ev.target)) {
 			cerrarPanel();
 		}
 	});
