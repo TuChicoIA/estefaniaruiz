@@ -2,27 +2,55 @@
 	var track = document.querySelector('[data-er-carrusel]');
 	if (!track) return;
 
-	var dots = Array.prototype.slice.call(document.querySelectorAll('.er-testimonios__dots button'));
-	var manualPause = false;
-	var hovering = false;
+	var izq = document.querySelector('.er-testimonios__flecha--izq');
+	var der = document.querySelector('.er-testimonios__flecha--der');
+	var maestro = Array.prototype.slice.call(track.children);
+	var n = maestro.length;
+	var indice = n;
+	var moviendo = false;
 
-	function applyState() {
-		var paused = manualPause || hovering;
-		track.classList.toggle('is-paused', paused);
-		dots.forEach(function (d) { d.classList.toggle('is-active', manualPause); });
+	function paso() {
+		var card = track.querySelector('.er-testimonios__card');
+		if (!card) return 0;
+		var r = card.getBoundingClientRect();
+		var gap = parseFloat(getComputedStyle(track).gap) || 0;
+		return r.width + gap;
+	}
+	function irA(i, animado) {
+		if (!animado) track.classList.add('is-saltando');
+		track.style.transform = 'translateX(' + (-i * paso()) + 'px)';
+		if (!animado) {
+			track.offsetHeight;
+			track.classList.remove('is-saltando');
+		}
 	}
 
-	dots.forEach(function (dot) {
-		dot.addEventListener('click', function () {
-			manualPause = !manualPause;
-			applyState();
-		});
+	if (n > 1) {
+		maestro.forEach(function (card) { track.appendChild(card.cloneNode(true)); });
+		maestro.slice().reverse().forEach(function (card) { track.insertBefore(card.cloneNode(true), track.firstChild); });
+	}
+	irA(indice, false);
+
+	track.addEventListener('transitionend', function () {
+		moviendo = false;
+		if (n <= 1) return;
+		if (indice >= 2 * n) { indice -= n; irA(indice, false); }
+		else if (indice < n) { indice += n; irA(indice, false); }
 	});
 
-	track.addEventListener('mouseenter', function () { hovering = true; applyState(); });
-	track.addEventListener('mouseleave', function () { hovering = false; applyState(); });
-	track.addEventListener('focusin', function () { hovering = true; applyState(); });
-	track.addEventListener('focusout', function () { hovering = false; applyState(); });
+	if (izq) izq.addEventListener('click', function () {
+		if (moviendo || !n) return;
+		moviendo = true;
+		indice--;
+		irA(indice, true);
+	});
+	if (der) der.addEventListener('click', function () {
+		if (moviendo || !n) return;
+		moviendo = true;
+		indice++;
+		irA(indice, true);
+	});
+	window.addEventListener('resize', function () { irA(indice, false); });
 })();
 
 (function () {

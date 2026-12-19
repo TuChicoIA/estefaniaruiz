@@ -40,7 +40,7 @@ $er_carrusel = er_carrusel_productos();
             <div class="er-tienda-slider__info">
                 <div class="lbl">El pack completo</div>
                 <h2 class="serif"><a href="<?php echo esc_url($er_pack->get_permalink()); ?>">Pack edición de bolsillo</a></h2>
-                <p class="er-tienda-slider__desc">Julia cae, y con ella arrastra a palacio entero. <em>Los secretos de la cortesana</em> y <em>Los secretos de las Nereidas</em>, juntas en edición de bolsillo: toda la historia a tu alcance, para ponerte al día antes de que se estrene <em>Los secretos de los Monteros</em>.</p>
+                <p class="er-tienda-slider__desc">Julia cae, y con ella arrastra a todo palacio. <em>Los secretos de la cortesana</em> y <em>Los secretos de las nereidas</em>, juntas en edición de bolsillo: toda la historia a tu alcance, para ponerte al día antes de que se estrene <em>Los secretos de los Monteros</em>.</p>
                 <div class="er-tienda-slider__botones">
                     <a class="btn btn-verde" href="<?php echo esc_url($er_pack->get_permalink()); ?>" aria-label="Ver ficha del pack de bolsillo">Ver ficha</a>
                     <a class="btn btn-comprar" href="<?php echo esc_url($er_pack->add_to_cart_url()); ?>"><?php echo esc_html(er_boton_precio($er_pack)); ?></a>

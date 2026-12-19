@@ -287,6 +287,7 @@ img { max-width: 100%; display: block; }
 }
 .er-netflix__fecha { font-size: 56px; line-height: 1.05; }
 .er-netflix__parrafo { max-width: 480px; margin: 0; font-size: 17px; line-height: 1.55; font-weight: 300; }
+.er-netflix__botones { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 
 /* ---------- Libros ---------- */
 .er-libros__cabecera.er-marquee {
@@ -393,13 +394,9 @@ img { max-width: 100%; display: block; }
 	width: max-content;
 	gap: 24px;
 	padding: 0 24px;
-	animation: er-marquee 42s linear infinite;
+	transition: transform .5s ease;
 }
-.er-testimonios__track.is-paused { animation-play-state: paused; }
-@keyframes er-marquee {
-	from { transform: translateX(0); }
-	to { transform: translateX(-50%); }
-}
+.er-testimonios__track.is-saltando { transition: none; }
 .er-testimonios__card {
 	flex: 0 0 260px;
 	display: flex;
@@ -434,20 +431,20 @@ img { max-width: 100%; display: block; }
 }
 .er-testimonios__nombre { display: block; font-size: 14px; font-weight: 500; }
 .er-testimonios__lugar { display: block; font-size: 12px; font-weight: 300; opacity: .6; }
-@media (prefers-reduced-motion: reduce) {
-	.er-testimonios__track { animation: none; }
-}
 .er-testimonios__dots { position: relative; z-index: 1; display: flex; justify-content: center; gap: 14px; padding: 24px 0 0; }
 .er-testimonios__dots button {
-	width: 10px;
-	height: 10px;
+	width: 40px;
+	height: 40px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 	border-radius: 50%;
 	border: 1px solid var(--tinta);
-	background: transparent;
+	background: var(--arena);
+	font-size: 20px;
 	padding: 0;
 	cursor: pointer;
 }
-.er-testimonios__dots button.is-active { background: var(--tinta); }
 
 /* ---------- Conectamos (incluye "mi historia") ---------- */
 .er-conectamos { border-bottom: 1px solid var(--tinta); }
@@ -634,6 +631,7 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 	.er-netflix__media { padding: 20px; }
 	.er-netflix__texto { padding: 16px 24px 32px; gap: 18px; }
 	.er-netflix__texto .btn { align-self: center; }
+	.er-netflix__texto .er-netflix__botones { justify-content: center; align-self: center; }
 	.er-netflix__fecha { font-size: 32px; }
 
 	.er-libros__grid { grid-template-columns: 1fr; }

@@ -20,7 +20,7 @@
             <span>Estefanía</span>
             <span>Ruiz</span>
         </h1>
-        <p class="er-contacto-hero__desc">Autora del best seller <em>Los secretos de la cortesana</em>, <em>Los secretos de las nereidas</em> y del trepidante thriller <em>Mangata</em>. Los derechos audiovisuales de su primera novela <em>Los secretos de la cortesana</em> fueron adquiridos por Netflix tan sólo a los tres meses de ser publicada. En la actualidad se encuentran rodando la serie de mano de la productora Zeta Studio, creadores de otros proyectos de éxito como Élite, A 3 metros sobre el cielo o La vida breve.</p>
+        <p class="er-contacto-hero__desc">Autora del bestseller <em>Los secretos de la cortesana</em>, de <em>Los secretos de las nereidas</em> y del thriller <em>Mangata</em>. Netflix compró los derechos audiovisuales de <em>Los secretos de la cortesana</em> tan solo tres meses después de su publicación. La serie, de la mano de Zeta Studios, creadores de <em>Élite</em>, <em>A tres metros sobre el cielo</em> o <em>La vida breve</em>, se estrena el 22 de enero de 2027 en 190 países.</p>
         <div class="er-contacto-hero__botones">
             <a class="btn" href="#contacto-form">Contacto</a>
             <a class="btn btn-verde" href="#newsletter">Newsletter</a>
@@ -55,7 +55,7 @@
     <form class="er-newsletter er-ajax-form" id="newsletter" data-accion="suscribir" data-origen="contacto">
         <div class="lbl">Newsletter</div>
         <h2 class="serif">¿Quieres leer lo próximo antes que nadie?</h2>
-        <p class="er-newsletter__intro">Suscríbete para recibir novedades sobre mis libros, adelantos exclusivos y cosas especiales que solo comparto con quienes están dentro.</p>
+        <p class="er-newsletter__intro">Suscríbete para recibir novedades sobre mis libros, adelantos exclusivos de capítulos y cosas especiales que solo comparto con quienes están dentro. Y si me dices tu provincia, te aviso cuando haga una firma cerca de ti.</p>
         <input type="text" name="web" class="er-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label><span class="fl">Email</span><input class="ul" type="email" name="email" placeholder="Pon tu email..." required></label>
         <label><span class="fl">Nombre</span><input class="ul" type="text" name="nombre" placeholder="Pon tu nombre..."></label>
