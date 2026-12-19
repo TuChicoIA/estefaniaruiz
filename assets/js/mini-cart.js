@@ -32,7 +32,7 @@
 
 	function datosDesde(enlace) {
 		var contenedor = enlace.closest('.er-libro, .er-ficha, .er-tienda-slider__slide') || document;
-		var img = contenedor.querySelector('img');
+		var img = contenedor.querySelector('.er-libro__portada, .er-ficha__portada img, .er-tienda-slider__portada img') || contenedor.querySelector('img');
 		var titulo = contenedor.querySelector('h1, h2, h3');
 		return {
 			imgSrc: img ? img.currentSrc || img.src : '',
