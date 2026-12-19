@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.46.0
+Version: 0.47.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -466,8 +466,8 @@ img { max-width: 100%; display: block; }
 .er-flot--piedra-verde    { left: 3.05%; top: 8.01%; width: 2.94%; --r: -14deg; --d: .12s; }
 .er-flot--piedra-morada   { left: 7.15%; top: 15.43%; width: 2.42%; --r: 10deg; z-index: 3; --d: .2s; }
 .er-flot--piedra-amarilla { left: 4.36%; top: 25.48%; width: 2.26%; --r: -8deg; --d: .3s; }
-.er-flot--sobre { left: 36.00%; top: 81.22%; width: 9.93%; --r: -8deg; z-index: 5; --d: .1s; }
-.er-flot--carta { left: 39.41%; top: 72.49%; width: 12.93%; --r: 7deg; z-index: 4; --d: .22s; }
+.er-flot--sobre { left: 36.00%; top: 93.5%; width: 9.93%; --r: -8deg; z-index: 5; --d: .1s; }
+.er-flot--carta { left: 39.41%; top: 84.5%; width: 12.93%; --r: 7deg; z-index: 4; --d: .22s; }
 @media (prefers-reduced-motion: reduce) {
 	.er-flot { transition: none; opacity: 1; transform: rotate(var(--r, 0deg)); }
 }
@@ -779,7 +779,7 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 .er-hero2__guion { display: block; width: 36.6vw; height: auto; margin-bottom: 37px; }
 .er-hero2__foto { position: absolute; left: 54vw; top: 2vw; width: 30vw; height: calc(100vh - 76px - 2vw); overflow: hidden; z-index: 2; }
 .er-hero2__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
-.er-hero2__parrafo { width: min(420px, 38vw); margin: 0 0 32px; font-size: 17px; line-height: 1.55; font-weight: 300; }
+.er-hero2__parrafo { width: min(540px, 38vw); margin: 0 0 32px; font-size: 17px; line-height: 1.55; font-weight: 300; }
 .er-hero2__botones { display: flex; gap: 14px; }
 .er-hero2__nubes { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .er-hero2__nube { position: absolute; width: auto; height: auto; pointer-events: none; transform: rotate(var(--r, 0deg)); }

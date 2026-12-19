@@ -2,12 +2,15 @@
 	var track = document.querySelector('[data-er-carrusel]');
 	if (!track) return;
 
+	var seccion = document.querySelector('.er-testimonios');
 	var izq = document.querySelector('.er-testimonios__flecha--izq');
 	var der = document.querySelector('.er-testimonios__flecha--der');
 	var maestro = Array.prototype.slice.call(track.children);
 	var n = maestro.length;
 	var indice = n;
 	var moviendo = false;
+	var autoTimer = null;
+	var reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	function paso() {
 		var card = track.querySelector('.er-testimonios__card');
@@ -24,6 +27,17 @@
 			track.classList.remove('is-saltando');
 		}
 	}
+	function avanzar(dir) {
+		if (moviendo || !n) return;
+		moviendo = true;
+		indice += dir;
+		irA(indice, true);
+	}
+	function pararAuto() { clearInterval(autoTimer); autoTimer = null; }
+	function iniciarAuto() {
+		if (reducido || autoTimer || n <= 1) return;
+		autoTimer = setInterval(function () { avanzar(1); }, 4000);
+	}
 
 	if (n > 1) {
 		maestro.forEach(function (card) { track.appendChild(card.cloneNode(true)); });
@@ -38,19 +52,20 @@
 		else if (indice < n) { indice += n; irA(indice, false); }
 	});
 
-	if (izq) izq.addEventListener('click', function () {
-		if (moviendo || !n) return;
-		moviendo = true;
-		indice--;
-		irA(indice, true);
-	});
-	if (der) der.addEventListener('click', function () {
-		if (moviendo || !n) return;
-		moviendo = true;
-		indice++;
-		irA(indice, true);
-	});
+	if (izq) izq.addEventListener('click', function () { pararAuto(); avanzar(-1); iniciarAuto(); });
+	if (der) der.addEventListener('click', function () { pararAuto(); avanzar(1); iniciarAuto(); });
 	window.addEventListener('resize', function () { irA(indice, false); });
+
+	if (seccion && 'IntersectionObserver' in window) {
+		var observer = new IntersectionObserver(function (entries) {
+			entries.forEach(function (entry) {
+				if (entry.isIntersecting) iniciarAuto(); else pararAuto();
+			});
+		}, { threshold: .3 });
+		observer.observe(seccion);
+	} else {
+		iniciarAuto();
+	}
 })();
 
 (function () {

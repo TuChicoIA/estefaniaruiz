@@ -43,7 +43,7 @@ $er_mod = isset($args['er_carrusel_mod']) ? ' ' . $args['er_carrusel_mod'] : '';
                 <div>Disponible muy pronto.</div>
             </div>
             <div class="er-libro__botones">
-                <a class="btn" href="#">Guardar preventa</a>
+                <a class="btn" href="https://www.amazon.es/Los-secretos-Monteros-cortesana-SUMA/dp/B0HS8BFV6L/" target="_blank" rel="noopener">Guardar preventa</a>
             </div>
         </article>
     </div>
