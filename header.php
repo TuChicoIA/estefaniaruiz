@@ -32,21 +32,21 @@
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#422B23" stroke-width="1.5" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"></path><circle cx="9" cy="19" r="1.4"></circle><circle cx="17" cy="19" r="1.4"></circle></svg>
                 <span id="er-cart-count"><?php echo (function_exists('WC') && WC()->cart) ? intval(WC()->cart->get_cart_contents_count()) : 0; ?></span>
             </a>
-            <div class="er-mini-cart" id="er-mini-cart">
-                <div class="er-mini-cart__cabecera">
-                    <span>✓ Artículo agregado a tu carrito</span>
-                    <button type="button" class="er-mini-cart__cerrar" aria-label="Cerrar">&times;</button>
-                </div>
-                <div class="er-mini-cart__item">
-                    <img src="" alt="">
-                    <span class="er-mini-cart__titulo"></span>
-                </div>
-                <a class="btn" id="er-mini-cart-ver" href="#">Ver carrito</a>
-                <a class="btn btn-verde" id="er-mini-cart-pagar" href="#">Pagar pedido</a>
-                <button type="button" class="er-mini-cart__seguir">Seguir comprando</button>
-            </div>
         </span>
     </nav>
+    <div class="er-mini-cart" id="er-mini-cart">
+        <div class="er-mini-cart__cabecera">
+            <span>✓ Artículo agregado a tu carrito</span>
+            <button type="button" class="er-mini-cart__cerrar" aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="er-mini-cart__item">
+            <img src="" alt="">
+            <span class="er-mini-cart__titulo"></span>
+        </div>
+        <a class="btn" id="er-mini-cart-ver" href="#">Ver carrito</a>
+        <a class="btn btn-verde" id="er-mini-cart-pagar" href="#">Pagar pedido</a>
+        <button type="button" class="er-mini-cart__seguir">Seguir comprando</button>
+    </div>
     <button class="er-menu-toggle" type="button" aria-label="Menú">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#422B23" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
     </button>

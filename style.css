@@ -168,12 +168,12 @@ img { max-width: 100%; display: block; }
 }
 .er-menu-toggle { display: none; width: 44px; height: 44px; border: 0; background: none; align-items: center; justify-content: center; }
 
-.er-cart-anchor { position: relative; display: flex; align-items: stretch; }
+.er-cart-anchor { display: flex; align-items: stretch; }
 .er-mini-cart {
 	display: none;
 	position: absolute;
 	top: 100%;
-	right: 0;
+	right: 24px;
 	margin-top: 1px;
 	width: 300px;
 	background: var(--arena);
