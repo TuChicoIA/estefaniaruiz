@@ -70,19 +70,19 @@
     </div>
     <div class="er-testimonios__viewport er-reveal">
         <div class="er-testimonios__track" data-er-carrusel>
-            <?php foreach ($er_testimonios as $i => $t) :
+            <?php foreach (array_merge($er_testimonios, $er_testimonios) as $i => $t) :
                 /* Cuanto más corta la cita, más grande la letra, para que ocupe el espacio en vez de dejar hueco. */
                 $er_len = mb_strlen($t['cita']);
                 $er_tam = max(15, min(28, 28 - ($er_len - 55) * (13 / 225)));
             ?>
-            <article class="er-testimonios__card">
+            <article class="er-testimonios__card"<?php echo $i >= count($er_testimonios) ? ' aria-hidden="true"' : ''; ?>>
                 <blockquote style="font-size: <?php echo esc_attr(round($er_tam)); ?>px;"><?php echo esc_html($t['cita']); ?></blockquote>
                 <div class="er-testimonios__quien">
                     <span class="er-testimonios__avatar" aria-hidden="true"><?php echo esc_html(mb_strtoupper(mb_substr($t['autor'], 0, 1))); ?></span>
                     <span>
                         <span class="er-testimonios__nombre">
                             <?php if (!empty($t['autor_url'])) : ?>
-                            <a href="<?php echo esc_url($t['autor_url']); ?>" target="_blank" rel="noopener"><?php echo esc_html($t['autor']); ?></a>
+                            <a href="<?php echo esc_url($t['autor_url']); ?>" target="_blank" rel="noopener"<?php echo $i >= count($er_testimonios) ? ' tabindex="-1"' : ''; ?>><?php echo esc_html($t['autor']); ?></a>
                             <?php else : ?>
                             <?php echo esc_html($t['autor']); ?>
                             <?php endif; ?>

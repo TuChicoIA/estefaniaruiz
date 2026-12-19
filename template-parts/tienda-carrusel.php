@@ -19,7 +19,12 @@ $er_mod = isset($args['er_carrusel_mod']) ? ' ' . $args['er_carrusel_mod'] : '';
             </a>
             <h3 class="serif"><a href="<?php echo esc_url($p->get_permalink()); ?>"><?php echo esc_html($p->get_name()); ?></a></h3>
             <div class="er-libro__precio">
-                <span><?php echo esc_html($item['formato']); ?></span>
+                <span>
+                    <?php echo esc_html($item['formato']); ?>
+                    <?php if (!empty($item['picante'])) : ?>
+                    <span class="er-libro__picante" aria-label="Contenido erótico: <?php echo esc_attr($item['picante']); ?> de 4"><?php echo str_repeat('🌶️', (int) $item['picante']); ?></span>
+                    <?php endif; ?>
+                </span>
                 <a class="lbl" href="<?php echo esc_url($p->get_permalink()); ?>" aria-label="Ver ficha de <?php echo esc_attr($p->get_name()); ?>">Ver ficha</a>
             </div>
             <div class="er-libro__gancho">

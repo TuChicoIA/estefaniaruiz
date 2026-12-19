@@ -29,4 +29,23 @@
     dots.forEach(function (dot, i) {
         dot.addEventListener('click', function () { mostrar(i); });
     });
+
+    /* La altura del slider es fija (ver .er-tienda-slider en style.css) para poder hacer
+       fundidos entre diapositivas absolutamente posicionadas; si el texto de alguna es más
+       largo de lo habitual, aquí se amplía esa altura mínima para que nunca tape a los puntos. */
+    function recalcularAltura() {
+        var reserva = 56; // puntos + aire antes de ellos
+        var padVertical = 48; // 24px arriba + 24px abajo (.er-tienda-slider__slide)
+        var pisoVh = Math.max(336, (window.innerHeight - 76 - 110) * .8); // debe igualar el mínimo de style.css
+        var maxAlto = 0;
+        slides.forEach(function (slide) {
+            var info = slide.querySelector('.er-tienda-slider__info');
+            var portada = slide.querySelector('.er-tienda-slider__portada');
+            var alto = Math.max(info ? info.scrollHeight : 0, portada ? portada.scrollHeight : 0);
+            if (alto > maxAlto) maxAlto = alto;
+        });
+        slider.style.minHeight = Math.max(pisoVh, maxAlto + padVertical + reserva) + 'px';
+    }
+    recalcularAltura();
+    window.addEventListener('resize', recalcularAltura);
 })();

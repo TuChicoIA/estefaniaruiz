@@ -2,15 +2,12 @@
 	var track = document.querySelector('[data-er-carrusel]');
 	if (!track) return;
 
-	var seccion = document.querySelector('.er-testimonios');
+	var viewport = track.closest('.er-testimonios__viewport') || track.parentElement;
 	var izq = document.querySelector('.er-testimonios__flecha--izq');
 	var der = document.querySelector('.er-testimonios__flecha--der');
-	var maestro = Array.prototype.slice.call(track.children);
-	var n = maestro.length;
-	var indice = n;
-	var moviendo = false;
-	var autoTimer = null;
-	var reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	var offset = 0;
+	var hovering = false;
+	var manualPausa = null;
 
 	function paso() {
 		var card = track.querySelector('.er-testimonios__card');
@@ -19,53 +16,21 @@
 		var gap = parseFloat(getComputedStyle(track).gap) || 0;
 		return r.width + gap;
 	}
-	function irA(i, animado) {
-		if (!animado) track.classList.add('is-saltando');
-		track.style.transform = 'translateX(' + (-i * paso()) + 'px)';
-		if (!animado) {
-			track.offsetHeight;
-			track.classList.remove('is-saltando');
-		}
+	function actualizarPausa() {
+		track.classList.toggle('is-paused', hovering || !!manualPausa);
 	}
-	function avanzar(dir) {
-		if (moviendo || !n) return;
-		moviendo = true;
-		indice += dir;
-		irA(indice, true);
-	}
-	function pararAuto() { clearInterval(autoTimer); autoTimer = null; }
-	function iniciarAuto() {
-		if (reducido || autoTimer || n <= 1) return;
-		autoTimer = setInterval(function () { avanzar(1); }, 4000);
+	function nudge(dir) {
+		offset -= dir * paso();
+		track.style.translate = offset + 'px';
+		clearTimeout(manualPausa);
+		manualPausa = setTimeout(function () { manualPausa = null; actualizarPausa(); }, 3000);
+		actualizarPausa();
 	}
 
-	if (n > 1) {
-		maestro.forEach(function (card) { track.appendChild(card.cloneNode(true)); });
-		maestro.slice().reverse().forEach(function (card) { track.insertBefore(card.cloneNode(true), track.firstChild); });
-	}
-	irA(indice, false);
-
-	track.addEventListener('transitionend', function () {
-		moviendo = false;
-		if (n <= 1) return;
-		if (indice >= 2 * n) { indice -= n; irA(indice, false); }
-		else if (indice < n) { indice += n; irA(indice, false); }
-	});
-
-	if (izq) izq.addEventListener('click', function () { pararAuto(); avanzar(-1); iniciarAuto(); });
-	if (der) der.addEventListener('click', function () { pararAuto(); avanzar(1); iniciarAuto(); });
-	window.addEventListener('resize', function () { irA(indice, false); });
-
-	if (seccion && 'IntersectionObserver' in window) {
-		var observer = new IntersectionObserver(function (entries) {
-			entries.forEach(function (entry) {
-				if (entry.isIntersecting) iniciarAuto(); else pararAuto();
-			});
-		}, { threshold: .3 });
-		observer.observe(seccion);
-	} else {
-		iniciarAuto();
-	}
+	if (izq) izq.addEventListener('click', function () { nudge(-1); });
+	if (der) der.addEventListener('click', function () { nudge(1); });
+	viewport.addEventListener('mouseenter', function () { hovering = true; actualizarPausa(); });
+	viewport.addEventListener('mouseleave', function () { hovering = false; actualizarPausa(); });
 })();
 
 (function () {

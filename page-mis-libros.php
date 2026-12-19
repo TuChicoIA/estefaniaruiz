@@ -61,7 +61,7 @@ $er_carrusel = er_carrusel_productos();
                 <p class="er-tienda-slider__desc">Julia regresa a Madrid dispuesta a enfrentarse al pasado que dejó atrás. En una corte donde el amor, el poder y la traición se entrelazan, nadie está a salvo. A la venta el 18 de marzo. Ficha e información, próximamente disponibles.</p>
                 <div class="er-tienda-slider__botones">
                     <a class="btn" href="#" aria-label="Ver ficha de Los secretos de los Monteros">Ver ficha</a>
-                    <a class="btn btn-verde" href="#">Preventa</a>
+                    <a class="btn btn-verde" href="https://www.amazon.es/Los-secretos-Monteros-cortesana-SUMA/dp/B0HS8BFV6L/" target="_blank" rel="noopener">Preventa</a>
                 </div>
             </div>
         </article>

@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.47.0
+Version: 0.48.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -168,6 +168,31 @@ img { max-width: 100%; display: block; }
 }
 .er-menu-toggle { display: none; width: 44px; height: 44px; border: 0; background: none; align-items: center; justify-content: center; }
 
+.er-cart-anchor { position: relative; display: flex; align-items: stretch; }
+.er-mini-cart {
+	position: absolute;
+	top: 100%;
+	right: 0;
+	margin-top: 1px;
+	width: 300px;
+	background: var(--arena);
+	border: 1px solid var(--tinta);
+	border-radius: 0 0 10px 10px;
+	box-shadow: 0 14px 32px rgba(0, 0, 0, .15);
+	padding: 18px;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	z-index: 200;
+}
+.er-mini-cart__cabecera { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 500; }
+.er-mini-cart__cerrar { border: 0; background: none; font-size: 20px; line-height: 1; cursor: pointer; color: var(--tinta); padding: 0; }
+.er-mini-cart__item { display: flex; align-items: center; gap: 12px; }
+.er-mini-cart__item img { width: 52px; height: auto; aspect-ratio: 328/516; object-fit: contain; flex: none; background: var(--bg); }
+.er-mini-cart__titulo { font-size: 14px; font-weight: 500; }
+.er-mini-cart .btn { width: 100%; }
+.er-mini-cart__seguir { border: 0; background: none; text-decoration: underline; font-size: 13px; cursor: pointer; padding: 0; align-self: center; }
+
 .er-lang { position: relative; cursor: pointer; }
 .er-lang summary { display: flex; align-items: center; gap: 6px; list-style: none; height: 100%; }
 .er-lang summary::-webkit-details-marker { display: none; }
@@ -308,7 +333,7 @@ img { max-width: 100%; display: block; }
 	align-items: center;
 	flex: none;
 	gap: 40px;
-	padding: 0 40px;
+	padding: 0 20px;
 	white-space: nowrap;
 }
 .er-marquee__item .serif { font-size: 26px; font-weight: 500; }
@@ -367,6 +392,7 @@ img { max-width: 100%; display: block; }
 	padding-top: 10px;
 }
 .er-libro__precio a { text-decoration: underline; }
+.er-libro__picante { font-size: 11px; letter-spacing: -1px; }
 .er-libro__gancho { display: flex; flex-direction: column; gap: 6px; }
 .er-libro__gancho > :first-child { font-size: 14px; font-weight: 300; }
 .er-libro__gancho > :last-child { font-size: 13px; font-style: italic; font-weight: 300; }
@@ -394,9 +420,17 @@ img { max-width: 100%; display: block; }
 	width: max-content;
 	gap: 24px;
 	padding: 0 24px;
-	transition: transform .5s ease;
+	animation: er-marquee-testimonios 42s linear infinite;
+	transition: translate .4s ease;
 }
-.er-testimonios__track.is-saltando { transition: none; }
+.er-testimonios__track.is-paused { animation-play-state: paused; }
+@keyframes er-marquee-testimonios {
+	from { transform: translateX(0); }
+	to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.er-testimonios__track { animation: none; }
+}
 .er-testimonios__card {
 	flex: 0 0 260px;
 	display: flex;
@@ -626,6 +660,9 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 		padding: 16px 24px;
 	}
 	.er-header.is-menu-abierto .er-lang__opciones { position: static; border: 0; }
+	.er-header.is-menu-abierto .er-cart-anchor { width: 100%; }
+	.er-header.is-menu-abierto .er-cart-anchor .er-cell { flex: 1; }
+	.er-mini-cart { width: calc(100vw - 32px); right: 16px; }
 
 	.er-netflix { grid-template-columns: 1fr; }
 	.er-netflix__media { padding: 20px; }
@@ -789,8 +826,7 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 /* ---------- Tienda (Mis libros) ---------- */
 .er-tienda-slider {
 	position: relative;
-	height: calc((100vh - 76px - 110px) * .8);
-	min-height: 336px;
+	min-height: calc((100vh - 76px - 110px) * .8);
 	overflow: hidden;
 	border-bottom: 1px solid var(--tinta);
 }
@@ -993,7 +1029,7 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 
 /* ---------- Contacto ---------- */
 .er-contacto-hero { display: flex; flex-wrap: nowrap; overflow: hidden; border-bottom: 1px solid var(--tinta); }
-.er-contacto-hero__acordeon { display: flex; flex: 1.15 1 460px; min-width: 0; min-height: 320px; overflow: hidden; }
+.er-contacto-hero__acordeon { display: flex; flex: 1.15 1 460px; min-width: 0; height: 320px; min-height: 320px; overflow: hidden; }
 .er-contacto-hero__panel {
 	position: relative;
 	flex: 1 1 0%;

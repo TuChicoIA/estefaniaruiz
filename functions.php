@@ -20,6 +20,14 @@ function estefania_ruiz_assets() {
     wp_enqueue_script('estefania-ruiz-ficha-tabs', get_theme_file_uri('assets/js/ficha-tabs.js'), [], wp_get_theme()->get('Version'), true);
     wp_enqueue_script('estefania-ruiz-formularios', get_theme_file_uri('assets/js/formularios.js'), [], wp_get_theme()->get('Version'), true);
     wp_enqueue_script('estefania-ruiz-cookies', get_theme_file_uri('assets/js/cookies.js'), [], wp_get_theme()->get('Version'), true);
+    if (function_exists('WC')) {
+        wp_enqueue_script('estefania-ruiz-mini-cart', get_theme_file_uri('assets/js/mini-cart.js'), [], wp_get_theme()->get('Version'), true);
+        wp_localize_script('estefania-ruiz-mini-cart', 'erMiniCart', [
+            'ajaxUrl' => esc_url_raw(WC_AJAX::get_endpoint('add_to_cart')),
+            'cartUrl' => esc_url_raw(wc_get_cart_url()),
+            'checkoutUrl' => esc_url_raw(wc_get_checkout_url()),
+        ]);
+    }
     if (function_exists('is_cart') && is_cart()) {
         wp_enqueue_script('estefania-ruiz-cart-legal', get_theme_file_uri('assets/js/cart-legal.js'), [], wp_get_theme()->get('Version'), true);
     }
@@ -69,12 +77,12 @@ function er_boton_precio($p) {
  */
 function er_carrusel_copy() {
     return [
-        'los-secretos-de-la-cortesana' => ['formato' => 'Tapa blanda', 'gancho' => ['El bestseller que lo empezó todo.', 'Próximamente en Netflix.']],
-        'los-secretos-de-las-nereidas' => ['formato' => 'Tapa blanda', 'gancho' => ['La continuación que todas esperaban.', 'El regreso de Julia a Palacio.']],
-        'mangata' => ['formato' => 'Tapa blanda', 'gancho' => ['Un thriller oscuro y muy distinto.', 'Nada es lo que parece.']],
-        'pack-bolsillo-cortesana-nereidas' => ['formato' => 'Bolsillo', 'gancho' => ['Las dos novelas en edición de bolsillo.', 'Para empezar o completar la colección.']],
-        'los-secretos-de-la-cortesana-edicion-de-bolsillo' => ['formato' => 'Bolsillo', 'gancho' => ['Edición revisada por la autora.', 'Para llevarla a cualquier parte.']],
-        'los-secretos-de-las-nereidas-edicion-de-bolsillo' => ['formato' => 'Bolsillo', 'gancho' => ['La continuación, en bolsillo.', 'Para llevarla a cualquier parte.']],
+        'los-secretos-de-la-cortesana' => ['formato' => 'Tapa blanda', 'picante' => 4, 'gancho' => ['El bestseller que lo empezó todo.', 'Próximamente en Netflix.']],
+        'los-secretos-de-las-nereidas' => ['formato' => 'Tapa blanda', 'picante' => 3, 'gancho' => ['La continuación que todas esperaban.', 'El regreso de Julia a Palacio.']],
+        'mangata' => ['formato' => 'Tapa blanda', 'picante' => 4, 'gancho' => ['Un thriller oscuro y muy distinto.', 'Nada es lo que parece.']],
+        'pack-bolsillo-cortesana-nereidas' => ['formato' => 'Bolsillo', 'picante' => 4, 'gancho' => ['Las dos novelas en edición de bolsillo.', 'Para empezar o completar la colección.']],
+        'los-secretos-de-la-cortesana-edicion-de-bolsillo' => ['formato' => 'Bolsillo', 'picante' => 4, 'gancho' => ['Edición revisada por la autora.', 'Para llevarla a cualquier parte.']],
+        'los-secretos-de-las-nereidas-edicion-de-bolsillo' => ['formato' => 'Bolsillo', 'picante' => 3, 'gancho' => ['La continuación, en bolsillo.', 'Para llevarla a cualquier parte.']],
     ];
 }
 
@@ -85,6 +93,13 @@ function er_formato_producto($p) {
     if (isset($copy[$slug]['formato'])) return $copy[$slug]['formato'];
     $attr = $p->get_attribute('formato');
     return $attr ? $attr : 'Tapa blanda';
+}
+
+/* Nivel de contenido erótico (0-4 guindillas) mostrado junto al formato en los carruseles de libro. */
+function er_picante_producto($p) {
+    $copy = er_carrusel_copy();
+    $slug = $p->get_slug();
+    return isset($copy[$slug]['picante']) ? (int) $copy[$slug]['picante'] : 0;
 }
 
 /* Gancho de dos líneas: copy editorial > resumen automático de la descripción corta. */
@@ -117,6 +132,7 @@ function er_carrusel_productos() {
         $items[] = [
             'slug' => $p->get_slug(),
             'formato' => er_formato_producto($p),
+            'picante' => er_picante_producto($p),
             'categoria' => er_categoria_producto($p),
             'gancho' => er_gancho_producto($p),
         ];
