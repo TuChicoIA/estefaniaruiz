@@ -81,7 +81,7 @@ $er_carrusel = er_carrusel_productos();
     <div class="er-marquee__track" aria-hidden="true">
         <?php for ($i = 0; $i < 6; $i++) : ?>
         <span class="er-marquee__item">
-            <span class="serif">Consigue mis libros con dedicatoria personalizada</span>
+            <span class="serif">Tu ejemplar, dedicado a mano por mí</span>
             <a href="#carrusel" class="lbl" tabindex="-1">Ir a tienda</a>
         </span>
         <?php endfor; ?>
