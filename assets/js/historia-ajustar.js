@@ -14,6 +14,14 @@
 (function () {
 	if (window.location.search.indexOf('er-ajustar') === -1) return;
 
+	/* La cabecera (position:sticky, z-index:100) y envoltorios como .er-hero2__nubes (z-index
+	   alto, pensado para quedar encima de la foto) tapan el clic de elementos que quedan
+	   detrás suyo (p.ej. el rótulo "Estefanía"/"Ruiz" sangra por encima del hero, bajo la
+	   cabecera). Mientras el ajustador está activo bajamos la cabecera al fondo para que nada
+	   quede inalcanzable con el ratón. */
+	var cabecera = document.querySelector('.er-header');
+	if (cabecera) cabecera.style.zIndex = 0;
+
 	var GRUPOS = [
 		{ reveal: '.er-conectamos__cuerpo', wrap: '.er-historia__flotantes' },
 		{ reveal: null, wrap: '.er-testimonios__fondo' },
@@ -34,7 +42,11 @@
 			var reveal = document.querySelector(g.reveal);
 			if (reveal) reveal.classList.add('is-in');
 		}
-		wrap.style.pointerEvents = 'auto';
+		/* Ojo: NO se pone wrap.style.pointerEvents = 'auto' aquí. Si el wrap (p.ej.
+		   .er-hero2__nubes, con pointer-events:none pero z-index alto para ir sobre la foto)
+		   pasara a 'auto' entero, su área completa (inset:0) taparía el clic de cualquier
+		   cosa con menos z-index debajo suyo. Basta con poner 'auto' en cada <img> hijo: un
+		   descendiente con pointer-events:auto recibe clics aunque su padre tenga 'none'. */
 		Array.prototype.forEach.call(wrap.children, function (img) {
 			if (img.tagName !== 'IMG') return;
 			items.push(img);
