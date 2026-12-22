@@ -41,6 +41,7 @@
 			wrapOf.set(img, wrap);
 			img.style.pointerEvents = 'auto';
 			img.style.cursor = 'move';
+			img.style.maxWidth = 'none'; /* si no, el "max-width:100%" global de <img> frena el crecimiento al pasar del ancho del wrap */
 			img.style.outline = '1px dashed rgba(200,30,30,.65)';
 			var cs = getComputedStyle(img);
 			rot.set(img, parseFloat(cs.getPropertyValue('--r')) || 0);
@@ -295,9 +296,12 @@
 	   posicionadas con left/top/width(/height) en % de .er-hero2. Pensado para ajustar con
 	   el navegador en anchos de móvil (<=767px), que es donde esta disposición se usa. ---- */
 	var HERO_MOVIL = [
-		{ sel: '.er-hero2__titulo-movil', nombre: 'Título (móvil)', alto: false },
+		{ sel: '.er-hero2__titulo-movil--estefania', nombre: '"Estefanía" (fondo)', alto: false },
+		{ sel: '.er-hero2__titulo-movil--ruiz', nombre: '"Ruiz" (fondo)', alto: false },
 		{ sel: '.er-hero2__foto', nombre: 'Foto', alto: true },
-		{ sel: '.er-hero2__texto', nombre: 'Bloque de texto', alto: false }
+		{ sel: '.er-hero2__guion', nombre: '"Mostradora de historias"', alto: false },
+		{ sel: '.er-hero2__parrafo', nombre: 'Párrafo', alto: false },
+		{ sel: '.er-hero2__botones', nombre: 'Botones (Mis libros / Contacto)', alto: false }
 	];
 	var heroWrap = document.querySelector('.er-hero2');
 	if (heroWrap) {
@@ -314,6 +318,7 @@
 			el.style.pointerEvents = 'auto';
 			el.style.cursor = 'move';
 			el.style.outline = '1px dashed rgba(30,100,200,.65)';
+			el.style.maxWidth = 'none';
 
 			var box = document.createElement('div');
 			box.style.cssText = 'margin-bottom:10px;';
