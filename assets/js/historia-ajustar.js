@@ -62,10 +62,28 @@
 	function topPct(img) { var w = wrapOf.get(img); return img.offsetTop / w.clientHeight * 100; }
 
 	// ---- HUD ----
+	// Envoltorio fijo con un botón de ocultar/mostrar siempre visible, para poder ver el
+	// diseño debajo del panel (sobre todo en anchos de móvil, donde el panel tapa casi todo).
+	var hudOuter = document.createElement('div');
+	hudOuter.style.cssText = 'position:fixed;top:8px;right:8px;z-index:99999;display:flex;' +
+		'flex-direction:column;align-items:flex-end;gap:6px;max-width:calc(100vw - 16px);';
+
+	var toggleBtn = document.createElement('button');
+	toggleBtn.style.cssText = 'font:12px/1 monospace;padding:8px 12px;cursor:pointer;background:#1c1c1c;' +
+		'color:#eee;border:1px solid #555;border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,.4);';
+	hudOuter.appendChild(toggleBtn);
+
 	var hud = document.createElement('div');
-	hud.style.cssText = 'position:fixed;top:8px;right:8px;z-index:99999;background:#1c1c1c;color:#eee;' +
-		'font:11px/1.5 monospace;padding:10px 12px;width:300px;max-height:90vh;overflow:auto;' +
+	hud.style.cssText = 'background:#1c1c1c;color:#eee;' +
+		'font:11px/1.5 monospace;padding:10px 12px;width:min(300px, calc(100vw - 16px));max-height:80vh;overflow:auto;' +
 		'border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,.4)';
+	hudOuter.appendChild(hud);
+
+	var panelOculto = window.innerWidth <= 480;
+	function pintarToggle() { toggleBtn.textContent = panelOculto ? 'Mostrar panel ▸' : 'Ocultar panel ▾'; }
+	function aplicarToggle() { hud.style.display = panelOculto ? 'none' : 'block'; pintarToggle(); }
+	toggleBtn.addEventListener('click', function () { panelOculto = !panelOculto; aplicarToggle(); });
+	aplicarToggle();
 
 	var selLabel = document.createElement('div');
 	selLabel.style.cssText = 'margin-bottom:2px;font-weight:bold;color:#9ad;';
@@ -375,7 +393,7 @@
 		hud.appendChild(heroBoxWrap);
 	}
 
-	document.body.appendChild(hud);
+	document.body.appendChild(hudOuter);
 
 	var selected = null;
 
