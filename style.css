@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.51.0
+Version: 0.52.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -1012,9 +1012,11 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 
 @media (max-width: 767px) {
 	.er-tienda-slider { height: auto; min-height: 0; }
-	.er-tienda-slider__slide { position: relative; inset: auto; flex-direction: column; padding: 32px 20px; opacity: 1; visibility: visible; pointer-events: auto; display: none; }
+	.er-tienda-slider__viewport { position: static; inset: auto; }
+	.er-tienda-slider__slide { position: relative; inset: auto; flex-direction: column; align-items: stretch; padding: 32px 20px; opacity: 1; visibility: visible; pointer-events: auto; display: none; }
 	.er-tienda-slider__slide.is-active { display: flex; }
-	.er-tienda-slider__portada { flex-basis: auto; width: 60vw; }
+	.er-tienda-slider__portada { flex-basis: auto; width: 60vw; align-self: center; }
+	.er-tienda-slider__info { width: 100%; max-width: 100%; }
 	.er-ornamento--tienda { width: 70%; }
 	.er-ornamento--tienda-derecha { display: none; }
 	.er-tienda-hero__scroll { display: none; }
@@ -1203,6 +1205,7 @@ select.ul { appearance: none; cursor: pointer; }
 		gap: 20px;
 		padding: 32px 24px 48px;
 	}
+	.er-hero2__texto { display: contents; } /* promueve guion/parrafo/botones a hijos flex directos de .er-hero2, para que su order funcione; si no, .texto sigue position:absolute del escritorio y se monta sobre la foto */
 	.er-hero2__titulo { order: 1; width: 100%; max-width: 440px; margin: 0 auto; }
 	.er-hero2__foto {
 		order: 2;

@@ -33,6 +33,10 @@
     /* El slider usa diapositivas absolutamente posicionadas y centradas (fundido entre ellas),
        así que su altura la marca el contenido: la diapositiva más alta más el hueco de los puntos. */
     function recalcularAltura() {
+        if (window.matchMedia('(max-width: 767px)').matches) {
+            slider.style.minHeight = ''; // en móvil el slide fluye en normal flow (ver style.css)
+            return;
+        }
         var reserva = 56; // puntos + aire antes de ellos
         var padVertical = 48; // 24px arriba + 24px abajo (.er-tienda-slider__slide)
         var piso = 480; // debe igualar el mínimo de style.css
