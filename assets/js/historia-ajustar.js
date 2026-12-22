@@ -273,6 +273,108 @@
 		renderFotoFull();
 	}
 
+	/* ---- Hero móvil (titulo-movil, foto, bloque de texto): cajas sueltas, sin rotación,
+	   posicionadas con left/top/width(/height) en % de .er-hero2. Pensado para ajustar con
+	   el navegador en anchos de móvil (<=767px), que es donde esta disposición se usa. ---- */
+	var HERO_MOVIL = [
+		{ sel: '.er-hero2__titulo-movil', nombre: 'Título (móvil)', alto: false },
+		{ sel: '.er-hero2__foto', nombre: 'Foto', alto: true },
+		{ sel: '.er-hero2__texto', nombre: 'Bloque de texto', alto: false }
+	];
+	var heroWrap = document.querySelector('.er-hero2');
+	if (heroWrap) {
+		var heroBoxWrap = document.createElement('div');
+		heroBoxWrap.style.cssText = 'margin-top:10px;padding-top:8px;border-top:1px solid #444;';
+		var heroBoxTitle = document.createElement('div');
+		heroBoxTitle.style.cssText = 'margin-bottom:6px;font-weight:bold;color:#9ad;';
+		heroBoxTitle.textContent = 'Hero móvil (abre con el ancho de un móvil)';
+		heroBoxWrap.appendChild(heroBoxTitle);
+
+		HERO_MOVIL.forEach(function (def) {
+			var el = document.querySelector(def.sel);
+			if (!el) return;
+			el.style.pointerEvents = 'auto';
+			el.style.cursor = 'move';
+			el.style.outline = '1px dashed rgba(30,100,200,.65)';
+
+			var box = document.createElement('div');
+			box.style.cssText = 'margin-bottom:10px;';
+			var label = document.createElement('div');
+			label.style.cssText = 'color:#ddd;margin-bottom:2px;';
+			label.textContent = def.nombre;
+			var stats = document.createElement('div');
+			stats.style.cssText = 'margin-bottom:4px;color:#bbb;';
+
+			var r1 = document.createElement('div');
+			var wMinus = mkBtn('− ancho');
+			var wPlus = mkBtn('+ ancho');
+			r1.appendChild(wMinus);
+			r1.appendChild(wPlus);
+			if (def.alto) {
+				var hMinus = mkBtn('− alto');
+				var hPlus = mkBtn('+ alto');
+				r1.appendChild(hMinus);
+				r1.appendChild(hPlus);
+			}
+
+			var css = document.createElement('textarea');
+			css.readOnly = true;
+			css.style.cssText = 'margin-top:6px;width:100%;height:' + (def.alto ? '60px' : '48px') +
+				';background:transparent;color:#eee;font:11px/1.5 monospace;border:0;resize:vertical;';
+			css.addEventListener('click', function () { css.select(); });
+			css.addEventListener('focus', function () { css.select(); });
+
+			function lp() { return el.offsetLeft / heroWrap.clientWidth * 100; }
+			function tp() { return el.offsetTop / heroWrap.clientHeight * 100; }
+			function wp() { return el.offsetWidth / heroWrap.clientWidth * 100; }
+			function hp() { return el.offsetHeight / heroWrap.clientHeight * 100; }
+
+			function render() {
+				var l = lp().toFixed(2), t = tp().toFixed(2), w = wp().toFixed(2);
+				stats.textContent = 'left: ' + l + '%  top: ' + t + '%  ancho: ' + w + '%' +
+					(def.alto ? '  alto: ' + hp().toFixed(2) + '%' : '');
+				css.value = def.sel + ' {\n  left: ' + l + '%;\n  top: ' + t + '%;\n  width: ' + w + '%;' +
+					(def.alto ? '\n  height: ' + hp().toFixed(2) + '%;' : '') + '\n}';
+			}
+
+			wMinus.addEventListener('click', function () { el.style.width = Math.max(1, wp() - 2).toFixed(2) + '%'; render(); });
+			wPlus.addEventListener('click', function () { el.style.width = (wp() + 2).toFixed(2) + '%'; render(); });
+			if (def.alto) {
+				hMinus.addEventListener('click', function () { el.style.height = Math.max(1, hp() - 2).toFixed(2) + '%'; render(); });
+				hPlus.addEventListener('click', function () { el.style.height = (hp() + 2).toFixed(2) + '%'; render(); });
+			}
+
+			el.addEventListener('mousedown', function (startEv) {
+				startEv.preventDefault();
+				var startLeftPct = lp(), startTopPct = tp();
+				var startX = startEv.clientX, startY = startEv.clientY;
+				var cw = heroWrap.clientWidth, ch = heroWrap.clientHeight;
+				function onMove(ev) {
+					var dxPct = (ev.clientX - startX) / cw * 100;
+					var dyPct = (ev.clientY - startY) / ch * 100;
+					el.style.left = (startLeftPct + dxPct).toFixed(2) + '%';
+					el.style.top = (startTopPct + dyPct).toFixed(2) + '%';
+					render();
+				}
+				function onUp() {
+					document.removeEventListener('mousemove', onMove);
+					document.removeEventListener('mouseup', onUp);
+				}
+				document.addEventListener('mousemove', onMove);
+				document.addEventListener('mouseup', onUp);
+			});
+
+			box.appendChild(label);
+			box.appendChild(stats);
+			box.appendChild(r1);
+			box.appendChild(css);
+			heroBoxWrap.appendChild(box);
+			render();
+		});
+
+		hud.appendChild(heroBoxWrap);
+	}
+
 	document.body.appendChild(hud);
 
 	var selected = null;
