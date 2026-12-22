@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.53.0
+Version: 0.54.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -813,6 +813,7 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 /* ---------- Hero v2 (paso 1: solo el título, 100vw siempre) ---------- */
 .er-hero2 { position: relative; height: calc(100vh - 76px); min-height: calc(25vw + 11em + 72px); background: var(--bg); overflow: hidden; border-bottom: 1px solid var(--tinta); }
 .er-hero2__titulo { display: block; width: 100vw; height: auto; }
+.er-hero2__titulo-movil { display: none; }
 .er-hero2__texto { position: absolute; left: 12vw; top: 11vw; z-index: 4; display: flex; flex-direction: column; }
 .er-hero2__guion { display: block; width: 36.6vw; height: auto; margin-bottom: 37px; }
 .er-hero2__foto { position: absolute; left: 54vw; top: 2vw; width: 30vw; height: calc(100vh - 76px - 2vw); overflow: hidden; z-index: 2; }
@@ -1225,4 +1226,61 @@ select.ul { appearance: none; cursor: pointer; }
 	/* Las decoraciones flotantes se posicionan en % sobre toda la fila bio+club; al apilarse en dos
 	   filas acaban flotando sobre el sello, así que se ocultan mientras dure el apilado. */
 	.er-historia__flotantes { display: none; }
+}
+
+/* ---------- Móvil (hero a pantalla completa, bajo la cabecera fija) ---------- */
+@media (max-width: 767px) {
+	.er-hero2 {
+		height: calc(100svh - 76px);
+		min-height: 0;
+		display: block;
+		position: relative;
+		overflow: hidden;
+		padding: 0;
+	}
+	.er-hero2__titulo { display: none; }
+	.er-hero2__titulo-movil {
+		display: block;
+		position: absolute;
+		left: 0;
+		top: -6%;
+		width: 112%;
+		max-width: none;
+		height: auto;
+		z-index: 1;
+	}
+	.er-hero2__nubes { display: block; }
+	.er-hero2__nube { display: none; }
+	.er-hero2__nube--izq {
+		display: block;
+		position: absolute;
+		left: -10%;
+		top: 46%;
+		width: 65%;
+		z-index: 2;
+	}
+	.er-hero2__foto {
+		position: absolute;
+		right: -12%;
+		bottom: -4%;
+		left: auto;
+		top: auto;
+		width: 78%;
+		max-width: none;
+		height: 62%;
+		aspect-ratio: auto;
+		z-index: 3;
+	}
+	.er-hero2__texto {
+		display: block;
+		position: absolute;
+		left: 0;
+		top: 26%;
+		width: 100%;
+		padding: 0 24px;
+		z-index: 4;
+	}
+	.er-hero2__guion { position: static; width: 78%; max-width: 300px; margin: 0 0 16px; }
+	.er-hero2__parrafo { position: static; width: 72%; max-width: 320px; margin: 0 0 20px; text-align: left; font-size: 14px; }
+	.er-hero2__botones { position: static; justify-content: flex-start; }
 }
