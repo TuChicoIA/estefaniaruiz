@@ -308,12 +308,12 @@
 	   posicionadas con left/top/width(/height) en % de .er-hero2. Pensado para ajustar con
 	   el navegador en anchos de móvil (<=767px), que es donde esta disposición se usa. ---- */
 	var HERO_MOVIL = [
-		{ sel: '.er-hero2__titulo-movil--estefania', nombre: '"Estefanía" (fondo)', alto: false },
-		{ sel: '.er-hero2__titulo-movil--ruiz', nombre: '"Ruiz" (fondo)', alto: false },
-		{ sel: '.er-hero2__foto', nombre: 'Foto', alto: true },
-		{ sel: '.er-hero2__guion', nombre: '"Mostradora de historias"', alto: false },
-		{ sel: '.er-hero2__parrafo', nombre: 'Párrafo', alto: false },
-		{ sel: '.er-hero2__botones', nombre: 'Botones (Mis libros / Contacto)', alto: false }
+		{ sel: '.er-hero2__titulo-movil--estefania', nombre: '"Estefanía" (fondo)', alto: false, z: 1 },
+		{ sel: '.er-hero2__titulo-movil--ruiz', nombre: '"Ruiz" (fondo)', alto: false, z: 1 },
+		{ sel: '.er-hero2__foto', nombre: 'Foto', alto: true, z: 3 },
+		{ sel: '.er-hero2__guion', nombre: '"Mostradora de historias"', alto: false, z: 4 },
+		{ sel: '.er-hero2__parrafo', nombre: 'Párrafo', alto: false, z: 4 },
+		{ sel: '.er-hero2__botones', nombre: 'Botones (Mis libros / Contacto)', alto: false, z: 10 }
 	];
 	var heroWrap = document.querySelector('.er-hero2');
 	if (heroWrap) {
@@ -333,11 +333,13 @@
 			el.style.cursor = 'move';
 			el.style.outline = '1px dashed rgba(30,100,200,.65)';
 			el.style.maxWidth = 'none';
+			var zVal = def.z;
 			/* Se sube muy por encima de todo (cabecera incluida) solo mientras se ajusta, para
 			   poder hacer clic en piezas que de normal quedan tapadas (p.ej. el rótulo que
-			   sangra por encima del hero, bajo la cabecera sticky). No afecta al z-index real,
-			   que no se toca desde aquí. */
-			el.style.zIndex = 99999;
+			   sangra por encima del hero, bajo la cabecera sticky). El orden ENTRE estas cajas
+			   se mantiene (99999 + zVal), así "adelante/atrás" se ve en vivo; el CSS final que se
+			   copia lleva el zVal real, no el 99999. */
+			el.style.zIndex = 99999 + zVal;
 
 			var box = document.createElement('div');
 			box.style.cssText = 'margin-bottom:10px;';
@@ -359,6 +361,12 @@
 				r1.appendChild(hPlus);
 			}
 
+			var r2 = document.createElement('div');
+			var btnBack = mkBtn('⬇ atrás');
+			var btnFront = mkBtn('adelante ⬆');
+			r2.appendChild(btnBack);
+			r2.appendChild(btnFront);
+
 			var css = document.createElement('textarea');
 			css.readOnly = true;
 			css.style.cssText = 'margin-top:6px;width:100%;height:' + (def.alto ? '60px' : '48px') +
@@ -375,9 +383,9 @@
 			function render() {
 				var l = lp().toFixed(2), t = tp().toFixed(2), w = wp().toFixed(2);
 				stats.textContent = 'left: ' + l + '%  top: ' + t + '%  ancho: ' + w + '%' +
-					(def.alto ? '  alto: ' + hp().toFixed(2) + '%' : '');
+					(def.alto ? '  alto: ' + hp().toFixed(2) + '%' : '') + '  z: ' + zVal;
 				css.value = def.sel + ' {\n  left: ' + l + '%;\n  top: ' + t + '%;\n  width: ' + w + '%;' +
-					(def.alto ? '\n  height: ' + hp().toFixed(2) + '%;' : '') + '\n}';
+					(def.alto ? '\n  height: ' + hp().toFixed(2) + '%;' : '') + '\n  z-index: ' + zVal + ';\n}';
 			}
 
 			wMinus.addEventListener('click', function () { el.style.width = Math.max(1, wp() - 2).toFixed(2) + '%'; render(); });
@@ -386,6 +394,8 @@
 				hMinus.addEventListener('click', function () { el.style.height = Math.max(1, hp() - 2).toFixed(2) + '%'; render(); });
 				hPlus.addEventListener('click', function () { el.style.height = (hp() + 2).toFixed(2) + '%'; render(); });
 			}
+			btnBack.addEventListener('click', function () { zVal -= 1; el.style.zIndex = 99999 + zVal; render(); });
+			btnFront.addEventListener('click', function () { zVal += 1; el.style.zIndex = 99999 + zVal; render(); });
 
 			el.addEventListener('mousedown', function (startEv) {
 				startEv.preventDefault();
@@ -410,6 +420,7 @@
 			box.appendChild(label);
 			box.appendChild(stats);
 			box.appendChild(r1);
+			box.appendChild(r2);
 			box.appendChild(css);
 			heroBoxWrap.appendChild(box);
 			render();

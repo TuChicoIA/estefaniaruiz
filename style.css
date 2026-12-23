@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.61.0
+Version: 0.62.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -1246,27 +1246,27 @@ select.ul { appearance: none; cursor: pointer; }
 		height: auto;
 		z-index: 1;
 	}
-	.er-hero2__titulo-movil--estefania { left: 0; top: -6%; width: 78%; }
-	.er-hero2__titulo-movil--ruiz { left: 58%; top: 16%; width: 38%; }
+	.er-hero2__titulo-movil--estefania { left: -0.27%; top: 0.41%; width: 104%; }
+	.er-hero2__titulo-movil--ruiz { left: -1.07%; top: 7.07%; width: 110.13%; }
 	.er-hero2__nubes { display: block; }
 	.er-hero2__nube { display: none; }
 	.er-hero2__nube--izq {
 		display: block;
 		position: absolute;
-		left: 28%;
-		top: 32%;
-		width: 88%;
-		z-index: 2;
+		left: -26.93%;
+		top: 70.61%;
+		width: 144%;
+		z-index: -3;
 	}
 	.er-hero2__foto {
 		position: absolute;
-		right: -12%;
-		bottom: -4%;
-		left: auto;
-		top: auto;
-		width: 78%;
+		left: 25.07%;
+		top: 38.64%;
+		right: auto;
+		bottom: auto;
+		width: 78.13%;
 		max-width: none;
-		height: 62%;
+		height: 62.04%;
 		aspect-ratio: auto;
 		z-index: 3;
 	}
@@ -1276,18 +1276,18 @@ select.ul { appearance: none; cursor: pointer; }
 	.er-hero2__texto { display: contents; }
 	.er-hero2__guion {
 		position: absolute;
-		left: 6%;
-		top: 24%;
-		width: 78%;
+		left: 6.93%;
+		top: 5.99%;
+		width: 88%;
 		max-width: none;
 		margin: 0;
 		z-index: 4;
 	}
 	.er-hero2__parrafo {
 		position: absolute;
-		left: 6%;
-		top: 40%;
-		width: 72%;
+		left: 8%;
+		top: 22.86%;
+		width: 84%;
 		max-width: none;
 		margin: 0;
 		text-align: left;
@@ -1296,10 +1296,10 @@ select.ul { appearance: none; cursor: pointer; }
 	}
 	.er-hero2__botones {
 		position: absolute;
-		left: 6%;
-		top: 60%;
-		width: auto;
+		left: 5.07%;
+		top: 88.3%;
+		width: 84.27%;
 		justify-content: flex-start;
-		z-index: 4;
+		z-index: 10;
 	}
 }
