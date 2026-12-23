@@ -324,6 +324,8 @@
 		heroBoxTitle.textContent = 'Hero móvil (abre con el ancho de un móvil)';
 		heroBoxWrap.appendChild(heroBoxTitle);
 
+		var todasLasCss = [];
+
 		HERO_MOVIL.forEach(function (def) {
 			var el = document.querySelector(def.sel);
 			if (!el) return;
@@ -363,26 +365,7 @@
 				';background:transparent;color:#eee;font:11px/1.5 monospace;border:0;resize:vertical;';
 			css.addEventListener('click', function () { css.select(); });
 			css.addEventListener('focus', function () { css.select(); });
-
-			var btnCopyBox = mkBtn('Copiar');
-			btnCopyBox.style.marginTop = '2px';
-			btnCopyBox.addEventListener('click', function () {
-				css.select();
-				var ok = false;
-				try { ok = document.execCommand('copy'); } catch (e) {}
-				if (!ok && navigator.clipboard) {
-					navigator.clipboard.writeText(css.value).then(function () {
-						btnCopyBox.textContent = 'Copiado ✓';
-						setTimeout(function () { btnCopyBox.textContent = 'Copiar'; }, 1200);
-					}).catch(function () {
-						btnCopyBox.textContent = 'No se pudo, Ctrl+C';
-						setTimeout(function () { btnCopyBox.textContent = 'Copiar'; }, 2000);
-					});
-					return;
-				}
-				btnCopyBox.textContent = ok ? 'Copiado ✓' : 'Selecciona y Ctrl+C';
-				setTimeout(function () { btnCopyBox.textContent = 'Copiar'; }, 1500);
-			});
+			todasLasCss.push(css);
 
 			function lp() { return el.offsetLeft / heroWrap.clientWidth * 100; }
 			function tp() { return el.offsetTop / heroWrap.clientHeight * 100; }
@@ -428,10 +411,37 @@
 			box.appendChild(stats);
 			box.appendChild(r1);
 			box.appendChild(css);
-			box.appendChild(btnCopyBox);
 			heroBoxWrap.appendChild(box);
 			render();
 		});
+
+		var btnCopyHero = mkBtn('Copiar CSS del hero móvil');
+		btnCopyHero.style.marginTop = '6px';
+		btnCopyHero.addEventListener('click', function () {
+			var texto = todasLasCss.map(function (ta) { return ta.value; }).join('\n\n');
+			var tmp = document.createElement('textarea');
+			tmp.value = texto;
+			tmp.style.position = 'fixed';
+			tmp.style.opacity = '0';
+			document.body.appendChild(tmp);
+			tmp.select();
+			var ok = false;
+			try { ok = document.execCommand('copy'); } catch (e) {}
+			document.body.removeChild(tmp);
+			if (!ok && navigator.clipboard) {
+				navigator.clipboard.writeText(texto).then(function () {
+					btnCopyHero.textContent = 'Copiado ✓';
+					setTimeout(function () { btnCopyHero.textContent = 'Copiar CSS del hero móvil'; }, 1200);
+				}).catch(function () {
+					btnCopyHero.textContent = 'No se pudo, copia a mano';
+					setTimeout(function () { btnCopyHero.textContent = 'Copiar CSS del hero móvil'; }, 2000);
+				});
+				return;
+			}
+			btnCopyHero.textContent = ok ? 'Copiado ✓' : 'No se pudo, copia a mano';
+			setTimeout(function () { btnCopyHero.textContent = 'Copiar CSS del hero móvil'; }, 1500);
+		});
+		heroBoxWrap.appendChild(btnCopyHero);
 
 		hud.appendChild(heroBoxWrap);
 	}
