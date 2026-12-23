@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.67.0
+Version: 0.68.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -1232,8 +1232,11 @@ select.ul { appearance: none; cursor: pointer; }
    todo en vw se reduce solo, menos los botones que mantienen su tamaño normal) ---------- */
 @media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
 	.er-hero2 {
-		height: calc(100vh - 76px);
-		min-height: calc(25vw + 11em + 72px);
+		/* Independiente del alto del dispositivo: en vertical el "100vh" del escritorio es
+		   altísimo (la tablet es alta y estrecha), así que aquí el alto depende solo del
+		   ancho (vw), igual que se hizo para el móvil. */
+		height: 62vw;
+		min-height: 0;
 		display: block;
 		flex-direction: row;
 		align-items: stretch;
@@ -1249,7 +1252,7 @@ select.ul { appearance: none; cursor: pointer; }
 		top: 2vw;
 		width: 30vw;
 		max-width: none;
-		height: calc(100vh - 76px - 2vw);
+		height: 86%;
 		aspect-ratio: auto;
 	}
 	.er-hero2__guion { order: 0; position: static; width: 36.6vw; max-width: none; margin: 0 0 37px; }
