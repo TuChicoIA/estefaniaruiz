@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.70.0
+Version: 0.71.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -1265,6 +1265,35 @@ select.ul { appearance: none; cursor: pointer; }
 	.er-hero2__parrafo { order: 0; position: static; width: min(540px, 38vw); max-width: none; text-align: left; margin: 0 0 18px; }
 	.er-hero2__botones { order: 0; position: static; justify-content: flex-start; flex-wrap: nowrap; }
 	.er-hero2__nube { display: block; }
+}
+
+/* ---------- Tablet vertical: resto de secciones ---------- */
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+	/* Footer: 3 columnas en una sola fila, igual que en escritorio, solo que más estrecho. */
+	.er-footer__columnas { margin: 0 16px; }
+	.er-footer__col { flex: 1 1 190px; padding: 28px 12px; gap: 12px; }
+	.er-footer__col--logo img { height: 130px; }
+
+	/* Home / Netflix: una sola columna (vídeo, titular, párrafo, botones), como en móvil. */
+	.er-netflix { grid-template-columns: 1fr; }
+	.er-netflix__media { padding: 24px; }
+	.er-netflix__texto { padding: 24px 32px 40px; gap: 20px; align-items: center; text-align: center; }
+	.er-netflix__texto .er-netflix__botones { justify-content: center; }
+	.er-netflix__fecha { font-size: 38px; }
+
+	/* Mis libros / FAQ: una sola columna (título, párrafo, acordeón, botones al final). */
+	.er-faq { flex-direction: column; align-items: center; text-align: center; padding: 48px 24px; gap: 24px; }
+	.er-faq__cabecera { display: contents; } /* promueve titulo/intro/botones a hijos directos de .er-faq para poder reordenarlos con order */
+	.er-faq__titulo { order: 1; align-items: center; }
+	.er-faq__intro { order: 2; max-width: 520px; }
+	.er-faq__lista { order: 3; width: 100%; flex: 0 0 auto; }
+	.er-faq__botones { order: 4; justify-content: center; }
+
+	/* Mis libros / slider, slide 2 (la foto con los libros): más pequeña y centrada,
+	   para que quepa junto al texto sin ir tan justo como en escritorio. */
+	.er-tienda-slider__slide[data-slide="1"] { gap: 20px; padding: 24px 24px; }
+	.er-tienda-slider__slide[data-slide="1"] .er-tienda-slider__info { max-width: 340px; }
+	.er-tienda-slider__portada--foto { flex-basis: 200px; transform: translate(-20px, 0) rotate(0deg) scale(1.1); }
 }
 
 /* ---------- Móvil (hero a pantalla completa, bajo la cabecera fija) ---------- */
