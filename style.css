@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.69.0
+Version: 0.70.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -822,8 +822,11 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 .er-hero2__botones { display: flex; gap: 14px; }
 .er-hero2__nubes { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .er-hero2__nube { position: absolute; width: auto; height: auto; pointer-events: none; transform: rotate(var(--r, 0deg)); }
-.er-hero2__nube--izq { left: -0.26%; top: 71.70%; width: 30.05%; --r: 0deg; }
-.er-hero2__nube--der { left: 64.53%; top: 65.82%; width: 36.00%; --r: 0deg; }
+/* Ancladas por abajo (bottom), no por arriba (top): así quedan siempre pegadas al borde
+   inferior del hero sea cual sea la proporción alto/ancho de la pantalla (con "top" + alto
+   automático de la imagen, el hueco que queda abajo cambia según esa proporción). */
+.er-hero2__nube--izq { left: -0.26%; bottom: 0; width: 30.05%; --r: 0deg; }
+.er-hero2__nube--der { left: 64.53%; bottom: 0; width: 36.00%; --r: 0deg; }
 
 /* ---------- Tienda (Mis libros) ---------- */
 .er-tienda-slider {
