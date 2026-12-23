@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.66.0
+Version: 0.67.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -1226,6 +1226,36 @@ select.ul { appearance: none; cursor: pointer; }
 	/* Las decoraciones flotantes se posicionan en % sobre toda la fila bio+club; al apilarse en dos
 	   filas acaban flotando sobre el sello, así que se ocultan mientras dure el apilado. */
 	.er-historia__flotantes { display: none; }
+}
+
+/* ---------- Tablet vertical (hero igual que en escritorio, solo que más pequeño:
+   todo en vw se reduce solo, menos los botones que mantienen su tamaño normal) ---------- */
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+	.er-hero2 {
+		height: calc(100vh - 76px);
+		min-height: calc(25vw + 11em + 72px);
+		display: block;
+		flex-direction: row;
+		align-items: stretch;
+		gap: 0;
+		padding: 0;
+	}
+	.er-hero2__texto { display: block; position: absolute; left: 12vw; top: 11vw; z-index: 4; flex-direction: column; }
+	.er-hero2__titulo { order: 0; display: block; width: 100vw; max-width: none; height: auto; margin: 0; }
+	.er-hero2__foto {
+		order: 0;
+		position: absolute;
+		left: 54vw;
+		top: 2vw;
+		width: 30vw;
+		max-width: none;
+		height: calc(100vh - 76px - 2vw);
+		aspect-ratio: auto;
+	}
+	.er-hero2__guion { order: 0; position: static; width: 36.6vw; max-width: none; margin: 0 0 37px; }
+	.er-hero2__parrafo { order: 0; position: static; width: min(540px, 38vw); max-width: none; text-align: left; margin: 0 0 32px; }
+	.er-hero2__botones { order: 0; position: static; justify-content: flex-start; flex-wrap: nowrap; }
+	.er-hero2__nube { display: block; }
 }
 
 /* ---------- Móvil (hero a pantalla completa, bajo la cabecera fija) ---------- */
