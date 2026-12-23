@@ -331,6 +331,11 @@
 			el.style.cursor = 'move';
 			el.style.outline = '1px dashed rgba(30,100,200,.65)';
 			el.style.maxWidth = 'none';
+			/* Se sube muy por encima de todo (cabecera incluida) solo mientras se ajusta, para
+			   poder hacer clic en piezas que de normal quedan tapadas (p.ej. el rótulo que
+			   sangra por encima del hero, bajo la cabecera sticky). No afecta al z-index real,
+			   que no se toca desde aquí. */
+			el.style.zIndex = 99999;
 
 			var box = document.createElement('div');
 			box.style.cssText = 'margin-bottom:10px;';
@@ -358,6 +363,26 @@
 				';background:transparent;color:#eee;font:11px/1.5 monospace;border:0;resize:vertical;';
 			css.addEventListener('click', function () { css.select(); });
 			css.addEventListener('focus', function () { css.select(); });
+
+			var btnCopyBox = mkBtn('Copiar');
+			btnCopyBox.style.marginTop = '2px';
+			btnCopyBox.addEventListener('click', function () {
+				css.select();
+				var ok = false;
+				try { ok = document.execCommand('copy'); } catch (e) {}
+				if (!ok && navigator.clipboard) {
+					navigator.clipboard.writeText(css.value).then(function () {
+						btnCopyBox.textContent = 'Copiado ✓';
+						setTimeout(function () { btnCopyBox.textContent = 'Copiar'; }, 1200);
+					}).catch(function () {
+						btnCopyBox.textContent = 'No se pudo, Ctrl+C';
+						setTimeout(function () { btnCopyBox.textContent = 'Copiar'; }, 2000);
+					});
+					return;
+				}
+				btnCopyBox.textContent = ok ? 'Copiado ✓' : 'Selecciona y Ctrl+C';
+				setTimeout(function () { btnCopyBox.textContent = 'Copiar'; }, 1500);
+			});
 
 			function lp() { return el.offsetLeft / heroWrap.clientWidth * 100; }
 			function tp() { return el.offsetTop / heroWrap.clientHeight * 100; }
@@ -403,6 +428,7 @@
 			box.appendChild(stats);
 			box.appendChild(r1);
 			box.appendChild(css);
+			box.appendChild(btnCopyBox);
 			heroBoxWrap.appendChild(box);
 			render();
 		});
