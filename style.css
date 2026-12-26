@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.89.0
+Version: 0.90.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -951,7 +951,10 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 	display: flex;
 	gap: 0;
 	transition: transform .5s ease;
-	touch-action: pan-y; /* el deslizar horizontal lo gestiona home.js (pointer events) */
+	/* "none", no "pan-y": asi el navegador nunca decide por su cuenta que el gesto es un scroll
+	   vertical (lo que ganaba la carrera contra nuestro preventDefault en paginas largas). El
+	   JS (home.js) gestiona los dos ejes a mano, incluido el scroll vertical cuando toca. */
+	touch-action: none;
 }
 .er-tienda-carrusel__track.is-saltando { transition: none; }
 .er-tienda-carrusel .er-libro {

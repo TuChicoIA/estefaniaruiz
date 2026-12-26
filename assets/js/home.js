@@ -223,7 +223,7 @@
 		   arrastre en vivo por puntero se ignora a si mismo si el toque es tactil, y el gesto de
 		   deslizar simple (touchstart/touchend) solo actua con el dedo. Asi nunca dependemos de
 		   adivinar el dispositivo de antemano, solo de lo que de verdad disparo el navegador. */
-		track.style.touchAction = 'pan-y';
+		track.style.touchAction = 'none';
 
 		var arrastrando = false, arrastreInicioX = 0, arrastreBase = 0, arrastreDelta = 0;
 		track.addEventListener('pointerdown', function (e) {
@@ -253,25 +253,28 @@
 		track.addEventListener('pointerup', soltarArrastre);
 		track.addEventListener('pointercancel', soltarArrastre);
 
-		/* El primer intento (solo touchstart/touchend, igual que el slider de arriba) seguia sin
-		   responder en tablet. La diferencia: el slider de arriba son diapositivas superpuestas
-		   (no hay nada que desplazar de verdad), pero AQUI el track es mas ancho que su hueco y
-		   "touch-action: pan-y" le dice al navegador que el deslizamiento VERTICAL es cosa suya.
-		   Un dedo real nunca desliza en horizontal puro: en cuanto el navegador detecta algo de
-		   componente vertical, decide que es un scroll de pagina y CANCELA el toque (dispara
-		   "touchcancel", no "touchend", que es el unico evento que estabamos escuchando) — asi
-		   que el gesto se perdia sin que el carrusel se enterase. Ahora se seuge el dedo con
-		   "touchmove": en cuanto el gesto se define como horizontal, se arrastra el carrusel en
-		   vivo (como con el raton) y se llama "preventDefault()" para impedir que el navegador se
-		   quede con el gesto como scroll; si se define como vertical, se le deja el scroll de la
-		   pagina tal cual y el carrusel no hace nada. */
-		var tactilX = 0, tactilY = 0, tactilBase = 0, tactilEje = null;
+		/* El 2º intento (touchmove + preventDefault una vez el gesto se define como horizontal,
+		   dejando "touch-action: pan-y" para que el navegador se encargue el solo de lo vertical)
+		   seguia sin responder EN ALGUNAS PAGINAS (home, mis-libros) aunque SI funcionaba en
+		   otras (carrito) con el MISMO codigo. La explicacion: con "pan-y" declarado, el propio
+		   navegador puede decidir POR SU CUENTA, nada mas notar algo de componente vertical en el
+		   primerisimo touchmove, que esto es un scroll de pagina — y ahi gana el la carrera
+		   contra nuestro "preventDefault()" (que llega un pelin tarde). Cuanto mas larga la
+		   pagina (home/mis-libros) mas facil que el dedo real tenga ese pelin de vertical y el
+		   navegador se adelante; en una pagina corta (carrito) es mas raro que pase, por eso
+		   "parecia" que solo fallaba ahi. Arreglo de raiz: en vez de dejarle al navegador el eje
+		   vertical "de regalo" (con pan-y), le quitamos los DOS ejes ("touch-action: none" en el
+		   CSS) para que nunca pueda decidir nada el solo — el gesto entero pasa siempre por nuestro
+		   JS desde el primer instante, sin carrera que perder. Si resulta ser vertical, scrolleamos
+		   la pagina nosotros mismos a mano (mismo efecto para quien lo usa, pero decidido aqui). */
+		var tactilX = 0, tactilY = 0, tactilBase = 0, tactilEje = null, tactilScrollY = 0;
 		track.addEventListener('touchstart', function (e) {
 			if (moviendo || !n) return;
 			var t = e.touches[0];
 			tactilX = t.clientX;
 			tactilY = t.clientY;
 			tactilBase = -indice * paso();
+			tactilScrollY = window.scrollY;
 			tactilEje = null;
 		}, { passive: true });
 		track.addEventListener('touchmove', function (e) {
@@ -284,9 +287,12 @@
 				tactilEje = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
 				if (tactilEje === 'x') track.classList.add('is-saltando');
 			}
-			if (tactilEje !== 'x') return;
 			e.preventDefault();
-			track.style.transform = 'translateX(' + (tactilBase + dx) + 'px)';
+			if (tactilEje === 'x') {
+				track.style.transform = 'translateX(' + (tactilBase + dx) + 'px)';
+			} else {
+				window.scrollTo(window.scrollX, tactilScrollY - dy);
+			}
 		}, { passive: false });
 		function soltarTactil(e) {
 			if (tactilEje !== 'x') { tactilEje = null; return; }
