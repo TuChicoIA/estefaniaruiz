@@ -72,9 +72,15 @@
 			marqueeMitad = track.scrollWidth / 2;
 		}
 	}
+	/* Las pestañas en segundo plano (o el móvil/tablet bloqueado) pausan requestAnimationFrame;
+	   al volver, el primer fotograma trae un "dt" enorme (todo el tiempo que estuvo en pausa) y,
+	   sin limitarlo, el marquee pegaría un salto brusco hacia adelante (se ve como si "al cabo
+	   de un rato apareciesen todas las tarjetas de golpe"). Limitando dt a como mucho un
+	   fotograma normal, simplemente se reanuda desde donde iba, sin salto. */
+	document.addEventListener('visibilitychange', function () { marqueeUltimo = null; });
 	function tickMarquee(t) {
 		if (marqueeUltimo === null) marqueeUltimo = t;
-		var dt = (t - marqueeUltimo) / 1000;
+		var dt = Math.min((t - marqueeUltimo) / 1000, 0.05);
 		marqueeUltimo = t;
 		if (marqueeMitad > 0 && !track.classList.contains('is-paused')) {
 			marqueeOffset -= VELOCIDAD * dt;
