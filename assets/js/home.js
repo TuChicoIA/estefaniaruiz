@@ -253,18 +253,55 @@
 		track.addEventListener('pointerup', soltarArrastre);
 		track.addEventListener('pointercancel', soltarArrastre);
 
-		var tactilX = 0;
+		/* El primer intento (solo touchstart/touchend, igual que el slider de arriba) seguia sin
+		   responder en tablet. La diferencia: el slider de arriba son diapositivas superpuestas
+		   (no hay nada que desplazar de verdad), pero AQUI el track es mas ancho que su hueco y
+		   "touch-action: pan-y" le dice al navegador que el deslizamiento VERTICAL es cosa suya.
+		   Un dedo real nunca desliza en horizontal puro: en cuanto el navegador detecta algo de
+		   componente vertical, decide que es un scroll de pagina y CANCELA el toque (dispara
+		   "touchcancel", no "touchend", que es el unico evento que estabamos escuchando) — asi
+		   que el gesto se perdia sin que el carrusel se enterase. Ahora se seuge el dedo con
+		   "touchmove": en cuanto el gesto se define como horizontal, se arrastra el carrusel en
+		   vivo (como con el raton) y se llama "preventDefault()" para impedir que el navegador se
+		   quede con el gesto como scroll; si se define como vertical, se le deja el scroll de la
+		   pagina tal cual y el carrusel no hace nada. */
+		var tactilX = 0, tactilY = 0, tactilBase = 0, tactilEje = null;
 		track.addEventListener('touchstart', function (e) {
-			tactilX = e.touches[0].clientX;
-		}, { passive: true });
-		track.addEventListener('touchend', function (e) {
 			if (moviendo || !n) return;
-			var dx = e.changedTouches[0].clientX - tactilX;
-			if (Math.abs(dx) < 30) return;
+			var t = e.touches[0];
+			tactilX = t.clientX;
+			tactilY = t.clientY;
+			tactilBase = -indice * paso();
+			tactilEje = null;
+		}, { passive: true });
+		track.addEventListener('touchmove', function (e) {
+			if (moviendo || !n || !e.touches.length) return;
+			var t = e.touches[0];
+			var dx = t.clientX - tactilX;
+			var dy = t.clientY - tactilY;
+			if (tactilEje === null) {
+				if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+				tactilEje = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+				if (tactilEje === 'x') track.classList.add('is-saltando');
+			}
+			if (tactilEje !== 'x') return;
+			e.preventDefault();
+			track.style.transform = 'translateX(' + (tactilBase + dx) + 'px)';
+		}, { passive: false });
+		function soltarTactil(e) {
+			if (tactilEje !== 'x') { tactilEje = null; return; }
+			track.classList.remove('is-saltando');
+			var t = e.changedTouches && e.changedTouches[0];
+			var dx = t ? t.clientX - tactilX : 0;
+			var umbral = paso() * 0.2;
+			if (dx < -umbral) indice++;
+			else if (dx > umbral) indice--;
+			tactilEje = null;
 			moviendo = true;
-			indice += dx < 0 ? 1 : -1;
 			irA(indice, true);
-		});
+		}
+		track.addEventListener('touchend', soltarTactil);
+		track.addEventListener('touchcancel', soltarTactil);
 
 		construir(maestro);
 
