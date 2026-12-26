@@ -171,6 +171,36 @@
 		});
 		window.addEventListener('resize', function () { if (n) irA(indice, false); });
 
+		/* Arrastrar con el dedo (o el ratón) para mover el carrusel. */
+		track.style.touchAction = 'pan-y';
+		var arrastrando = false, arrastreInicioX = 0, arrastreBase = 0, arrastreDelta = 0;
+		track.addEventListener('pointerdown', function (e) {
+			if (moviendo || !n) return;
+			arrastrando = true;
+			arrastreInicioX = e.clientX;
+			arrastreBase = -indice * paso();
+			track.classList.add('is-saltando');
+			track.setPointerCapture(e.pointerId);
+		});
+		track.addEventListener('pointermove', function (e) {
+			if (!arrastrando) return;
+			arrastreDelta = e.clientX - arrastreInicioX;
+			track.style.transform = 'translateX(' + (arrastreBase + arrastreDelta) + 'px)';
+		});
+		function soltarArrastre() {
+			if (!arrastrando) return;
+			arrastrando = false;
+			track.classList.remove('is-saltando');
+			var umbral = paso() * 0.2;
+			if (arrastreDelta < -umbral) indice++;
+			else if (arrastreDelta > umbral) indice--;
+			arrastreDelta = 0;
+			moviendo = true;
+			irA(indice, true);
+		}
+		track.addEventListener('pointerup', soltarArrastre);
+		track.addEventListener('pointercancel', soltarArrastre);
+
 		construir(maestro);
 
 		if (filtro) {

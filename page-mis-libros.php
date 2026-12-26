@@ -21,7 +21,13 @@ $er_carrusel = er_carrusel_productos();
             <div class="er-tienda-slider__info er-reveal-stagger">
                 <div class="lbl">Lo más vendido</div>
                 <h1 class="serif"><a href="<?php echo esc_url($er_destacado->get_permalink()); ?>"><?php echo esc_html($er_destacado->get_name()); ?></a></h1>
-                <p class="er-tienda-slider__desc"><?php echo wp_kses_post($er_destacado->get_short_description()); ?></p>
+                <p class="er-tienda-slider__desc"><?php
+                $er_desc_destacado = wp_kses_post($er_destacado->get_short_description());
+                // En móvil/tablet el texto es muy largo: se oculta esta frase por CSS (ver .er-oculto-tactil).
+                $er_frase_larga = 'En una corte donde cada secreto se paga caro, descubrirá que a través del placer una mujer puede ser libre.';
+                $er_desc_destacado = str_replace($er_frase_larga, '<span class="er-oculto-tactil">' . $er_frase_larga . '</span>', $er_desc_destacado);
+                echo $er_desc_destacado;
+                ?></p>
                 <div class="er-tienda-slider__botones">
                     <a class="btn btn-verde" href="<?php echo esc_url($er_destacado->get_permalink()); ?>" aria-label="Ver ficha de <?php echo esc_attr($er_destacado->get_name()); ?>">Ver ficha</a>
                     <a class="btn btn-comprar" href="<?php echo esc_url($er_destacado->add_to_cart_url()); ?>"><?php echo esc_html(er_boton_precio($er_destacado)); ?></a>

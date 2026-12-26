@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.77.0
+Version: 0.78.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -672,10 +672,10 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 	   resto del texto. El ".lbl" vive dentro de ".er-netflix__texto"; con "display:contents" se
 	   promociona a hijo directo de ".er-netflix" (como el resto del texto) para poder darle su
 	   propio "order" sin tocar el HTML. */
-	.er-netflix { grid-template-columns: 1fr; padding: 16px 24px 32px; gap: 18px; }
+	.er-netflix { grid-template-columns: 1fr; padding: 16px 24px 24px; gap: 8px; }
 	.er-netflix__texto { display: contents; }
 	.er-netflix > .lbl { order: 1; }
-	.er-netflix__media { order: 2; padding: 20px; }
+	.er-netflix__media { order: 2; padding: 8px; }
 	.er-netflix__fecha { order: 3; font-size: 32px; }
 	.er-netflix__parrafo { order: 4; }
 	.er-netflix__botones { order: 5; }
@@ -712,6 +712,8 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 	}
 	.er-historia__mas {
 		position: absolute;
+		z-index: 1; /* el "::after" del degradado blanco pinta siempre encima de los hijos reales,
+		               aunque este botón vaya después en el DOM; con z-index queda por delante. */
 		right: 0;
 		bottom: 2px;
 		display: none;
@@ -860,6 +862,7 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 	min-height: 480px;
 	overflow: hidden;
 	border-bottom: 1px solid var(--tinta);
+	touch-action: pan-y; /* el deslizar horizontal lo gestiona el JS del slider */
 }
 .er-tienda-slider__viewport { position: absolute; inset: 0; }
 .er-tienda-slider__slide {
@@ -1049,7 +1052,8 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 	/* La foto de Estefanía con los libros (slide 2) hereda la escala de escritorio
 	   (scale 1.56 + un desplazamiento de -100px para recentrarla ahí); en móvil, con la mitad
 	   de escala, ese desplazamiento ya no tiene sentido: se quita para que quede centrada. */
-	.er-tienda-slider__portada--foto { flex-basis: 160px; transform: scale(.78); }
+	.er-tienda-slider__portada--foto { flex-basis: 208px; transform: scale(1.01); }
+	.er-oculto-tactil { display: none; }
 	.er-tienda-slider__info { width: 100%; max-width: 100%; }
 	.er-tienda-slider__botones { flex-wrap: wrap; }
 	.er-tienda-slider__botones .btn { flex: 1 1 140px; }
@@ -1063,8 +1067,8 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 	   El tamaño usa clamp() para que siempre quepa en el ancho del dispositivo sin quedarse
 	   pequeño de más: en los móviles más estrechos usa el mínimo, en el resto escala con el
 	   ancho (6vw) hasta un tope. */
-	.er-faq__titulo { flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: 0 10px; }
-	.er-faq__titulo-a, .er-faq__titulo-b { margin: 0; line-height: 1; transform: none; font-size: clamp(22px, 6vw, 32px); }
+	.er-faq__titulo { margin: 0 0 8px; flex-direction: row; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 0 10px; }
+	.er-faq__titulo-a, .er-faq__titulo-b { margin: 0; line-height: 1; transform: none; font-size: clamp(30px, 11vw, 60px); }
 	.er-faq__intro { max-width: none; }
 	.er-faq__botones { justify-content: center; gap: 10px; }
 	.er-faq__botones .btn { flex: 0 1 auto; min-height: 36px; padding: 0 18px; font-size: 11px; }
@@ -1349,10 +1353,10 @@ select.ul { appearance: none; cursor: pointer; }
 
 	/* Home / Netflix: una sola columna (vídeo, titular, párrafo, botones), como en móvil. */
 	/* Mismo orden que en móvil: frase "Próximamente en Netflix" primero, luego el vídeo. */
-	.er-netflix { grid-template-columns: 1fr; padding: 24px 32px 40px; gap: 20px; align-items: center; text-align: center; }
+	.er-netflix { grid-template-columns: 1fr; padding: 24px 32px 28px; gap: 10px; align-items: center; text-align: center; }
 	.er-netflix__texto { display: contents; }
 	.er-netflix > .lbl { order: 1; }
-	.er-netflix__media { order: 2; padding: 24px; }
+	.er-netflix__media { order: 2; padding: 10px; }
 	.er-netflix__fecha { order: 3; font-size: 38px; }
 	.er-netflix__parrafo { order: 4; }
 	.er-netflix__botones { order: 5; justify-content: center; }
@@ -1360,8 +1364,8 @@ select.ul { appearance: none; cursor: pointer; }
 	/* Mis libros / FAQ: una sola columna (título, párrafo, acordeón, botones al final). */
 	.er-faq { flex-direction: column; align-items: center; text-align: center; padding: 48px 24px; gap: 24px; }
 	.er-faq__cabecera { display: contents; } /* promueve titulo/intro/botones a hijos directos de .er-faq para poder reordenarlos con order */
-	.er-faq__titulo { order: 1; flex-direction: row; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 0 10px; }
-	.er-faq__titulo-a, .er-faq__titulo-b { margin: 0; line-height: 1; transform: none; font-size: clamp(28px, 5vw, 40px); }
+	.er-faq__titulo { order: 1; margin: 0 0 8px; flex-direction: row; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 0 10px; }
+	.er-faq__titulo-a, .er-faq__titulo-b { margin: 0; line-height: 1; transform: none; font-size: clamp(36px, 8vw, 68px); }
 	.er-faq__intro { order: 2; max-width: 520px; }
 	.er-faq__lista { order: 3; width: 100%; flex: 0 0 auto; }
 	.er-faq__botones { order: 4; justify-content: center; }
@@ -1370,7 +1374,8 @@ select.ul { appearance: none; cursor: pointer; }
 	   para que quepa junto al texto sin ir tan justo como en escritorio. */
 	.er-tienda-slider__slide[data-slide="1"] { gap: 20px; padding: 24px 24px; }
 	.er-tienda-slider__slide[data-slide="1"] .er-tienda-slider__info { max-width: 340px; }
-	.er-tienda-slider__portada--foto { flex-basis: 200px; transform: translate(-20px, 0) rotate(0deg) scale(1.1); }
+	.er-tienda-slider__portada--foto { flex-basis: 260px; transform: translate(-20px, 0) rotate(0deg) scale(1.43); }
+	.er-oculto-tactil { display: none; }
 }
 
 /* ---------- Móvil (hero a pantalla completa, bajo la cabecera fija) ---------- */

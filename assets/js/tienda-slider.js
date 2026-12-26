@@ -51,4 +51,21 @@
     }
     recalcularAltura();
     window.addEventListener('resize', recalcularAltura);
+
+    /* Deslizar con el dedo para cambiar de diapositiva (móvil/tablet). */
+    var tactilX = 0, tactilY = 0;
+    slider.addEventListener('touchstart', function (e) {
+        var t = e.touches[0];
+        tactilX = t.clientX;
+        tactilY = t.clientY;
+    }, { passive: true });
+    slider.addEventListener('touchend', function (e) {
+        var t = e.changedTouches[0];
+        var dx = t.clientX - tactilX;
+        var dy = t.clientY - tactilY;
+        if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+        var activa = slides.findIndex(function (s) { return s.classList.contains('is-active'); });
+        var siguiente = (activa + (dx < 0 ? 1 : -1) + slides.length) % slides.length;
+        mostrar(siguiente);
+    });
 })();
