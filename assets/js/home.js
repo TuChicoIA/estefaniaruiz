@@ -378,6 +378,18 @@
 	actualizar();
 })();
 
+/* Confirmado con el propio iPad: el carrusel SOLO respondia al dedo mientras el panel de
+   diagnostico de abajo estaba activo, y dejaba de responder en cuanto se quitaba "?er-debug-touch"
+   de la URL — pese a que ese panel no toca el carrusel para nada, solo "escucha" eventos touch a
+   nivel de documento. Eso delata una optimizacion del propio navegador (Safari/Chrome en iPad
+   comparten motor WebKit): si NO detecta NINGUN listener de touch "no pasivo" en la pagina,
+   puede decidir resolver el scroll el solo, en otro hilo, SIN pasar nunca por nuestro JavaScript
+   — de ah que un "touch-action:none" y un "preventDefault()" bien puestos no sirvan de nada si el
+   navegador ni siquiera llega a consultarlos. Este listener (vacio, no hace nada el mismo) fuerza
+   al navegador a consultar siempre a nuestro JS antes de decidir, para TODA la pagina — por eso
+   se deja puesto de forma permanente, no solo en modo diagnostico. */
+document.addEventListener('touchmove', function () {}, { passive: false });
+
 /* Panel de diagnóstico TEMPORAL para el problema del dedo en el carrusel de libros en tablet.
    Solo se activa con "?er-debug-touch" en la URL (no afecta a nadie más). Muestra en pantalla,
    en texto grande, cada evento touch/pointer que de verdad dispara el navegador y en qué
