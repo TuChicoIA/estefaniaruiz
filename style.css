@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.87.0
+Version: 0.88.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -434,9 +434,12 @@ img { max-width: 100%; display: block; }
 	   animación CSS por keyframes: con keyframes había que adivinar de antemano el ancho
 	   exacto de la mitad del track (duplicado para el bucle infinito), y cualquier desajuste
 	   dejaba un hueco vacío antes de reiniciar. El JS usa el módulo del ancho real, así que
-	   siempre encaja. "transition" solo suaviza el empujón manual de las flechas (±1 tarjeta). */
-	transition: translate .4s ease;
+	   siempre encaja. */
 }
+/* "is-nudging" suaviza SOLO el empujón manual de las flechas (±1 tarjeta); no está siempre
+   activa porque, si lo estuviera, también intentaría animar cada micro-paso del movimiento
+   automático (que ya se mueve solo, fotograma a fotograma) y se vería a trompicones. */
+.er-testimonios__track.is-nudging { transition: transform .4s ease; }
 .er-testimonios__track.is-paused { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
 	.er-testimonios__track { animation: none; }

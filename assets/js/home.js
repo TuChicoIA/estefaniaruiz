@@ -5,9 +5,9 @@
 	var viewport = track.closest('.er-testimonios__viewport') || track.parentElement;
 	var izq = document.querySelector('.er-testimonios__flecha--izq');
 	var der = document.querySelector('.er-testimonios__flecha--der');
-	var offset = 0;
 	var hovering = false;
 	var manualPausa = null;
+	var nudgeFin = null;
 
 	function paso() {
 		var card = track.querySelector('.er-testimonios__card');
@@ -19,9 +19,21 @@
 	function actualizarPausa() {
 		track.classList.toggle('is-paused', hovering || !!manualPausa);
 	}
+	/* Las flechas ANTES movían su propia variable ("offset"), sin límite, con la propiedad CSS
+	   "translate" — aparte del bucle automático, que usa "marqueeOffset"/"transform". Al no
+	   compartir ni la variable ni el límite del módulo, cada clic se sumaba sin tope: tras
+	   varios clics la vista se salía del contenido real (quedaba fuera de las 16 tarjetas) y
+	   aparecía un hueco enorme, justo lo que se veía "de vez en cuando". Ahora las flechas
+	   mueven la MISMA variable que el automático ("marqueeOffset") y con el MISMO límite, así
+	   que nunca puede desincronizarse ni salirse de rango, se pulsen las veces que se pulsen. */
 	function nudge(dir) {
-		offset -= dir * paso();
-		track.style.translate = offset + 'px';
+		marqueeOffset -= dir * paso();
+		if (marqueeOffset <= -marqueeMitad) marqueeOffset += marqueeMitad;
+		if (marqueeOffset > 0) marqueeOffset -= marqueeMitad;
+		track.classList.add('is-nudging');
+		track.style.transform = 'translateX(' + marqueeOffset + 'px)';
+		clearTimeout(nudgeFin);
+		nudgeFin = setTimeout(function () { track.classList.remove('is-nudging'); }, 420);
 		clearTimeout(manualPausa);
 		manualPausa = setTimeout(function () { manualPausa = null; actualizarPausa(); }, 3000);
 		actualizarPausa();
