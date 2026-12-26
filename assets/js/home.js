@@ -377,3 +377,50 @@
 	window.addEventListener('resize', actualizar);
 	actualizar();
 })();
+
+/* Panel de diagnóstico TEMPORAL para el problema del dedo en el carrusel de libros en tablet.
+   Solo se activa con "?er-debug-touch" en la URL (no afecta a nadie más). Muestra en pantalla,
+   en texto grande, cada evento touch/pointer que de verdad dispara el navegador y en qué
+   elemento, para ver desde el propio iPad qué está pasando sin necesitar herramientas de
+   desarrollador. Quitar este bloque entero cuando el problema esté resuelto y confirmado. */
+(function () {
+	if (window.location.search.indexOf('er-debug-touch') === -1) return;
+
+	var caja = document.createElement('div');
+	caja.style.cssText = 'position:fixed;left:0;right:0;bottom:0;max-height:55vh;overflow:auto;' +
+		'background:rgba(0,0,0,.88);color:#0f0;font:12px/1.4 monospace;padding:8px;z-index:999999;' +
+		'white-space:pre-wrap;pointer-events:none;';
+	document.body.appendChild(caja);
+
+	var lineas = [];
+	function log(msg) {
+		lineas.push(msg);
+		if (lineas.length > 40) lineas.shift();
+		caja.textContent = lineas.join('\n');
+		caja.scrollTop = caja.scrollHeight;
+	}
+
+	function describirBlanco(t) {
+		if (!t) return '?';
+		var c = (t.className && typeof t.className === 'string') ? '.' + t.className.trim().split(/\s+/).join('.') : '';
+		return t.tagName + c;
+	}
+
+	['touchstart', 'touchmove', 'touchend', 'touchcancel'].forEach(function (tipo) {
+		document.addEventListener(tipo, function (e) {
+			var n = e.touches ? e.touches.length : 0;
+			var t0 = e.touches && e.touches[0];
+			log(tipo + ' toques=' + n + ' en ' + describirBlanco(e.target) +
+				(t0 ? ' x=' + Math.round(t0.clientX) + ' y=' + Math.round(t0.clientY) : '') +
+				' defaultPrevented=' + e.defaultPrevented);
+		}, { capture: true, passive: true });
+	});
+	['pointerdown', 'pointermove', 'pointerup', 'pointercancel'].forEach(function (tipo) {
+		document.addEventListener(tipo, function (e) {
+			log(tipo + ' tipo=' + e.pointerType + ' en ' + describirBlanco(e.target) +
+				' x=' + Math.round(e.clientX) + ' y=' + Math.round(e.clientY));
+		}, { capture: true });
+	});
+
+	log('Panel de diagnostico activo. Desliza el dedo sobre el carrusel de libros.');
+})();
