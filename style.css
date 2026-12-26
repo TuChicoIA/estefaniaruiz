@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.73.0
+Version: 0.74.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -429,8 +429,12 @@ img { max-width: 100%; display: block; }
 }
 .er-testimonios__track.is-paused { animation-play-state: paused; }
 @keyframes er-marquee-testimonios {
+	/* "--er-marquee-distancia" lo calcula home.js a partir del ancho real de la mitad del
+	   carrusel (las tarjetas están duplicadas); el 50% de aquí es solo el valor de respaldo
+	   antes de que el JS lo fije, para que el bucle sea exacto (sin hueco vacío al reiniciar)
+	   y la velocidad (px/seg) sea la misma en cualquier pantalla, no solo en escritorio. */
 	from { transform: translateX(0); }
-	to { transform: translateX(-50%); }
+	to { transform: translateX(calc(-1 * var(--er-marquee-distancia, 50%))); }
 }
 @media (prefers-reduced-motion: reduce) {
 	.er-testimonios__track { animation: none; }
@@ -814,7 +818,13 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 }
 
 /* ---------- Hero v2 (paso 1: solo el título, 100vw siempre) ---------- */
-.er-hero2 { position: relative; height: calc(100vh - 76px); min-height: calc(25vw + 11em + 72px); background: var(--bg); overflow: hidden; border-bottom: 1px solid var(--tinta); }
+/* Altura = pantalla completa (100vh) SOLO en escritorio grande: en el resto de
+   formatos (tablet apaisada/vertical, móvil) el hero tiene la altura que le toque
+   según su contenido, enganchado abajo, no la altura completa del dispositivo. */
+.er-hero2 { position: relative; height: auto; background: var(--bg); overflow: hidden; border-bottom: 1px solid var(--tinta); }
+@media (min-width: 1025px) {
+	.er-hero2 { height: calc(100vh - 76px); min-height: calc(25vw + 11em + 72px); }
+}
 .er-hero2__titulo { display: block; width: 100vw; height: auto; }
 .er-hero2__titulo-movil { display: none; }
 .er-hero2__texto { position: absolute; left: 12vw; top: 11vw; z-index: 4; display: flex; flex-direction: column; }
@@ -1235,6 +1245,15 @@ select.ul { appearance: none; cursor: pointer; }
 	/* Las decoraciones flotantes se posicionan en % sobre toda la fila bio+club; al apilarse en dos
 	   filas acaban flotando sobre el sello, así que se ocultan mientras dure el apilado. */
 	.er-historia__flotantes { display: none; }
+
+	/* Carrusel de libros: en escritorio hay sitio de sobra (columnas al 20-25% del ancho);
+	   en tablet, con el mismo min-width y el mismo padding, el texto ("Tapa blanda... Ver ficha")
+	   no cabía en una sola línea y se salía de su tarjeta, montándose sobre la línea divisoria
+	   de la siguiente. Menos padding + tarjetas algo más anchas + la fila de precio permitida a
+	   partirse en dos líneas si hace falta, en vez de desbordar. */
+	.er-tienda-carrusel .er-libro { padding: 20px; min-width: 260px; }
+	.er-libro h3 { font-size: 22px; }
+	.er-libro__precio { flex-wrap: wrap; row-gap: 4px; }
 }
 
 /* ---------- Tablet vertical (hero igual que en escritorio, solo que más pequeño:

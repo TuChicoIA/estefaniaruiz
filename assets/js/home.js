@@ -31,6 +31,24 @@
 	if (der) der.addEventListener('click', function () { nudge(1); });
 	viewport.addEventListener('mouseenter', function () { hovering = true; actualizarPausa(); });
 	viewport.addEventListener('mouseleave', function () { hovering = false; actualizarPausa(); });
+
+	/* El track tiene las tarjetas duplicadas (mismo contenido 2 veces seguidas) para que el
+	   bucle sea infinito: la animación tiene que recorrer EXACTAMENTE la mitad del ancho total
+	   para que, al reiniciar, la segunda mitad quede pixel a pixel igual que el principio. Con
+	   un "-50%" fijo en CSS basta si el ancho es siempre el mismo, pero aquí varía con el nº de
+	   tarjetas, el idioma, el tamaño de letra... así que se mide el ancho real (scrollWidth) y
+	   se fija como variable CSS, en vez de confiar en el 50%. De paso, la duración se calcula a
+	   partir de esa distancia real a una velocidad fija (px/seg), para que se mueva igual de
+	   rápido en cualquier pantalla en vez de depender de cuánto contenido quepa. */
+	var VELOCIDAD = 40; // px por segundo
+	function medir() {
+		var mitad = track.scrollWidth / 2;
+		if (!mitad) return;
+		track.style.setProperty('--er-marquee-distancia', mitad + 'px');
+		track.style.animationDuration = (mitad / VELOCIDAD) + 's';
+	}
+	medir();
+	window.addEventListener('resize', medir);
 })();
 
 (function () {
