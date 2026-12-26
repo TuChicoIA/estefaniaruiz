@@ -29,8 +29,14 @@
 
 	if (izq) izq.addEventListener('click', function () { nudge(-1); });
 	if (der) der.addEventListener('click', function () { nudge(1); });
-	viewport.addEventListener('mouseenter', function () { hovering = true; actualizarPausa(); });
-	viewport.addEventListener('mouseleave', function () { hovering = false; actualizarPausa(); });
+	/* Solo en raton de verdad: en tactil, un tap puede disparar un "mouseenter" sintetico sin
+	   su "mouseleave" correspondiente, dejando el carrusel pausado ("is-paused") para siempre
+	   a mitad de camino entre 2 tarjetas (se ve como un hueco vacio que no se mueve hasta que,
+	   mucho despues, otro toque en la pagina dispara el "mouseleave" que faltaba). */
+	if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+		viewport.addEventListener('mouseenter', function () { hovering = true; actualizarPausa(); });
+		viewport.addEventListener('mouseleave', function () { hovering = false; actualizarPausa(); });
+	}
 
 	/* El movimiento automático lo lleva este rAF, no la animación CSS por keyframes (se quitó
 	   del CSS): con keyframes, el "to" tenía que adivinar de antemano el ancho exacto de la
@@ -182,35 +188,57 @@
 		});
 		window.addEventListener('resize', function () { if (n) irA(indice, false); });
 
-		/* Arrastrar con el dedo (o el ratón) para mover el carrusel. */
+		/* Mover el carrusel con el ratón (arrastre en tiempo real) o con el dedo (deslizar).
+		   Antes ambos usaban "pointer events" con arrastre en vivo, pero en tablet no
+		   respondía: en vez de intentar arreglar ese camino a ciegas, en táctil se usa el MISMO
+		   gesto simple (touchstart/touchend, umbral de distancia) que ya funciona bien en el
+		   slider de arriba de "Mis libros" — así no dependemos de que el dispositivo soporte
+		   bien el arrastre en vivo por puntero. */
 		track.style.touchAction = 'pan-y';
-		var arrastrando = false, arrastreInicioX = 0, arrastreBase = 0, arrastreDelta = 0;
-		track.addEventListener('pointerdown', function (e) {
-			if (moviendo || !n) return;
-			arrastrando = true;
-			arrastreInicioX = e.clientX;
-			arrastreBase = -indice * paso();
-			track.classList.add('is-saltando');
-			track.setPointerCapture(e.pointerId);
-		});
-		track.addEventListener('pointermove', function (e) {
-			if (!arrastrando) return;
-			arrastreDelta = e.clientX - arrastreInicioX;
-			track.style.transform = 'translateX(' + (arrastreBase + arrastreDelta) + 'px)';
-		});
-		function soltarArrastre() {
-			if (!arrastrando) return;
-			arrastrando = false;
-			track.classList.remove('is-saltando');
-			var umbral = paso() * 0.2;
-			if (arrastreDelta < -umbral) indice++;
-			else if (arrastreDelta > umbral) indice--;
-			arrastreDelta = 0;
-			moviendo = true;
-			irA(indice, true);
+		var esRaton = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+		if (esRaton) {
+			var arrastrando = false, arrastreInicioX = 0, arrastreBase = 0, arrastreDelta = 0;
+			track.addEventListener('pointerdown', function (e) {
+				if (moviendo || !n) return;
+				arrastrando = true;
+				arrastreInicioX = e.clientX;
+				arrastreBase = -indice * paso();
+				track.classList.add('is-saltando');
+				track.setPointerCapture(e.pointerId);
+			});
+			track.addEventListener('pointermove', function (e) {
+				if (!arrastrando) return;
+				arrastreDelta = e.clientX - arrastreInicioX;
+				track.style.transform = 'translateX(' + (arrastreBase + arrastreDelta) + 'px)';
+			});
+			function soltarArrastre() {
+				if (!arrastrando) return;
+				arrastrando = false;
+				track.classList.remove('is-saltando');
+				var umbral = paso() * 0.2;
+				if (arrastreDelta < -umbral) indice++;
+				else if (arrastreDelta > umbral) indice--;
+				arrastreDelta = 0;
+				moviendo = true;
+				irA(indice, true);
+			}
+			track.addEventListener('pointerup', soltarArrastre);
+			track.addEventListener('pointercancel', soltarArrastre);
+		} else {
+			var tactilX = 0;
+			track.addEventListener('touchstart', function (e) {
+				tactilX = e.touches[0].clientX;
+			}, { passive: true });
+			track.addEventListener('touchend', function (e) {
+				if (moviendo || !n) return;
+				var dx = e.changedTouches[0].clientX - tactilX;
+				if (Math.abs(dx) < 30) return;
+				moviendo = true;
+				indice += dx < 0 ? 1 : -1;
+				irA(indice, true);
+			});
 		}
-		track.addEventListener('pointerup', soltarArrastre);
-		track.addEventListener('pointercancel', soltarArrastre);
 
 		construir(maestro);
 
