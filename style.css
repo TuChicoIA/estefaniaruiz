@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.79.0
+Version: 0.80.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -1380,6 +1380,11 @@ select.ul { appearance: none; cursor: pointer; }
 	.er-tienda-slider__slide[data-slide="1"] .er-tienda-slider__info { max-width: 340px; }
 	.er-tienda-slider__portada--foto { flex-basis: 260px; transform: translate(-20px, 0) rotate(0deg) scale(1.43); }
 	.er-oculto-tactil { display: none; }
+
+	/* Contacto: en tablet vertical se quita el motivo de las flores y la máquina de escribir
+	   se recoloca a caballo entre la cabecera y la fila de la cita (ver boceto). */
+	.er-cita-flot--flor { display: none; }
+	.er-cita-flot--maquina { left: auto; right: 6%; top: -26%; width: 34%; }
 }
 
 /* ---------- Móvil (hero a pantalla completa, bajo la cabecera fija) ---------- */
