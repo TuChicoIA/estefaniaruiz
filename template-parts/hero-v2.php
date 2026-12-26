@@ -16,6 +16,6 @@
         </div>
     </div>
     <div class="er-hero2__foto er-reveal er-reveal--d1">
-        <img src="<?php echo esc_url(get_theme_file_uri('assets/img/hero2-foto.webp')); ?>" alt="Estefanía Ruiz">
+        <img src="<?php echo esc_url(get_theme_file_uri('assets/img/hero2-foto-2.webp')); ?>" alt="Estefanía Ruiz">
     </div>
 </section>
