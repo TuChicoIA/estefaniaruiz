@@ -138,6 +138,18 @@
 	row3.appendChild(btnBack);
 	row3.appendChild(btnFront);
 
+	/* Botones de mover: en tablet/móvil no hay flechas de teclado ni se puede arrastrar bien
+	   con el dedo sobre un elemento pequeño, así que esto es la forma fiable de reposicionar. */
+	var row4 = document.createElement('div');
+	var btnUp = mkBtn('↑');
+	var btnDown = mkBtn('↓');
+	var btnLeft = mkBtn('←');
+	var btnRight = mkBtn('→');
+	row4.appendChild(btnUp);
+	row4.appendChild(btnDown);
+	row4.appendChild(btnLeft);
+	row4.appendChild(btnRight);
+
 	var hint = document.createElement('div');
 	hint.style.cssText = 'margin-top:8px;color:#999;';
 	hint.textContent = 'Si "Copiar" no funciona: haz clic en el texto (se selecciona solo) y Ctrl+C.';
@@ -174,6 +186,7 @@
 	hud.appendChild(row1);
 	hud.appendChild(row2);
 	hud.appendChild(row3);
+	hud.appendChild(row4);
 	hud.appendChild(pre);
 	hud.appendChild(btnCopy);
 	hud.appendChild(hint);
@@ -503,12 +516,24 @@
 		render();
 	}
 
+	function move(img, dxPct, dyPct) {
+		var l = leftPct(img) + dxPct, t = topPct(img) + dyPct;
+		img.style.bottom = '';
+		img.style.left = l.toFixed(2) + '%';
+		img.style.top = t.toFixed(2) + '%';
+		render();
+	}
+
 	btnMinus.addEventListener('click', function () { if (selected) resize(selected, -2); });
 	btnPlus.addEventListener('click', function () { if (selected) resize(selected, 2); });
 	btnRotL.addEventListener('click', function () { if (selected) rotate(selected, -3); });
 	btnRotR.addEventListener('click', function () { if (selected) rotate(selected, 3); });
 	btnBack.addEventListener('click', function () { if (selected) sendZ(selected, false); });
 	btnFront.addEventListener('click', function () { if (selected) sendZ(selected, true); });
+	btnUp.addEventListener('click', function () { if (selected) move(selected, 0, -1); });
+	btnDown.addEventListener('click', function () { if (selected) move(selected, 0, 1); });
+	btnLeft.addEventListener('click', function () { if (selected) move(selected, -1, 0); });
+	btnRight.addEventListener('click', function () { if (selected) move(selected, 1, 0); });
 
 	function render() {
 		var lastWrap = null;
@@ -527,7 +552,8 @@
 	}
 
 	items.forEach(function (img) {
-		img.addEventListener('mousedown', function (startEv) {
+		img.style.touchAction = 'none'; /* si no, el navegador intercepta el toque para hacer scroll y no llega pointermove */
+		img.addEventListener('pointerdown', function (startEv) {
 			startEv.preventDefault();
 			select(img);
 			var wrap = wrapOf.get(img);
@@ -536,6 +562,7 @@
 			var startTopPct = topPct(img);
 			var startX = startEv.clientX, startY = startEv.clientY;
 			img.style.bottom = '';
+			img.setPointerCapture(startEv.pointerId);
 
 			function onMove(ev) {
 				var dxPct = (ev.clientX - startX) / cRect.width * 100;
@@ -545,11 +572,13 @@
 				render();
 			}
 			function onUp() {
-				document.removeEventListener('mousemove', onMove);
-				document.removeEventListener('mouseup', onUp);
+				img.removeEventListener('pointermove', onMove);
+				img.removeEventListener('pointerup', onUp);
+				img.removeEventListener('pointercancel', onUp);
 			}
-			document.addEventListener('mousemove', onMove);
-			document.addEventListener('mouseup', onUp);
+			img.addEventListener('pointermove', onMove);
+			img.addEventListener('pointerup', onUp);
+			img.addEventListener('pointercancel', onUp);
 		});
 	});
 
