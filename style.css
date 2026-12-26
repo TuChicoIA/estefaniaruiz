@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.82.0
+Version: 0.83.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -882,6 +882,9 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 .er-ornamento { position: absolute; width: auto; height: auto; z-index: 0; pointer-events: none; opacity: .6; transform: rotate(var(--r, 0deg)); }
 .er-ornamento--tienda { left: 4.75%; top: -1.05%; width: 31.98%; --r: 0deg; }
 .er-ornamento--tienda-derecha { left: 63.27%; top: -1.05%; width: 31.98%; --r: 0deg; }
+/* Nubes de fondo del slider de "Mis libros" (mismas imagenes que el hero de la Home): ocultas
+   por defecto, solo se ven en tablet vertical (ver media query), en vez del arco. */
+.er-tienda-slider__nube { display: none; position: absolute; width: auto; height: auto; z-index: 0; pointer-events: none; }
 .er-tienda-slider__portada,
 .er-tienda-slider__info { position: relative; z-index: 1; }
 .er-tienda-slider__portada { flex: 0 0 200px; display: block; }
@@ -1357,12 +1360,17 @@ select.ul { appearance: none; cursor: pointer; }
 
 	/* Home / Netflix: una sola columna (vídeo, titular, párrafo, botones), como en móvil. */
 	/* Mismo orden que en móvil: frase "Próximamente en Netflix" primero, luego el vídeo. */
-	.er-netflix { grid-template-columns: 1fr; padding: 24px 32px 28px; gap: 10px; align-items: center; text-align: center; }
+	/* "align-items:center" solo centra verticalmente la fila (eje bloque); sin "justify-items"
+	   cada hijo de la columna 1fr se estira a la izquierda y el parrafo (con su max-width de
+	   escritorio) se quedaba pegado al borde izquierdo con hueco vacio a la derecha en vez de
+	   centrado. "justify-items:center" los centra horizontalmente; el parrafo tambien gana
+	   mas ancho para que las lineas no corten antes de lo que cabria en la tablet. */
+	.er-netflix { grid-template-columns: 1fr; padding: 24px 32px 28px; gap: 10px; align-items: center; justify-items: center; text-align: center; }
 	.er-netflix__texto { display: contents; }
 	.er-netflix > .lbl { order: 1; }
 	.er-netflix__media { order: 2; padding: 10px; }
 	.er-netflix__fecha { order: 3; font-size: 38px; }
-	.er-netflix__parrafo { order: 4; }
+	.er-netflix__parrafo { order: 4; max-width: 85%; }
 	.er-netflix__botones { order: 5; justify-content: center; }
 
 	/* Mis libros / FAQ: una sola columna (título, párrafo, acordeón, botones al final). */
@@ -1380,6 +1388,15 @@ select.ul { appearance: none; cursor: pointer; }
 	.er-tienda-slider__slide[data-slide="1"] .er-tienda-slider__info { max-width: 340px; }
 	.er-tienda-slider__portada--foto { flex-basis: 260px; transform: translate(-20px, 0) rotate(0deg) scale(1.43); }
 	.er-oculto-tactil { display: none; }
+
+	/* El arco de fondo del slider no queda bien en tablet vertical: se quita y se pone en su
+	   lugar el mismo fondo de nubes del hero de la Home, apoyado abajo del todo (bottom:0) y
+	   ajustado por altura (no por ancho) para que no dependa del ancho de la tablet. Valores
+	   de partida; se pueden retocar a mano con ?er-ajustar (grupo .er-tienda-slider__slide). */
+	.er-ornamento--tienda { display: none; }
+	.er-tienda-slider__nube { display: block; bottom: 0; top: auto; height: 46%; }
+	.er-tienda-slider__nube--izq { left: -2%; }
+	.er-tienda-slider__nube--der { left: auto; right: -2%; }
 
 	/* Contacto: en tablet vertical se quita el motivo de las flores y la máquina de escribir
 	   se recoloca a caballo entre la cabecera y la fila de la cita (ver boceto). */
