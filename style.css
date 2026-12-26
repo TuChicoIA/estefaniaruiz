@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.90.0
+Version: 0.91.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -956,6 +956,13 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 	   JS (home.js) gestiona los dos ejes a mano, incluido el scroll vertical cuando toca. */
 	touch-action: none;
 }
+/* "touch-action" NO es una propiedad heredada: ponerla solo en el track no basta si el dedo
+   empieza justo sobre un hijo (el enlace <a> o la <img> de la portada) que no declara nada
+   propio (queda en "auto" por defecto) — en la practica, sobre todo en Safari, el enlace puede
+   quedarse con el gesto el solo (su propio "a ver si esto es para abrir el link o para arrastrar")
+   antes de que la "interseccion" con el padre tenga efecto. Declarandolo IGUAL en todo lo de
+   dentro del track no se deja ningun hueco a esa ambiguedad. */
+.er-tienda-carrusel__track * { touch-action: none; }
 .er-tienda-carrusel__track.is-saltando { transition: none; }
 .er-tienda-carrusel .er-libro {
 	flex: 0 0 20%;
