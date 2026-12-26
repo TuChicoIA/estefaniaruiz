@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.83.0
+Version: 0.84.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -363,6 +363,12 @@ img { max-width: 100%; display: block; }
 	aspect-ratio: 2/3;
 	object-fit: cover;
 	transition: transform .4s ease, box-shadow .4s ease;
+	/* Sin esto, al empezar a arrastrar con el dedo justo sobre la portada, el navegador
+	   intenta su propio "drag" nativo de la imagen (o el callout de iOS) y se come el gesto
+	   antes de que lo reciban los pointer events del carrusel: no se podia deslizar con el dedo. */
+	-webkit-user-drag: none;
+	user-select: none;
+	-webkit-touch-callout: none;
 }
 .er-libro:hover .er-libro__portada {
 	transform: translateY(-6px) scale(1.03);
@@ -942,6 +948,7 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 	display: flex;
 	gap: 0;
 	transition: transform .5s ease;
+	touch-action: pan-y; /* el deslizar horizontal lo gestiona home.js (pointer events) */
 }
 .er-tienda-carrusel__track.is-saltando { transition: none; }
 .er-tienda-carrusel .er-libro {
@@ -1368,7 +1375,10 @@ select.ul { appearance: none; cursor: pointer; }
 	.er-netflix { grid-template-columns: 1fr; padding: 24px 32px 28px; gap: 10px; align-items: center; justify-items: center; text-align: center; }
 	.er-netflix__texto { display: contents; }
 	.er-netflix > .lbl { order: 1; }
-	.er-netflix__media { order: 2; padding: 10px; }
+	/* "justify-items:center" de arriba encoge por defecto cada hijo de la columna a su ancho de
+	   contenido; el marco del video necesita seguir ocupando el 100% de la columna (su "width:100%"
+	   depende de eso), así que se le devuelve el estirado con justify-self. */
+	.er-netflix__media { order: 2; padding: 10px; justify-self: stretch; width: 100%; }
 	.er-netflix__fecha { order: 3; font-size: 38px; }
 	.er-netflix__parrafo { order: 4; max-width: 85%; }
 	.er-netflix__botones { order: 5; justify-content: center; }

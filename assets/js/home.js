@@ -46,7 +46,18 @@
 	var sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	function medirMarquee() {
-		marqueeMitad = track.scrollWidth / 2;
+		/* "scrollWidth / 2" incluía el padding del track (que no se duplica) en la mitad, así
+		   que la distancia de bucle no coincidía exactamente con el ancho real de un juego de
+		   tarjetas: al llegar al final se notaba un salto/hueco antes de reiniciar (más visible
+		   cuanto más tiempo se mira, como en tablet). Midiendo la distancia real entre una
+		   tarjeta y su copia (misma tarjeta repetida a mitad de la lista) el encaje es exacto. */
+		var cards = track.querySelectorAll('.er-testimonios__card');
+		if (cards.length >= 2 && cards.length % 2 === 0) {
+			var mitadIdx = cards.length / 2;
+			marqueeMitad = cards[mitadIdx].offsetLeft - cards[0].offsetLeft;
+		} else {
+			marqueeMitad = track.scrollWidth / 2;
+		}
 	}
 	function tickMarquee(t) {
 		if (marqueeUltimo === null) marqueeUltimo = t;
