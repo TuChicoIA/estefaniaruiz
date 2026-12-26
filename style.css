@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.74.0
+Version: 0.75.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -424,18 +424,14 @@ img { max-width: 100%; display: block; }
 	width: max-content;
 	gap: 24px;
 	padding: 0 24px;
-	animation: er-marquee-testimonios 42s linear infinite;
+	/* El movimiento automático lo lleva home.js fotograma a fotograma (transform), no una
+	   animación CSS por keyframes: con keyframes había que adivinar de antemano el ancho
+	   exacto de la mitad del track (duplicado para el bucle infinito), y cualquier desajuste
+	   dejaba un hueco vacío antes de reiniciar. El JS usa el módulo del ancho real, así que
+	   siempre encaja. "transition" solo suaviza el empujón manual de las flechas (±1 tarjeta). */
 	transition: translate .4s ease;
 }
 .er-testimonios__track.is-paused { animation-play-state: paused; }
-@keyframes er-marquee-testimonios {
-	/* "--er-marquee-distancia" lo calcula home.js a partir del ancho real de la mitad del
-	   carrusel (las tarjetas están duplicadas); el 50% de aquí es solo el valor de respaldo
-	   antes de que el JS lo fije, para que el bucle sea exacto (sin hueco vacío al reiniciar)
-	   y la velocidad (px/seg) sea la misma en cualquier pantalla, no solo en escritorio. */
-	from { transform: translateX(0); }
-	to { transform: translateX(calc(-1 * var(--er-marquee-distancia, 50%))); }
-}
 @media (prefers-reduced-motion: reduce) {
 	.er-testimonios__track { animation: none; }
 }
@@ -1142,10 +1138,7 @@ select.ul { appearance: none; cursor: pointer; }
 }
 
 @media (max-width: 767px) {
-	.er-contacto-hero__acordeon { height: auto; min-height: 0; aspect-ratio: 4/5; width: 100%; }
-	.er-contacto-hero__panel { flex-basis: 56px; }
-	.er-contacto-hero__panel--retrato { flex-basis: auto; }
-	.er-contacto-hero__info { padding: 40px 24px; border-left: 0; border-top: 1px solid var(--tinta); }
+	.er-contacto-hero__info { padding: 40px 24px; border-left: 0; }
 	.er-contacto-hero__titulo { font-size: 40px; }
 	.er-cita-flot--maquina, .er-cita-flot--flor { display: none; }
 	.er-conectamos__form, .er-newsletter { padding: 40px 24px; }
@@ -1254,6 +1247,20 @@ select.ul { appearance: none; cursor: pointer; }
 	.er-tienda-carrusel .er-libro { padding: 20px; min-width: 260px; }
 	.er-libro h3 { font-size: 22px; }
 	.er-libro__precio { flex-wrap: wrap; row-gap: 4px; }
+
+	/* Contacto: el acordeón de 3 fotos es un juego pensado para escritorio; fuera de ahí se
+	   quita entero (ni la fila reserva hueco para él), dejando sola la columna de texto. */
+	.er-contacto-hero__acordeon { display: none; }
+	.er-contacto-hero__info { flex: 1 1 100%; border-left: 0; }
+
+	/* Dibujos del fondo del slider de "Mis libros": en escritorio la fila es tan alta que,
+	   con "top: -1.05%", casi llegan a tocar la línea de abajo por pura coincidencia de
+	   proporciones; en tablet/móvil la fila es más baja y se quedan flotando a media altura.
+	   Igual que con las nubes del hero: se anclan por abajo (bottom), no por arriba. */
+	.er-ornamento--tienda, .er-ornamento--tienda-derecha { top: auto; bottom: 0; }
+
+	/* Árbol de fondo de testimonios: mismo caso, anclado por abajo en vez de por arriba. */
+	.er-arbol--testimonios { top: auto; bottom: 0; }
 }
 
 /* ---------- Tablet vertical (hero igual que en escritorio, solo que más pequeño:

@@ -32,23 +32,37 @@
 	viewport.addEventListener('mouseenter', function () { hovering = true; actualizarPausa(); });
 	viewport.addEventListener('mouseleave', function () { hovering = false; actualizarPausa(); });
 
-	/* El track tiene las tarjetas duplicadas (mismo contenido 2 veces seguidas) para que el
-	   bucle sea infinito: la animación tiene que recorrer EXACTAMENTE la mitad del ancho total
-	   para que, al reiniciar, la segunda mitad quede pixel a pixel igual que el principio. Con
-	   un "-50%" fijo en CSS basta si el ancho es siempre el mismo, pero aquí varía con el nº de
-	   tarjetas, el idioma, el tamaño de letra... así que se mide el ancho real (scrollWidth) y
-	   se fija como variable CSS, en vez de confiar en el 50%. De paso, la duración se calcula a
-	   partir de esa distancia real a una velocidad fija (px/seg), para que se mueva igual de
-	   rápido en cualquier pantalla en vez de depender de cuánto contenido quepa. */
-	var VELOCIDAD = 40; // px por segundo
-	function medir() {
-		var mitad = track.scrollWidth / 2;
-		if (!mitad) return;
-		track.style.setProperty('--er-marquee-distancia', mitad + 'px');
-		track.style.animationDuration = (mitad / VELOCIDAD) + 's';
+	/* El movimiento automático lo lleva este rAF, no la animación CSS por keyframes (se quitó
+	   del CSS): con keyframes, el "to" tenía que adivinar de antemano el ancho exacto de la
+	   mitad del track (duplicada para que el bucle sea infinito), y cualquier desajuste —
+	   fuentes que tardan en cargar, un resize a medio camino, redondeos— hacía que el final no
+	   encajara exactamente con el principio: se veía un hueco vacío antes de saltar de golpe al
+	   principio. Aquí el propio bucle usa el módulo del ancho real en cada fotograma, así que
+	   SIEMPRE encaja, sea cual sea ese ancho y aunque cambie sobre la marcha. */
+	var marqueeMitad = 0;
+	var marqueeOffset = 0;
+	var marqueeUltimo = null;
+	var VELOCIDAD = 40; // px por segundo, igual en cualquier pantalla
+	var sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	function medirMarquee() {
+		marqueeMitad = track.scrollWidth / 2;
 	}
-	medir();
-	window.addEventListener('resize', medir);
+	function tickMarquee(t) {
+		if (marqueeUltimo === null) marqueeUltimo = t;
+		var dt = (t - marqueeUltimo) / 1000;
+		marqueeUltimo = t;
+		if (marqueeMitad > 0 && !track.classList.contains('is-paused')) {
+			marqueeOffset -= VELOCIDAD * dt;
+			if (marqueeOffset <= -marqueeMitad) marqueeOffset += marqueeMitad;
+			track.style.transform = 'translateX(' + marqueeOffset + 'px)';
+		}
+		requestAnimationFrame(tickMarquee);
+	}
+	medirMarquee();
+	window.addEventListener('resize', medirMarquee);
+	if (document.fonts && document.fonts.ready) document.fonts.ready.then(medirMarquee);
+	if (!sinMovimiento) requestAnimationFrame(tickMarquee);
 })();
 
 (function () {
