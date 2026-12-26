@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.75.0
+Version: 0.76.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -770,7 +770,7 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 		opacity: .5;
 	}
 	.er-footer-m__fila--legal { gap: 4px 14px; }
-	.er-footer-m__fila--mail a { font-size: 14px; }
+	.er-footer-m__fila--mail { display: none; }
 	.er-footer-m__fila--legal a, .er-footer-m__fila--legal { font-size: 11px; }
 	.er-footer-m__fila--copy { font-size: 12px; }
 }
@@ -818,7 +818,11 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
    formatos (tablet apaisada/vertical, móvil) el hero tiene la altura que le toque
    según su contenido, enganchado abajo, no la altura completa del dispositivo. */
 .er-hero2 { position: relative; height: auto; background: var(--bg); overflow: hidden; border-bottom: 1px solid var(--tinta); }
-@media (min-width: 1025px) {
+/* "min-width" solo no basta para detectar "escritorio": hay tablets (iPad Pro grande, apaisado
+   o vertical) cuyo ancho en CSS px supera 1024 o incluso 1280. La señal fiable de "esto es un
+   ordenador con ratón" es "hover:hover" + "pointer:fine" (un táctil siempre da hover:none /
+   pointer:coarse, sea cual sea su ancho), así que esta regla exige las dos cosas a la vez. */
+@media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
 	.er-hero2 { height: calc(100vh - 76px); min-height: calc(25vw + 11em + 72px); }
 }
 .er-hero2__titulo { display: block; width: 100vw; height: auto; }
@@ -1035,8 +1039,7 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 	.er-tienda-slider__info { width: 100%; max-width: 100%; }
 	.er-tienda-slider__botones { flex-wrap: wrap; }
 	.er-tienda-slider__botones .btn { flex: 1 1 140px; }
-	.er-ornamento--tienda { width: 70%; }
-	.er-ornamento--tienda-derecha { display: none; }
+	.er-ornamento--tienda, .er-ornamento--tienda-derecha { display: none; }
 	.er-tienda-hero__scroll { display: none; }
 	.er-tienda-carrusel .er-libro { flex-basis: 78vw; }
 	.er-faq { flex-direction: column; padding: 32px 20px; gap: 24px; }
@@ -1046,6 +1049,23 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 	.er-faq__intro { max-width: none; }
 	.er-faq__botones { justify-content: center; gap: 10px; }
 	.er-faq__botones .btn { flex: 0 1 auto; min-height: 36px; padding: 0 18px; font-size: 11px; }
+}
+
+/* Dibujos del fondo del slider de "Mis libros", en tablet (vertical u horizontal): en vez de
+   los 2 de escritorio, 1 solo, centrado, y casi tan alto como la fila (no por anchura, como en
+   escritorio, para que no dependa de lo ancha que sea la tablet). En móvil se quitan del todo
+   (regla de arriba). "pointer:coarse" sin límite de ancho: cualquier iPad cuenta, aunque su
+   ancho en CSS px supere 1024px. */
+@media (min-width: 768px) and (pointer: coarse) {
+	.er-ornamento--tienda-derecha { display: none; }
+	.er-ornamento--tienda {
+		left: 50%;
+		top: auto;
+		bottom: 0;
+		width: auto;
+		height: 85%;
+		transform: translateX(-50%) rotate(var(--r, 0deg));
+	}
 }
 
 /* ---------- Contacto ---------- */
@@ -1211,7 +1231,9 @@ select.ul { appearance: none; cursor: pointer; }
 }
 
 /* ---------- Tablet y móvil (hero apilado, sin posicionamiento absoluto en vw) ---------- */
-@media (max-width: 1024px) {
+/* "pointer:coarse" (táctil) se añade con una coma (= "o"): cualquier tablet/móvil entra aquí
+   sea cual sea su ancho real en CSS px, no solo por debajo de 1024px. */
+@media (max-width: 1024px), (pointer: coarse) {
 	.er-hero2 {
 		height: auto;
 		display: flex;
@@ -1253,19 +1275,18 @@ select.ul { appearance: none; cursor: pointer; }
 	.er-contacto-hero__acordeon { display: none; }
 	.er-contacto-hero__info { flex: 1 1 100%; border-left: 0; }
 
-	/* Dibujos del fondo del slider de "Mis libros": en escritorio la fila es tan alta que,
-	   con "top: -1.05%", casi llegan a tocar la línea de abajo por pura coincidencia de
-	   proporciones; en tablet/móvil la fila es más baja y se quedan flotando a media altura.
-	   Igual que con las nubes del hero: se anclan por abajo (bottom), no por arriba. */
-	.er-ornamento--tienda, .er-ornamento--tienda-derecha { top: auto; bottom: 0; }
-
-	/* Árbol de fondo de testimonios: mismo caso, anclado por abajo en vez de por arriba. */
+	/* Árbol de fondo de testimonios: anclado por abajo (bottom) en vez de por arriba (top),
+	   igual que las nubes del hero, para que no flote a media altura cuando la fila es más
+	   baja que en escritorio. */
 	.er-arbol--testimonios { top: auto; bottom: 0; }
 }
 
 /* ---------- Tablet vertical (hero igual que en escritorio, solo que más pequeño:
    todo en vw se reduce solo, menos los botones que mantienen su tamaño normal) ---------- */
-@media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+/* Sin tope de "max-width:1024px": hay iPads cuyo ancho vertical en CSS px lo supera (p.ej. un
+   iPad Pro grande), y seguirían siendo tablets verticales, no escritorio. "pointer:coarse" es
+   lo que de verdad distingue "tablet táctil" de "ventana de escritorio estrecha". */
+@media (min-width: 768px) and (orientation: portrait) and (pointer: coarse) {
 	.er-hero2 {
 		/* Independiente del alto del dispositivo: en vertical el "100vh" del escritorio es
 		   altísimo (la tablet es alta y estrecha), así que aquí el alto depende solo del
@@ -1298,7 +1319,7 @@ select.ul { appearance: none; cursor: pointer; }
 }
 
 /* ---------- Tablet vertical: resto de secciones ---------- */
-@media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+@media (min-width: 768px) and (orientation: portrait) and (pointer: coarse) {
 	/* Footer: 3 columnas en una sola fila, igual que en escritorio, solo que más estrecho. */
 	.er-footer__columnas { margin: 0 16px; }
 	.er-footer__col { flex: 1 1 190px; padding: 28px 12px; gap: 12px; }
