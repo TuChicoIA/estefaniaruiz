@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.78.0
+Version: 0.79.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -1300,6 +1300,10 @@ select.ul { appearance: none; cursor: pointer; }
 
 	/* "Estefanía Ruiz" en una sola línea en vez de 2 (eso se queda solo para escritorio). */
 	.er-contacto-hero__titulo { flex-direction: row; flex-wrap: wrap; gap: 0 12px; }
+
+	/* Fila de la cita de testimonios: fondo granate y letra celeste, solo en móvil/tablet. */
+	.er-contacto-cita { background: #9B1E52; color: #A8C4CE; }
+	.er-contacto-cita .lbl { color: #A8C4CE; }
 
 	/* Árbol de fondo de testimonios: anclado por abajo (bottom) en vez de por arriba (top),
 	   igual que las nubes del hero, para que no flote a media altura cuando la fila es más
