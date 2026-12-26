@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.72.0
+Version: 0.73.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -394,9 +394,12 @@ img { max-width: 100%; display: block; }
 }
 .er-libro__precio a { text-decoration: underline; }
 .er-libro__picante { font-size: 11px; letter-spacing: -1px; }
-.er-libro__gancho { display: flex; flex-direction: row; flex-wrap: wrap; gap: 4px 6px; }
-.er-libro__gancho > :first-child { font-size: 14px; font-weight: 300; }
-.er-libro__gancho > :last-child { font-size: 13px; font-style: normal; font-weight: 300; }
+/* Antes era flex-column (las dos frases siempre partidas en 2 líneas) o flex-row con
+   wrap (que, si la tarjeta no tenía sitio, volvía a partirlas en 2 "bloques"). Con
+   "display:block" + hijos "inline" son un único párrafo fluido: van en la misma línea
+   cuando caben y, si no caben, se parten por palabras como un texto normal, no por frase. */
+.er-libro__gancho { display: block; }
+.er-libro__gancho > div { display: inline; font-size: 13px; font-weight: 300; font-style: normal; }
 .er-libro__botones { display: flex; flex-wrap: wrap; gap: 10px; align-self: end; }
 .er-libro .btn { transition: transform .2s ease; }
 .er-libro .btn:hover, .er-libro .btn:focus-visible {
