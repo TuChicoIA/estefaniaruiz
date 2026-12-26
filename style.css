@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.76.0
+Version: 0.77.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -668,12 +668,19 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 	.er-header.is-menu-abierto .er-cart-anchor .er-cell { flex: 1; }
 	.er-mini-cart { width: calc(100vw - 32px); right: 16px; }
 
-	.er-netflix { grid-template-columns: 1fr; }
-	.er-netflix__media { padding: 20px; }
-	.er-netflix__texto { padding: 16px 24px 32px; gap: 18px; }
-	.er-netflix__texto .btn { align-self: center; }
-	.er-netflix__texto .er-netflix__botones { justify-content: center; align-self: center; }
-	.er-netflix__fecha { font-size: 32px; }
+	/* Orden en vertical: primero la frase "Próximamente en Netflix", luego el vídeo, luego el
+	   resto del texto. El ".lbl" vive dentro de ".er-netflix__texto"; con "display:contents" se
+	   promociona a hijo directo de ".er-netflix" (como el resto del texto) para poder darle su
+	   propio "order" sin tocar el HTML. */
+	.er-netflix { grid-template-columns: 1fr; padding: 16px 24px 32px; gap: 18px; }
+	.er-netflix__texto { display: contents; }
+	.er-netflix > .lbl { order: 1; }
+	.er-netflix__media { order: 2; padding: 20px; }
+	.er-netflix__fecha { order: 3; font-size: 32px; }
+	.er-netflix__parrafo { order: 4; }
+	.er-netflix__botones { order: 5; }
+	.er-netflix .btn { align-self: center; }
+	.er-netflix__botones { justify-content: center; align-self: center; }
 
 	.er-libros__grid { grid-template-columns: 1fr; }
 	.er-libro { border-left: 0; border-top: 1px solid var(--tinta); }
@@ -746,7 +753,10 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 	}
 	.er-footer-m__fila:first-child { border-top: 0; padding: 28px 20px 18px; }
 	.er-footer-m__fila--logo + .er-footer-m__fila { border-top: 0; }
-	.er-footer-m__fila--logo img { height: 150px; width: auto; }
+	/* El reset global "img{display:block}" hace que "text-align:center" en la fila no sirva de
+	   nada para centrar la imagen (eso solo centra contenido inline); por eso el sello se veía
+	   pegado al lateral en vez de centrado. Con "margin:0 auto" sí se centra un bloque. */
+	.er-footer-m__fila--logo img { height: 150px; width: auto; margin: 0 auto; }
 	.er-footer-m__fila--enlaces,
 	.er-footer-m__fila--social,
 	.er-footer-m__fila--legal {
@@ -1035,7 +1045,11 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 	.er-tienda-slider__viewport { position: static; inset: auto; }
 	.er-tienda-slider__slide { position: relative; inset: auto; flex-direction: column; align-items: stretch; padding: 32px 20px; opacity: 1; visibility: visible; pointer-events: auto; display: none; }
 	.er-tienda-slider__slide.is-active { display: flex; }
-	.er-tienda-slider__portada { flex-basis: auto; width: 60vw; align-self: center; }
+	.er-tienda-slider__portada { flex-basis: auto; width: 30vw; align-self: center; }
+	/* La foto de Estefanía con los libros (slide 2) hereda la escala de escritorio
+	   (scale 1.56 + un desplazamiento de -100px para recentrarla ahí); en móvil, con la mitad
+	   de escala, ese desplazamiento ya no tiene sentido: se quita para que quede centrada. */
+	.er-tienda-slider__portada--foto { flex-basis: 160px; transform: scale(.78); }
 	.er-tienda-slider__info { width: 100%; max-width: 100%; }
 	.er-tienda-slider__botones { flex-wrap: wrap; }
 	.er-tienda-slider__botones .btn { flex: 1 1 140px; }
@@ -1044,8 +1058,13 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 	.er-tienda-carrusel .er-libro { flex-basis: 78vw; }
 	.er-faq { flex-direction: column; padding: 32px 20px; gap: 24px; }
 	.er-faq__cabecera { align-items: center; text-align: center; }
-	.er-faq__titulo-a { font-size: 48px; }
-	.er-faq__titulo-b { margin: 2px 0 0; font-size: 56px; }
+	/* "Preguntas" / "frecuentes" en una sola línea ("Preguntas frecuentes"), no en 2 filas: fila
+	   en vez de columna, sin el giro ni el margen-izquierdo que las desplazaba para el apilado.
+	   El tamaño usa clamp() para que siempre quepa en el ancho del dispositivo sin quedarse
+	   pequeño de más: en los móviles más estrechos usa el mínimo, en el resto escala con el
+	   ancho (6vw) hasta un tope. */
+	.er-faq__titulo { flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: 0 10px; }
+	.er-faq__titulo-a, .er-faq__titulo-b { margin: 0; line-height: 1; transform: none; font-size: clamp(22px, 6vw, 32px); }
 	.er-faq__intro { max-width: none; }
 	.er-faq__botones { justify-content: center; gap: 10px; }
 	.er-faq__botones .btn { flex: 0 1 auto; min-height: 36px; padding: 0 18px; font-size: 11px; }
@@ -1275,6 +1294,9 @@ select.ul { appearance: none; cursor: pointer; }
 	.er-contacto-hero__acordeon { display: none; }
 	.er-contacto-hero__info { flex: 1 1 100%; border-left: 0; }
 
+	/* "Estefanía Ruiz" en una sola línea en vez de 2 (eso se queda solo para escritorio). */
+	.er-contacto-hero__titulo { flex-direction: row; flex-wrap: wrap; gap: 0 12px; }
+
 	/* Árbol de fondo de testimonios: anclado por abajo (bottom) en vez de por arriba (top),
 	   igual que las nubes del hero, para que no flote a media altura cuando la fila es más
 	   baja que en escritorio. */
@@ -1326,16 +1348,20 @@ select.ul { appearance: none; cursor: pointer; }
 	.er-footer__col--logo img { height: 130px; }
 
 	/* Home / Netflix: una sola columna (vídeo, titular, párrafo, botones), como en móvil. */
-	.er-netflix { grid-template-columns: 1fr; }
-	.er-netflix__media { padding: 24px; }
-	.er-netflix__texto { padding: 24px 32px 40px; gap: 20px; align-items: center; text-align: center; }
-	.er-netflix__texto .er-netflix__botones { justify-content: center; }
-	.er-netflix__fecha { font-size: 38px; }
+	/* Mismo orden que en móvil: frase "Próximamente en Netflix" primero, luego el vídeo. */
+	.er-netflix { grid-template-columns: 1fr; padding: 24px 32px 40px; gap: 20px; align-items: center; text-align: center; }
+	.er-netflix__texto { display: contents; }
+	.er-netflix > .lbl { order: 1; }
+	.er-netflix__media { order: 2; padding: 24px; }
+	.er-netflix__fecha { order: 3; font-size: 38px; }
+	.er-netflix__parrafo { order: 4; }
+	.er-netflix__botones { order: 5; justify-content: center; }
 
 	/* Mis libros / FAQ: una sola columna (título, párrafo, acordeón, botones al final). */
 	.er-faq { flex-direction: column; align-items: center; text-align: center; padding: 48px 24px; gap: 24px; }
 	.er-faq__cabecera { display: contents; } /* promueve titulo/intro/botones a hijos directos de .er-faq para poder reordenarlos con order */
-	.er-faq__titulo { order: 1; align-items: center; }
+	.er-faq__titulo { order: 1; flex-direction: row; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 0 10px; }
+	.er-faq__titulo-a, .er-faq__titulo-b { margin: 0; line-height: 1; transform: none; font-size: clamp(28px, 5vw, 40px); }
 	.er-faq__intro { order: 2; max-width: 520px; }
 	.er-faq__lista { order: 3; width: 100%; flex: 0 0 auto; }
 	.er-faq__botones { order: 4; justify-content: center; }
