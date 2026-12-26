@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 0.94.0
+Version: 0.95.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -854,7 +854,11 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
    coincide siempre con el de .er-hero2, pase lo que pase con su alto real (p.ej. si entra en
    juego el min-height), igual que se hizo con las nubes. */
 .er-hero2__foto { position: absolute; left: 54vw; top: 2vw; bottom: 0; width: 30vw; height: auto; overflow: hidden; z-index: 2; }
-.er-hero2__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
+/* "contain", no "cover": la foto es un recorte con fondo transparente (no un rectangulo que
+   deba rellenar el hueco), asi que no hay que recortarla por los lados para que quepa — se ve
+   siempre entera, apoyada abajo (igual que las nubes), encogiendose o creciendo segun el ancho
+   o alto disponible en cada breakpoint. */
+.er-hero2__foto img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; display: block; }
 .er-hero2__parrafo { width: min(540px, 38vw); margin: 0 0 32px; font-size: 17px; line-height: 1.55; font-weight: 300; }
 .er-hero2__botones { display: flex; gap: 14px; }
 .er-hero2__nubes { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
@@ -1296,7 +1300,7 @@ select.ul { appearance: none; cursor: pointer; }
 		width: 100%;
 		max-width: 360px;
 		height: auto;
-		aspect-ratio: 3 / 4;
+		aspect-ratio: 1785 / 2000;
 	}
 	.er-hero2__guion { order: 3; position: static; width: 70%; max-width: 280px; }
 	.er-hero2__parrafo { order: 4; position: static; width: 100%; max-width: 440px; text-align: center; }
@@ -1357,10 +1361,10 @@ select.ul { appearance: none; cursor: pointer; }
 	.er-hero2__foto {
 		order: 0;
 		position: absolute;
-		left: 54vw;
+		left: 51vw;
 		top: 2vw;
 		bottom: 0;
-		width: 30vw;
+		width: 45vw;
 		max-width: none;
 		height: auto;
 		aspect-ratio: auto;
