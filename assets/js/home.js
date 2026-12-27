@@ -227,7 +227,12 @@
 
 		var arrastrando = false, arrastreInicioX = 0, arrastreBase = 0, arrastreDelta = 0;
 		track.addEventListener('pointerdown', function (e) {
-			if (e.pointerType === 'touch' || moviendo || !n) return;
+			/* Si el puntero baja sobre un enlace o boton (p.ej. "Añadir" al carrito), no lo
+			   capturamos: "setPointerCapture" de mas abajo redirige TODO el gesto (incluido el
+			   click nativo) al track, y el enlace deja de navegar aunque no haya habido arrastre
+			   real. Dejamos pasar el click de siempre; el arrastre del carrusel sigue funcionando
+			   en cualquier otro punto de la tarjeta. */
+			if (e.pointerType === 'touch' || moviendo || !n || e.target.closest('a, button')) return;
 			arrastrando = true;
 			arrastreInicioX = e.clientX;
 			arrastreBase = -indice * paso();
