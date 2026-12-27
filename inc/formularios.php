@@ -87,7 +87,33 @@ function er_manejar_suscripcion() {
         $email, $nombre, $provincia, $origen, current_time('mysql')
     ));
 
+    if ($origen === 'club_cartas') {
+        er_suscribir_en_substack($email);
+    } else {
+        er_enviar_confirmacion_newsletter($email, $nombre);
+    }
+
     er_respuesta_json(true, '¡Gracias! Ya estás dentro.');
+}
+
+/* Da de alta el email en Substack (la cuenta real de Estefanía), ademas de guardarlo
+   aqui: es el mismo endpoint publico que usa el propio formulario embebido de Substack,
+   asi la carta de bienvenida y los envios dominicales los sigue mandando Substack. Un
+   fallo aqui no debe romper la suscripcion local, por eso no se comprueba la respuesta. */
+function er_suscribir_en_substack($email) {
+    wp_remote_post('https://estefanaruiz.substack.com/api/v1/free', [
+        'timeout' => 5,
+        'blocking' => false,
+        'body' => ['email' => $email, 'first_url' => home_url('/'), 'first_referrer' => home_url('/')],
+    ]);
+}
+
+/* Email de confirmacion para quien se apunta a la newsletter propia (seccion Contacto). */
+function er_enviar_confirmacion_newsletter($email, $nombre) {
+    $saludo = $nombre !== '' ? $nombre : 'Hola';
+    $asunto = 'Ya estás dentro de la newsletter de Estefanía Ruiz';
+    $cuerpo = "$saludo,\n\nGracias por suscribirte a la newsletter de Estefanía Ruiz. Ya tienes tu sitio reservado para las próximas novedades.\n\nUn abrazo,\nEstefanía";
+    wp_mail($email, $asunto, $cuerpo);
 }
 add_action('wp_ajax_er_suscribir', 'er_manejar_suscripcion');
 add_action('wp_ajax_nopriv_er_suscribir', 'er_manejar_suscripcion');

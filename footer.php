@@ -16,6 +16,7 @@
         <div class="er-footer__col er-footer__col--sigueme er-footer__col--divisor">
             <div class="lbl">Sígueme</div>
             <div class="er-footer__enlaces er-footer__enlaces--social">
+                <a href="https://estefanaruiz.substack.com" target="_blank" rel="noopener">Substack</a>
                 <a href="#">Instagram</a>
                 <a href="#">YouTube</a>
                 <a href="#">TikTok</a>
@@ -40,6 +41,7 @@
             <a href="<?php echo esc_url(home_url('/contacto/')); ?>">Contacto</a>
         </div>
         <div class="er-footer-m__fila er-footer-m__fila--social">
+            <a href="https://estefanaruiz.substack.com" target="_blank" rel="noopener">Substack</a>
             <a href="#">Instagram</a>
             <a href="#">YouTube</a>
             <a href="#">TikTok</a>
