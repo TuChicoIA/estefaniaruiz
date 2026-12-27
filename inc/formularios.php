@@ -90,7 +90,7 @@ function er_manejar_suscripcion() {
     if ($origen === 'club_cartas') {
         er_suscribir_en_substack($email);
     } else {
-        er_enviar_confirmacion_newsletter($email, $nombre);
+        er_suscribir_en_mailpoet($email, $nombre);
     }
 
     er_respuesta_json(true, '¡Gracias! Ya estás dentro.');
@@ -108,12 +108,28 @@ function er_suscribir_en_substack($email) {
     ]);
 }
 
-/* Email de confirmacion para quien se apunta a la newsletter propia (seccion Contacto). */
-function er_enviar_confirmacion_newsletter($email, $nombre) {
-    $saludo = $nombre !== '' ? $nombre : 'Hola';
-    $asunto = 'Ya estás dentro de la newsletter de Estefanía Ruiz';
-    $cuerpo = "$saludo,\n\nGracias por suscribirte a la newsletter de Estefanía Ruiz. Ya tienes tu sitio reservado para las próximas novedades.\n\nUn abrazo,\nEstefanía";
-    wp_mail($email, $asunto, $cuerpo);
+/* Newsletter propia (seccion Contacto): se gestiona con MailPoet, que ya trae su
+   propio correo de confirmacion (doble opt-in) y el panel de suscriptores/campañas.
+   La tabla er_suscriptores de arriba sigue guardando el aviso tambien, por si acaso,
+   pero el alta y la comunicacion real viven en MailPoet. */
+function er_suscribir_en_mailpoet($email, $nombre) {
+    if (!class_exists('\MailPoet\API\API')) {
+        return; // MailPoet no esta activo: nos quedamos solo con la tabla propia.
+    }
+    global $wpdb;
+    $lista = $wpdb->get_var("SELECT id FROM {$wpdb->prefix}mailpoet_segments WHERE type = 'default' LIMIT 1");
+    if (!$lista) {
+        return;
+    }
+    try {
+        \MailPoet\API\API::MP('v1')->addSubscriber(
+            ['email' => $email, 'first_name' => $nombre],
+            [(int) $lista],
+            ['send_confirmation_email' => true]
+        );
+    } catch (\Exception $e) {
+        // Ya suscrito u otro fallo de MailPoet: no debe romper el formulario para el usuario.
+    }
 }
 add_action('wp_ajax_er_suscribir', 'er_manejar_suscripcion');
 add_action('wp_ajax_nopriv_er_suscribir', 'er_manejar_suscripcion');
