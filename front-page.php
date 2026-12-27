@@ -118,7 +118,7 @@
             <h2 class="er-conectamos__bio-titulo">Mi historia</h2>
             <div class="er-historia__luna" aria-hidden="true"><span></span></div>
             <div class="er-historia__cuerpo">
-                <p>Me llamo Estefanía Ruiz, nací en Almería y siempre he sentido que llegué tarde a mi época. Amo la historia, la fotografía analógica, las piedras naturales y creo en el poder de las energías y la luna llena. Me fascinan las conexiones instantáneas, el erotismo, las mentes brillantes y las pelis basadas en hechos reales de Antena 3. Escribo cartas que nunca envío, aunque ahora tengo un Club de Cartas y mando una cada domingo.</p>
+                <p>Me llamo Estefanía Ruiz, nací en Almería y siempre he sentido que llegué tarde a mi época. Amo la historia, la fotografía analógica, las piedras naturales y creo en el poder de las energías y la luna llena. Me fascinan las conexiones instantáneas, el erotismo, las mentes brillantes y las pelis basadas en hechos reales de Antena 3. Escribo cartas que nunca envío, aunque ahora tengo un Club de Cartas y te sorprendo con alguna de vez en cuando.</p>
                 <p>Estudié Derecho y Administración de Empresas, e hice un máster en Marketing, pero mi verdadera pasión siempre fue escribir de madrugada. Gracias a Penguin Random House y Suma de Letras, mi primera novela, <em>Los secretos de la cortesana</em>, se convirtió en un bestseller. De niña cruzaba la calle desde Ocio, la tienda de mis padres, y me perdía en la librería de enfrente, imaginando mi nombre en una portada sin saber que aquello era un sueño. Ahora lo sé. Y Netflix ha comprado los derechos para convertirla en serie: Julia y Gonzalo cobrarán vida en pantalla.</p>
             </div>
         </div>
@@ -126,7 +126,7 @@
             <div class="er-stamp">
                 <div class="lbl">Club de cartas</div>
                 <h3 class="serif">¿Te atreves a unirte?</h3>
-                <p>Mi amor por lo que ya fue me hace añorar cuando todo podía escribirse en una carta. Desde pequeña escribía cartas que nunca enviaba, hasta ahora. Por eso creé el Club de Cartas: un lugar para recuperar ese hábito olvidado. Cada domingo recibirás en tu email una carta que nunca me atreví a enviar, o la de algún invitado especial.</p>
+                <p>Mi amor por lo que ya fue me hace añorar cuando todo podía escribirse en una carta. Desde pequeña escribía cartas que nunca enviaba, hasta ahora. Por eso creé el Club de Cartas: un lugar para recuperar ese hábito olvidado. Recibirás en tu email una carta que nunca me atreví a enviar, o la de algún invitado especial.</p>
                 <form class="er-ajax-form" data-accion="suscribir" data-origen="club_cartas">
                     <input type="text" name="web" class="er-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
                     <label><span class="fl">Email</span><input class="ul" type="email" name="email" required></label>

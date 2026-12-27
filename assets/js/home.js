@@ -355,7 +355,14 @@
 	mas.innerHTML = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 7l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 	cuerpo.appendChild(mas);
 
+	/* En iOS, hacer scroll oculta/muestra la barra de direcciones y eso dispara "resize" (cambia
+	   el alto del viewport) aunque el usuario no haya tocado nada. Sin esta bandera, "actualizar()"
+	   volvia a comprobar la altura y plegaba otra vez la seccion justo cuando el usuario intentaba
+	   seguir leyendo con el dedo. */
+	var expandido = false;
+
 	function actualizar() {
+		if (expandido) return;
 		if (!window.matchMedia('(max-width: 767px)').matches) {
 			cuerpo.classList.remove('is-clamped');
 			mas.classList.remove('is-visible');
@@ -371,6 +378,7 @@
 	}
 
 	mas.addEventListener('click', function () {
+		expandido = true;
 		cuerpo.classList.remove('is-clamped');
 		mas.classList.remove('is-visible');
 	});
