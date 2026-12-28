@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 1.13.0
+Version: 1.13.1
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -1080,7 +1080,7 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 	/* La foto de Estefanía con los libros (slide 2) hereda la escala de escritorio
 	   (scale 1.56 + un desplazamiento de -100px para recentrarla ahí); en móvil, con la mitad
 	   de escala, ese desplazamiento ya no tiene sentido: se quita para que quede centrada. */
-	.er-tienda-slider__portada--foto { flex-basis: 208px; transform: scale(1.01); }
+	.er-tienda-slider__portada--foto { flex-basis: 208px; transform: scale(2.02); margin: 60px 0; }
 	.er-oculto-tactil { display: none; }
 	.er-tienda-slider__info { width: 100%; max-width: 100%; }
 	.er-tienda-slider__botones { flex-wrap: wrap; }
@@ -1212,9 +1212,10 @@ select.ul { appearance: none; cursor: pointer; }
 .er-popup-newsletter[hidden] { display: none; }
 .er-popup-newsletter { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 24px; }
 .er-popup-newsletter__fondo { position: absolute; inset: 0; background: rgba(13, 43, 42, .55); }
-.er-popup-newsletter__caja { position: relative; width: 100%; max-width: 460px; max-height: calc(100vh - 48px); overflow-y: auto; background: var(--celeste); padding: 36px 32px; }
+.er-popup-newsletter__caja { position: relative; width: 100%; max-width: 460px; max-height: calc(100vh - 48px); background: var(--celeste); padding: 36px 32px; }
+.er-popup-newsletter__scroll { max-height: calc(100vh - 48px - 72px); overflow-y: auto; }
 .er-popup-newsletter .er-newsletter { background: none; padding: 0; }
-.er-popup-newsletter__cerrar { position: absolute; top: 14px; right: 14px; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #bad9b5; border: 0; font-size: 18px; line-height: 1; color: var(--tinta); cursor: pointer; padding: 0; }
+.er-popup-newsletter__cerrar { position: absolute; top: 14px; right: 14px; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #bad9b5; border: 0; font-size: 20px; line-height: 1; color: var(--tinta); cursor: pointer; padding: 0; }
 .er-popup-newsletter .er-newsletter__intro { font-size: 13px; line-height: 1.6; margin: 10px 0 20px; }
 .er-popup-newsletter .er-hp { position: absolute; left: -9999px; }
 @media (max-width: 480px) {
