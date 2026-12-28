@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 1.11.1
+Version: 1.12.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -1207,6 +1207,17 @@ select.ul { appearance: none; cursor: pointer; }
 	.er-cookies { width: calc(100% - 24px); bottom: 12px; padding: 20px; }
 	.er-cookies__botones { justify-content: stretch; }
 	.er-cookies__botones .btn { flex: 1 1 auto; }
+}
+
+.er-popup-newsletter[hidden] { display: none; }
+.er-popup-newsletter { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.er-popup-newsletter__fondo { position: absolute; inset: 0; background: rgba(13, 43, 42, .55); }
+.er-popup-newsletter__caja { position: relative; width: 100%; max-width: 460px; max-height: calc(100vh - 48px); overflow-y: auto; background: var(--arena); border: 1px solid var(--tinta); padding: 36px 32px; }
+.er-popup-newsletter__cerrar { position: absolute; top: 12px; right: 16px; background: none; border: 0; font-size: 26px; line-height: 1; color: var(--tinta); cursor: pointer; padding: 4px 8px; }
+.er-popup-newsletter .er-newsletter__intro { font-size: 13px; line-height: 1.6; margin: 10px 0 20px; }
+.er-popup-newsletter .er-hp { position: absolute; left: -9999px; }
+@media (max-width: 480px) {
+	.er-popup-newsletter__caja { padding: 28px 20px; }
 }
 
 @media (max-width: 767px) {

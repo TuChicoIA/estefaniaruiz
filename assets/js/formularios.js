@@ -34,6 +34,7 @@
                     }
                     if (data.ok) {
                         form.reset();
+                        form.dispatchEvent(new CustomEvent('er:formulario-ok', { bubbles: true }));
                     }
                 })
                 .catch(function () {

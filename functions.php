@@ -156,3 +156,4 @@ require get_theme_file_path('inc/formularios.php');
 require get_theme_file_path('inc/cookies.php');
 require get_theme_file_path('inc/seo.php');
 require get_theme_file_path('inc/dedicatoria.php');
+require get_theme_file_path('inc/newsletter-popup.php');
