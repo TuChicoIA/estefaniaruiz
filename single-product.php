@@ -163,7 +163,7 @@
     </div>
 
     <div id="panel-condiciones" class="er-ficha-tabs__panel" data-panel="condiciones" role="tabpanel" aria-labelledby="tab-condiciones">
-        <p>Los pedidos se envían a Península e Islas Baleares (3,50 €, entre 24 y 72 horas laborables). Dispones de 14 días desde la recepción para desistir de la compra sin necesidad de justificación, salvo en ejemplares con dedicatoria personalizada, que por ser un bien personalizado no admiten devolución. El pago se realiza con tarjeta, Apple Pay, Google Pay o Klarna. Si quieres consultarlo, te aconsejamos leer la <a href="<?php echo esc_url(home_url('/legal/condiciones-de-venta/')); ?>">condición de venta completa aquí</a>.</p>
+        <p>Los pedidos se envían a Península (3,70 €, entre 24 y 72 horas laborables). Dispones de 14 días desde la recepción para desistir de la compra sin necesidad de justificación, salvo en ejemplares con dedicatoria personalizada, que por ser un bien personalizado no admiten devolución. El pago se realiza con tarjeta, Apple Pay, Google Pay o Klarna. Si quieres consultarlo, te aconsejamos leer la <a href="<?php echo esc_url(home_url('/legal/condiciones-de-venta/')); ?>">condición de venta completa aquí</a>.</p>
     </div>
 
     <?php if ($er_formatos_producto) : ?>
