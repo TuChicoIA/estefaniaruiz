@@ -41,7 +41,7 @@ add_action('wp_footer', function () {
         </div>
     </div>
     <?php
-}, 25);
+}, 5);
 
 add_action('wp_enqueue_scripts', function () {
     if (is_page('contacto')) {
