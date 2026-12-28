@@ -2,7 +2,7 @@
 <footer class="er-footer">
     <div class="er-footer__columnas">
         <div class="er-footer__col er-footer__col--logo er-footer__col--divisor">
-            <img src="<?php echo esc_url(get_theme_file_uri('assets/img/ovalo-estef.webp')); ?>" alt="Estefanía Ruiz" loading="lazy">
+            <img src="<?php echo esc_url(get_theme_file_uri('assets/img/ovalo-estef.webp')); ?>" alt="Estefanía Ruiz" loading="lazy" width="1418" height="2479">
         </div>
         <div class="er-footer__col er-footer__col--contacto">
             <div class="lbl">Contacto</div>
@@ -33,7 +33,7 @@
 
     <nav class="er-footer-m" aria-label="Pie de página">
         <div class="er-footer-m__fila er-footer-m__fila--logo">
-            <img src="<?php echo esc_url(get_theme_file_uri('assets/img/ovalo-estef.webp')); ?>" alt="Estefanía Ruiz" loading="lazy">
+            <img src="<?php echo esc_url(get_theme_file_uri('assets/img/ovalo-estef.webp')); ?>" alt="Estefanía Ruiz" loading="lazy" width="1418" height="2479">
         </div>
         <div class="er-footer-m__fila er-footer-m__fila--enlaces">
             <a href="<?php echo esc_url(home_url('/#conectamos')); ?>">Newsletter</a>

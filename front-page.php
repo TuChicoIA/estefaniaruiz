@@ -12,14 +12,14 @@
                 <div class="er-netflix__video" data-youtube-id="-SwLA7zjSyw">
                     <div class="er-netflix__player"></div>
                     <button class="er-netflix__play" type="button" aria-label="Reproducir vídeo">
-                        <img class="er-netflix__poster" src="<?php echo esc_url(get_theme_file_uri('assets/img/secretos-cortesana.webp')); ?>" alt="Fotograma de la serie" loading="lazy">
+                        <img class="er-netflix__poster" src="<?php echo esc_url(get_theme_file_uri('assets/img/secretos-cortesana.webp')); ?>" alt="Fotograma de la serie" loading="lazy" width="1024" height="576">
                         <span class="er-netflix__playicon-bg" aria-hidden="true"></span>
                         <span class="er-netflix__playicon" aria-hidden="true"></span>
                     </button>
                 </div>
             </div>
-            <img class="er-netflix__relieve" src="<?php echo esc_url(get_theme_file_uri('assets/img/abertura2.png')); ?>" alt="" aria-hidden="true" loading="lazy">
-            <img class="er-netflix__relieve" src="<?php echo esc_url(get_theme_file_uri('assets/img/relieve2.png')); ?>" alt="" aria-hidden="true" loading="lazy">
+            <img class="er-netflix__relieve" src="<?php echo esc_url(get_theme_file_uri('assets/img/abertura2.png')); ?>" alt="" aria-hidden="true" loading="lazy" width="2736" height="1556">
+            <img class="er-netflix__relieve" src="<?php echo esc_url(get_theme_file_uri('assets/img/relieve2.png')); ?>" alt="" aria-hidden="true" loading="lazy" width="2736" height="1556">
         </div>
     </div>
     <div class="er-netflix__texto er-reveal er-reveal--d1">
@@ -66,7 +66,7 @@
     ];
     ?>
     <div class="er-testimonios__fondo" aria-hidden="true">
-        <img class="er-arbol er-arbol--testimonios" src="<?php echo esc_url(get_theme_file_uri('assets/img/testimonios-arbol.svg')); ?>" alt="" loading="lazy">
+        <img class="er-arbol er-arbol--testimonios" src="<?php echo esc_url(get_theme_file_uri('assets/img/testimonios-arbol.svg')); ?>" alt="" loading="lazy" width="1492" height="1368">
     </div>
     <div class="er-testimonios__viewport er-reveal">
         <div class="er-testimonios__track" data-er-carrusel>
@@ -106,12 +106,12 @@
     </div>
     <div class="er-conectamos__cuerpo" data-er-reveal>
         <div class="er-historia__flotantes" aria-hidden="true">
-            <img class="er-flot er-flot--foto" src="<?php echo esc_url(get_theme_file_uri('assets/img/historia-foto.webp')); ?>" alt="" loading="lazy">
-            <img class="er-flot er-flot--piedra-verde" src="<?php echo esc_url(get_theme_file_uri('assets/img/piedra-verde.webp')); ?>" alt="" loading="lazy">
-            <img class="er-flot er-flot--piedra-morada" src="<?php echo esc_url(get_theme_file_uri('assets/img/piedra-morada.webp')); ?>" alt="" loading="lazy">
-            <img class="er-flot er-flot--piedra-amarilla" src="<?php echo esc_url(get_theme_file_uri('assets/img/piedra-amarilla.webp')); ?>" alt="" loading="lazy">
-            <img class="er-flot er-flot--carta" src="<?php echo esc_url(get_theme_file_uri('assets/img/historia-carta.webp')); ?>" alt="" loading="lazy">
-            <img class="er-flot er-flot--sobre" src="<?php echo esc_url(get_theme_file_uri('assets/img/historia-sobre.webp')); ?>" alt="" loading="lazy">
+            <img class="er-flot er-flot--foto" src="<?php echo esc_url(get_theme_file_uri('assets/img/historia-foto.webp')); ?>" alt="" loading="lazy" width="400" height="582">
+            <img class="er-flot er-flot--piedra-verde" src="<?php echo esc_url(get_theme_file_uri('assets/img/piedra-verde.webp')); ?>" alt="" loading="lazy" width="494" height="482">
+            <img class="er-flot er-flot--piedra-morada" src="<?php echo esc_url(get_theme_file_uri('assets/img/piedra-morada.webp')); ?>" alt="" loading="lazy" width="447" height="483">
+            <img class="er-flot er-flot--piedra-amarilla" src="<?php echo esc_url(get_theme_file_uri('assets/img/piedra-amarilla.webp')); ?>" alt="" loading="lazy" width="494" height="482">
+            <img class="er-flot er-flot--carta" src="<?php echo esc_url(get_theme_file_uri('assets/img/historia-carta.webp')); ?>" alt="" loading="lazy" width="1333" height="2000">
+            <img class="er-flot er-flot--sobre" src="<?php echo esc_url(get_theme_file_uri('assets/img/historia-sobre.webp')); ?>" alt="" loading="lazy" width="1112" height="1178">
         </div>
         <div class="er-conectamos__bio">
             <div class="lbl">Sobre mí</div>

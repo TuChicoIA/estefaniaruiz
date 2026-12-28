@@ -15,7 +15,7 @@ $er_mod = isset($args['er_carrusel_mod']) ? ' ' . $args['er_carrusel_mod'] : '';
         ?>
         <article class="er-libro" data-categoria="<?php echo esc_attr($item['categoria']); ?>">
             <a href="<?php echo esc_url($p->get_permalink()); ?>">
-                <img class="er-libro__portada" src="<?php echo esc_url(er_portada_producto($p)); ?>" alt="Portada de <?php echo esc_attr($p->get_name()); ?>" loading="lazy">
+                <img class="er-libro__portada" src="<?php echo esc_url(er_portada_producto($p)); ?>" alt="Portada de <?php echo esc_attr($p->get_name()); ?>" loading="lazy" width="400" height="600">
             </a>
             <h3 class="serif"><a href="<?php echo esc_url($p->get_permalink()); ?>"><?php echo esc_html($p->get_name()); ?></a></h3>
             <div class="er-libro__precio">
@@ -37,7 +37,7 @@ $er_mod = isset($args['er_carrusel_mod']) ? ' ' . $args['er_carrusel_mod'] : '';
         </article>
         <?php endforeach; ?>
         <article class="er-libro er-libro--proximamente" data-categoria="saga-cortesana">
-            <img class="er-libro__portada" src="<?php echo esc_url(get_theme_file_uri('assets/img/portada-monteros.jpg')); ?>" alt="Portada de Los secretos de los Monteros" loading="lazy">
+            <img class="er-libro__portada" src="<?php echo esc_url(get_theme_file_uri('assets/img/portada-monteros.jpg')); ?>" alt="Portada de Los secretos de los Monteros" loading="lazy" width="307" height="466">
             <h3 class="serif">Los secretos de los Monteros</h3>
             <div class="er-libro__precio">
                 <span>Próximamente</span>

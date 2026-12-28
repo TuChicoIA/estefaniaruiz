@@ -12,7 +12,7 @@
 
 <header class="er-header">
     <a class="er-header__logo" href="<?php echo esc_url(home_url('/')); ?>">
-        <img src="<?php echo esc_url(get_theme_file_uri('assets/img/logo.png')); ?>" alt="Estefanía Ruiz">
+        <img src="<?php echo esc_url(get_theme_file_uri('assets/img/logo.png')); ?>" alt="Estefanía Ruiz" width="396" height="78">
     </a>
     <nav class="er-header__nav" aria-label="Navegación principal">
         <a class="er-cell" href="<?php echo esc_url(home_url('/mis-libros/')); ?>">Mis libros</a>
