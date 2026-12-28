@@ -90,6 +90,16 @@ add_action('wp_head', function () {
     echo '<meta name="twitter:image" content="' . esc_url($imagen) . '">' . "\n";
 
     if (is_front_page()) {
+        $er_redes = [
+            'https://estefanaruiz.substack.com',
+            'https://www.instagram.com/estefaniaruiz/',
+            'https://www.youtube.com/@soyestefaniaruiz',
+            'https://www.tiktok.com/@soyestefaniaruiz',
+            'https://www.facebook.com/profile.php?id=100027199347301',
+            'https://www.goodreads.com/author/show/22904887.Estefan_a_Ruiz',
+            'https://pin.it/4Vzupr37M',
+        ];
+
         $persona = [
             '@context' => 'https://schema.org',
             '@type' => 'Person',
@@ -97,11 +107,27 @@ add_action('wp_head', function () {
             'url' => home_url('/'),
             'image' => $imagen,
             'jobTitle' => 'Escritora',
-            'sameAs' => array_values(array_filter([
-                home_url('/mis-libros/'),
-            ])),
+            'sameAs' => $er_redes,
         ];
         echo '<script type="application/ld+json">' . wp_json_encode($persona) . '</script>' . "\n";
+
+        $organizacion = [
+            '@context' => 'https://schema.org',
+            '@type' => 'Organization',
+            'name' => get_bloginfo('name'),
+            'url' => home_url('/'),
+            'logo' => get_theme_file_uri('assets/img/logo.png'),
+            'sameAs' => $er_redes,
+        ];
+        echo '<script type="application/ld+json">' . wp_json_encode($organizacion) . '</script>' . "\n";
+
+        $sitio = [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebSite',
+            'name' => get_bloginfo('name'),
+            'url' => home_url('/'),
+        ];
+        echo '<script type="application/ld+json">' . wp_json_encode($sitio) . '</script>' . "\n";
     }
 
     if (is_singular('product')) {
