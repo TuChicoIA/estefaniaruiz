@@ -17,12 +17,12 @@
             <div class="lbl">Sígueme</div>
             <div class="er-footer__enlaces er-footer__enlaces--social">
                 <a href="https://estefanaruiz.substack.com" target="_blank" rel="noopener">Substack</a>
-                <a href="#">Instagram</a>
-                <a href="#">YouTube</a>
+                <a href="https://www.instagram.com/estefaniaruiz/" target="_blank" rel="noopener">Instagram</a>
+                <a href="https://www.youtube.com/@soyestefaniaruiz" target="_blank" rel="noopener">YouTube</a>
                 <a href="#">TikTok</a>
-                <a href="#">Facebook</a>
-                <a href="#">Goodreads</a>
-                <a href="#">Pinterest</a>
+                <a href="https://www.facebook.com/profile.php?id=100027199347301" target="_blank" rel="noopener">Facebook</a>
+                <a href="https://www.goodreads.com/author/show/22904887.Estefan_a_Ruiz" target="_blank" rel="noopener">Goodreads</a>
+                <a href="https://pin.it/4Vzupr37M" target="_blank" rel="noopener">Pinterest</a>
             </div>
         </div>
     </div>
@@ -42,12 +42,12 @@
         </div>
         <div class="er-footer-m__fila er-footer-m__fila--social">
             <a href="https://estefanaruiz.substack.com" target="_blank" rel="noopener">Substack</a>
-            <a href="#">Instagram</a>
-            <a href="#">YouTube</a>
+            <a href="https://www.instagram.com/estefaniaruiz/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.youtube.com/@soyestefaniaruiz" target="_blank" rel="noopener">YouTube</a>
             <a href="#">TikTok</a>
-            <a href="#">Facebook</a>
-            <a href="#">Goodreads</a>
-            <a href="#">Pinterest</a>
+            <a href="https://www.facebook.com/profile.php?id=100027199347301" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://www.goodreads.com/author/show/22904887.Estefan_a_Ruiz" target="_blank" rel="noopener">Goodreads</a>
+            <a href="https://pin.it/4Vzupr37M" target="_blank" rel="noopener">Pinterest</a>
         </div>
         <div class="er-footer-m__fila er-footer-m__fila--mail">
             <a href="mailto:hola@estefaniaruiz.com">hola@estefaniaruiz.com</a>
