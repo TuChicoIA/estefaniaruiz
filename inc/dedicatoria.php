@@ -125,7 +125,9 @@ CSS;
 		filas.forEach(function (fila, i) {
 			var it = its[i], wrap = fila.querySelector('.wc-block-cart-item__wrap'), qty = fila.querySelector('.wc-block-cart-item__quantity');
 			if (!it || !wrap || !qty) { return; }
-			var caja = wrap.querySelector('.er-dedic');
+			var cajas = wrap.querySelectorAll('.er-dedic');
+			for (var j = 1; j < cajas.length; j++) { cajas[j].remove(); } // por si una carrera insertó más de una
+			var caja = cajas[0];
 			if (caja && caja.getAttribute('data-key') === it.key) { return; }
 			if (caja) { caja.remove(); }
 			if (!(it.key in guardado)) { guardado[it.key] = valorDe(it); }
