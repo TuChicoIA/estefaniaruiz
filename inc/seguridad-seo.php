@@ -43,6 +43,10 @@ add_action('send_headers', function () {
     }
     header('X-Content-Type-Options: nosniff');
     header('X-Frame-Options: SAMEORIGIN');
+
+    // De momento en modo "solo informar" (no bloquea nada) para comprobar que no rompe
+    // nada con Stripe, Klarna, Substack, etc. antes de aplicarla en serio.
+    header("Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; frame-src 'self' https:; connect-src 'self' https:; object-src 'none'; base-uri 'self';");
 });
 
 add_filter('wp_sitemaps_posts_query_args', function ($args, $post_type) {
