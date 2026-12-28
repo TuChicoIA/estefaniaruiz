@@ -38,6 +38,7 @@ add_filter('robots_txt', function ($output) {
  * así que se envían estas cabeceras de seguridad desde PHP.
  */
 add_action('send_headers', function () {
+    header_remove('X-Powered-By');
     if (is_ssl()) {
         header('Strict-Transport-Security: max-age=31536000; includeSubDomains');
     }
