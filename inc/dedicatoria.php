@@ -27,7 +27,10 @@ function er_dedicatoria_guardar( $clave, $nombre ) {
 }
 
 // Registro en la API del carrito de bloques (la usa el campo del carrito para guardar y para leer el valor).
-add_action( 'woocommerce_blocks_loaded', function () {
+// Nota: cuando el tema carga (after_setup_theme) la acción "woocommerce_blocks_loaded" de WooCommerce ya
+// se ha disparado (sucede durante plugins_loaded), así que hay que registrar directamente en vez de
+// enganchar a esa acción, o el registro llega tarde y la API devuelve "no such namespace registered".
+call_user_func( function () {
 	if ( function_exists( 'woocommerce_store_api_register_update_callback' ) ) {
 		woocommerce_store_api_register_update_callback( array(
 			'namespace' => 'er-dedicatoria',
