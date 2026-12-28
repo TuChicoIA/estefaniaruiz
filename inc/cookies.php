@@ -32,10 +32,11 @@ add_action('wp_footer', function () {
     ?>
     <div id="er-cookies" class="er-cookies" role="region" aria-label="Preferencias de cookies">
         <div class="er-cookies__vista" data-vista="simple">
-            <p>Usamos cookies técnicas, necesarias para que la tienda funcione, y cookies de estadísticas y atribución de ventas que solo activamos si las aceptas. Puedes revisarlas en los <button type="button" class="er-cookies__enlace" data-accion="ajustes">ajustes</button> o leer la <a href="<?php echo esc_url(home_url('/legal/cookies/')); ?>">Política de cookies</a>.</p>
+            <p>Usamos cookies técnicas, necesarias para que la tienda funcione, y cookies de estadísticas y atribución de ventas que solo activamos si las aceptas. Puedes leer la <a href="<?php echo esc_url(home_url('/legal/cookies/')); ?>">Política de cookies</a>.</p>
             <div class="er-cookies__botones">
-                <button type="button" class="btn" data-accion="rechazar">Rechazar</button>
-                <button type="button" class="btn btn-verde" data-accion="aceptar">Aceptar todas</button>
+                <button type="button" class="btn btn-sm" data-accion="rechazar">Rechazar</button>
+                <button type="button" class="btn btn-sm" data-accion="ajustes">Configurar</button>
+                <button type="button" class="btn btn-sm btn-verde" data-accion="aceptar">Aceptar todas</button>
             </div>
         </div>
         <form id="er-cookies-form" class="er-cookies__vista" data-vista="ajustes" hidden>
