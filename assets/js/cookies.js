@@ -1,4 +1,13 @@
 (function () {
+    ['er-cookies-reabrir', 'er-cookies-reabrir-m'].forEach(function (id) {
+        var boton = document.getElementById(id);
+        if (!boton) return;
+        boton.addEventListener('click', function () {
+            document.cookie = 'er_consent=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+            window.location.reload();
+        });
+    });
+
     var banner = document.getElementById('er-cookies');
     if (!banner) return;
 

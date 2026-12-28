@@ -28,7 +28,7 @@
     </div>
     <div class="er-footer__barra">
         <span><?php echo esc_html(date('Y')); ?> © Estefanía Ruiz</span>
-        <a href="<?php echo esc_url(home_url('/legal/aviso-legal/')); ?>">Aviso legal</a><a href="<?php echo esc_url(home_url('/legal/privacidad/')); ?>">Privacidad</a><a href="<?php echo esc_url(home_url('/legal/cookies/')); ?>">Cookies</a><a href="<?php echo esc_url(home_url('/legal/condiciones-de-venta/')); ?>">Condiciones de venta</a>
+        <a href="<?php echo esc_url(home_url('/legal/aviso-legal/')); ?>">Aviso legal</a><a href="<?php echo esc_url(home_url('/legal/privacidad/')); ?>">Privacidad</a><a href="<?php echo esc_url(home_url('/legal/cookies/')); ?>">Cookies</a><a href="<?php echo esc_url(home_url('/legal/condiciones-de-venta/')); ?>">Condiciones de venta</a><button type="button" id="er-cookies-reabrir" class="er-footer__enlace-boton">Gestionar cookies</button>
     </div>
 
     <nav class="er-footer-m" aria-label="Pie de página">
@@ -57,6 +57,7 @@
             <a href="<?php echo esc_url(home_url('/legal/privacidad/')); ?>">Privacidad</a>
             <a href="<?php echo esc_url(home_url('/legal/cookies/')); ?>">Cookies</a>
             <a href="<?php echo esc_url(home_url('/legal/condiciones-de-venta/')); ?>">Condiciones de venta</a>
+            <button type="button" id="er-cookies-reabrir-m" class="er-footer-m__enlace-boton">Gestionar cookies</button>
         </div>
         <div class="er-footer-m__fila er-footer-m__fila--copy">
             <?php echo esc_html(date('Y')); ?> © Estefanía Ruiz

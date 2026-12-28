@@ -32,7 +32,7 @@
                     <tr><td>wp_woocommerce_session_*</td><td>Esta web</td><td>Mantener tu carrito y tu pedido entre páginas</td><td>2 días</td></tr>
                     <tr><td>__stripe_mid</td><td>Stripe</td><td>Seguridad del pago y prevención del fraude</td><td>1 año</td></tr>
                     <tr><td>__stripe_sid</td><td>Stripe</td><td>Seguridad del pago y prevención del fraude</td><td>30 minutos</td></tr>
-                    <tr><td>cmplz_*, wp_consent_*</td><td>Esta web (Complianz)</td><td>Recordar si aceptaste o rechazaste las cookies y qué categorías elegiste</td><td>365 días</td></tr>
+                    <tr><td>er_consent</td><td>Esta web</td><td>Recordar si aceptaste o rechazaste las cookies y qué categorías elegiste</td><td>365 días</td></tr>
                 </tbody>
             </table>
         </div>
@@ -53,7 +53,7 @@
         <p>Automattic puede tratar datos fuera del Espacio Económico Europeo con las garantías previstas en el RGPD (ver <a href="<?php echo esc_url(home_url('/legal/privacidad/')); ?>">Política de privacidad</a>).</p>
 
         <h3>Cómo aceptar, rechazar o cambiar tu elección</h3>
-        <p>La primera vez que entras te mostramos un aviso para que aceptes, rechaces o configures las cookies que no son técnicas. Puedes cambiar de opinión cuando quieras desde la pestaña «Gestionar consentimiento» que aparece abajo a la derecha, o borrarlas desde la configuración de tu navegador.</p>
+        <p>La primera vez que entras te mostramos un aviso para que aceptes, rechaces o configures las cookies que no son técnicas. Puedes cambiar de opinión cuando quieras con el botón «Gestionar cookies» del pie de página, o borrarlas desde la configuración de tu navegador.</p>
 
         <h3>Cambios</h3>
         <p>Si añadimos nuevas cookies, actualizaremos esta política y te volveremos a pedir el consentimiento cuando haga falta.</p>
