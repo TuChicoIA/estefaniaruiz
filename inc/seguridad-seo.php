@@ -33,6 +33,18 @@ add_filter('robots_txt', function ($output) {
     return $output;
 });
 
+/*
+ * El hosting (IONOS) no aplica las directivas "Header" del .htaccess en este plan,
+ * así que se envían estas cabeceras de seguridad desde PHP.
+ */
+add_action('send_headers', function () {
+    if (is_ssl()) {
+        header('Strict-Transport-Security: max-age=31536000; includeSubDomains');
+    }
+    header('X-Content-Type-Options: nosniff');
+    header('X-Frame-Options: SAMEORIGIN');
+});
+
 add_filter('wp_sitemaps_posts_query_args', function ($args, $post_type) {
     if ($post_type !== 'page' || !function_exists('wc_get_page_id')) return $args;
     $excluir = array_filter([wc_get_page_id('cart'), wc_get_page_id('checkout'), wc_get_page_id('myaccount')]);
