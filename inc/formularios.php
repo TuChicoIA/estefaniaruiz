@@ -90,7 +90,7 @@ function er_manejar_suscripcion() {
     if ($origen === 'club_cartas') {
         er_suscribir_en_substack($email);
     } else {
-        er_suscribir_en_mailpoet($email, $nombre);
+        er_suscribir_en_mailpoet($email, $nombre, $provincia);
     }
 
     er_respuesta_json(true, '¡Gracias! Ya estás dentro.');
@@ -112,7 +112,7 @@ function er_suscribir_en_substack($email) {
    propio correo de confirmacion (doble opt-in) y el panel de suscriptores/campañas.
    La tabla er_suscriptores de arriba sigue guardando el aviso tambien, por si acaso,
    pero el alta y la comunicacion real viven en MailPoet. */
-function er_suscribir_en_mailpoet($email, $nombre) {
+function er_suscribir_en_mailpoet($email, $nombre, $provincia = '') {
     if (!class_exists('\MailPoet\API\API')) {
         return; // MailPoet no esta activo: nos quedamos solo con la tabla propia.
     }
@@ -121,9 +121,16 @@ function er_suscribir_en_mailpoet($email, $nombre) {
     if (!$lista) {
         return;
     }
+    // Campo personalizado "Provincia" en MailPoet: debe existir previamente
+    // (se crea una sola vez con addSubscriberField, no en cada suscripcion).
+    $campo_provincia = $wpdb->get_var("SELECT id FROM {$wpdb->prefix}mailpoet_custom_fields WHERE name = 'Provincia' LIMIT 1");
+    $datos = ['email' => $email, 'first_name' => $nombre];
+    if ($campo_provincia && $provincia !== '') {
+        $datos['cf_' . $campo_provincia] = $provincia;
+    }
     try {
         \MailPoet\API\API::MP('v1')->addSubscriber(
-            ['email' => $email, 'first_name' => $nombre],
+            $datos,
             [(int) $lista],
             ['send_confirmation_email' => true]
         );

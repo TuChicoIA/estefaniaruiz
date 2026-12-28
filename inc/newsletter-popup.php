@@ -35,7 +35,7 @@ add_action('wp_footer', function () {
                     </select>
                 </label>
                 <label class="er-conectamos__consentimiento"><input type="checkbox" name="acepta" required><span>Acepto recibir comunicaciones por email. Puedo darme de baja cuando quiera. Consulta la <a href="<?php echo esc_url(home_url('/legal/privacidad/')); ?>">Política de Privacidad</a>.</span></label>
-                <button class="btn er-conectamos__enviar" type="submit">Suscribirme</button>
+                <button class="btn btn-comprar er-conectamos__enviar" type="submit">Suscribirme</button>
                 <div class="er-form-msg" role="status" aria-live="polite"></div>
             </form>
         </div>
