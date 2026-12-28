@@ -47,9 +47,9 @@ add_action('send_headers', function () {
     header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
     header('Referrer-Policy: strict-origin-when-cross-origin');
 
-    // De momento en modo "solo informar" (no bloquea nada) para comprobar que no rompe
-    // nada con Stripe, Klarna, Substack, etc. antes de aplicarla en serio.
-    header("Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; frame-src 'self' https:; connect-src 'self' https:; object-src 'none'; base-uri 'self';");
+    // Verificada sin errores en consola durante todo el checkout (tarjeta, MRW, etc.):
+    // pasa de "solo informar" a aplicarse de verdad.
+    header("Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; frame-src 'self' https:; connect-src 'self' https:; object-src 'none'; base-uri 'self';");
 });
 
 add_filter('wp_sitemaps_posts_query_args', function ($args, $post_type) {
