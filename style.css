@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 1.13.1
+Version: 1.13.2
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -1074,13 +1074,13 @@ textarea.ul { min-height: 90px; padding-top: 8px; resize: none; }
 @media (max-width: 767px) {
 	.er-tienda-slider { height: auto; min-height: 0; }
 	.er-tienda-slider__viewport { position: static; inset: auto; }
-	.er-tienda-slider__slide { position: relative; inset: auto; flex-direction: column; align-items: stretch; padding: 32px 20px; opacity: 1; visibility: visible; pointer-events: auto; display: none; }
+	.er-tienda-slider__slide { position: relative; inset: auto; flex-direction: column; align-items: stretch; padding: 32px 20px 56px; opacity: 1; visibility: visible; pointer-events: auto; display: none; }
 	.er-tienda-slider__slide.is-active { display: flex; }
 	.er-tienda-slider__portada { flex-basis: auto; width: 30vw; align-self: center; }
 	/* La foto de Estefanía con los libros (slide 2) hereda la escala de escritorio
 	   (scale 1.56 + un desplazamiento de -100px para recentrarla ahí); en móvil, con la mitad
 	   de escala, ese desplazamiento ya no tiene sentido: se quita para que quede centrada. */
-	.er-tienda-slider__portada--foto { flex-basis: 208px; transform: scale(2.02); margin: 60px 0; }
+	.er-tienda-slider__portada--foto { flex-basis: 208px; transform: scale(2.02); margin: 0 0 12px; }
 	.er-oculto-tactil { display: none; }
 	.er-tienda-slider__info { width: 100%; max-width: 100%; }
 	.er-tienda-slider__botones { flex-wrap: wrap; }
