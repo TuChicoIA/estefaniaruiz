@@ -43,6 +43,7 @@ add_action('send_headers', function () {
     }
     header('X-Content-Type-Options: nosniff');
     header('X-Frame-Options: SAMEORIGIN');
+    header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
 
     // De momento en modo "solo informar" (no bloquea nada) para comprobar que no rompe
     // nada con Stripe, Klarna, Substack, etc. antes de aplicarla en serio.
