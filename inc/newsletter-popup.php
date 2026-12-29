@@ -8,10 +8,10 @@ if (!defined('ABSPATH')) {
  * (email, nombre, provincia), al mismo endpoint (er_suscribir, origen
  * "contacto"), así que llega igual a MailPoet. Aparece tras aceptar/rechazar
  * las cookies y hacer un par de scrolls; no se repite si ya se cerró o si
- * ya se suscribió (localStorage). No se muestra en la propia página Contacto.
+ * ya se suscribió (localStorage). Solo se muestra en la portada (home).
  */
 add_action('wp_footer', function () {
-    if (is_page('contacto')) {
+    if (!is_front_page()) {
         return;
     }
     ?>
@@ -46,7 +46,7 @@ add_action('wp_footer', function () {
 }, 5);
 
 add_action('wp_enqueue_scripts', function () {
-    if (is_page('contacto')) {
+    if (!is_front_page()) {
         return;
     }
     wp_enqueue_script(
