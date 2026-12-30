@@ -11,6 +11,11 @@ if (!defined('ABSPATH')) {
  * a medida con el colibri encima, solo para la accion "confirmar suscripcion".
  */
 add_action('template_redirect', function () {
+    $uri = $_SERVER['REQUEST_URI'] ?? '';
+    if (strpos($uri, 'endpoint=subscription') === false || strpos($uri, 'action=confirm') === false) {
+        return;
+    }
+
     ob_start(function ($html) {
         $mensaje_original = '<p>Sí, te hemos añadido correctamente a la lista de correo. Tendrás noticias nuestras muy pronto.</p>';
         if (strpos($html, $mensaje_original) === false) {
