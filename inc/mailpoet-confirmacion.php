@@ -9,10 +9,7 @@ if (!defined('ABSPATH')) {
  * con el colibri encima, solo para la accion "confirmar suscripcion".
  */
 add_filter('the_content', function ($content) {
-    if (!is_singular('mailpoet_page')) {
-        return $content;
-    }
-    if (!isset($_GET['endpoint'], $_GET['action']) || $_GET['endpoint'] !== 'subscription' || $_GET['action'] !== 'confirm') {
+    if (!isset($_GET['mailpoet_page'], $_GET['endpoint'], $_GET['action']) || $_GET['endpoint'] !== 'subscription' || $_GET['action'] !== 'confirm') {
         return $content;
     }
 
@@ -20,4 +17,4 @@ add_filter('the_content', function ($content) {
 
     return '<img src="' . esc_url($colibri) . '" alt="" class="er-mailpoet-colibri">'
         . '<p>Bienvenida, te has suscrito correctamente a nuestra newsletter. Muy pronto recibirás novedades sobre mis libros, adelantos exclusivos y cosas especiales que solo comparto con quienes estamos dentro.</p>';
-}, 999);
+}, PHP_INT_MAX);
