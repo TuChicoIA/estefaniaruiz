@@ -3,7 +3,7 @@ Theme Name: Estefanía Ruiz
 Theme URI: https://estefaniaruiz.com
 Author: Fran
 Description: Tema propio a medida para estefaniaruiz.com (WordPress + WooCommerce).
-Version: 1.13.5
+Version: 1.13.6
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: estefania-ruiz
@@ -1184,8 +1184,9 @@ select.ul { appearance: none; cursor: pointer; }
 }
 /* Mensajes de MailPoet (confirmar suscripcion, baja, etc.): el shortcode solo
    devuelve un <p> suelto, se centra y se agranda para que no parezca una pagina vacia. */
-body.single-mailpoet_page .er-pagina { min-height: 40vh; display: flex; align-items: center; justify-content: center; text-align: center; }
+body.single-mailpoet_page .er-pagina { min-height: 40vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 body.single-mailpoet_page .er-pagina p { font-size: 20px; max-width: 560px; }
+body.single-mailpoet_page .er-mailpoet-colibri { display: block; max-height: 80px; width: auto; margin: 0 auto 16px; }
 .er-cookies {
 	position: fixed;
 	left: 50%;
