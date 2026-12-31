@@ -19,6 +19,7 @@ function estefania_ruiz_assets() {
     wp_enqueue_script('estefania-ruiz-netflix-video', get_theme_file_uri('assets/js/netflix-video.js'), [], wp_get_theme()->get('Version'), true);
     wp_enqueue_script('estefania-ruiz-ficha-tabs', get_theme_file_uri('assets/js/ficha-tabs.js'), [], wp_get_theme()->get('Version'), true);
     wp_enqueue_script('estefania-ruiz-formularios', get_theme_file_uri('assets/js/formularios.js'), [], wp_get_theme()->get('Version'), true);
+    wp_enqueue_script('estefania-ruiz-reserva-monteros', get_theme_file_uri('assets/js/reserva-monteros.js'), [], wp_get_theme()->get('Version'), true);
     wp_enqueue_script('estefania-ruiz-cookies', get_theme_file_uri('assets/js/cookies.js'), [], wp_get_theme()->get('Version'), true);
     if (function_exists('WC')) {
         wp_enqueue_script('estefania-ruiz-mini-cart', get_theme_file_uri('assets/js/mini-cart.js'), [], wp_get_theme()->get('Version'), true);

@@ -75,7 +75,7 @@ function er_manejar_suscripcion() {
     $nombre = sanitize_text_field(wp_unslash($_POST['nombre'] ?? ''));
     $provincia = sanitize_text_field(wp_unslash($_POST['provincia'] ?? ''));
     $origen = sanitize_key($_POST['origen'] ?? 'club_cartas');
-    if (!in_array($origen, ['club_cartas', 'contacto'], true)) {
+    if (!in_array($origen, ['club_cartas', 'contacto', 'monteros'], true)) {
         $origen = 'club_cartas';
     }
 
@@ -87,12 +87,17 @@ function er_manejar_suscripcion() {
         $email, $nombre, $provincia, $origen, current_time('mysql')
     ));
 
+    // Reserva de "Los secretos de los Monteros": solo se guarda en la tabla propia
+    // (para avisar por email a mano cuando salga en marzo), sin tocar Substack ni MailPoet.
     if ($origen === 'club_cartas') {
         er_suscribir_en_substack($email);
-    } else {
+    } elseif ($origen === 'contacto') {
         er_suscribir_en_mailpoet($email, $nombre, $provincia);
     }
 
+    if ($origen === 'monteros') {
+        er_respuesta_json(true, '¡Reserva guardada! Te avisaremos por email en cuanto esté disponible.');
+    }
     er_respuesta_json(true, '¡Gracias! Ya estás dentro.');
 }
 

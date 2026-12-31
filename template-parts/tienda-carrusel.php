@@ -48,7 +48,7 @@ $er_mod = isset($args['er_carrusel_mod']) ? ' ' . $args['er_carrusel_mod'] : '';
                 <div>Disponible muy pronto.</div>
             </div>
             <div class="er-libro__botones">
-                <a class="btn" href="https://www.amazon.es/Los-secretos-Monteros-cortesana-SUMA/dp/B0HS8BFV6L/" target="_blank" rel="noopener">Guardar preventa</a>
+                <button type="button" class="btn" data-abre-reserva-monteros>Reservar</button>
             </div>
         </article>
         <?php endif; ?>
@@ -63,3 +63,24 @@ $er_mod = isset($args['er_carrusel_mod']) ? ' ' . $args['er_carrusel_mod'] : '';
     <button type="button" data-categoria="otros">Otros</button>
 </div>
 </div>
+<?php if (!did_action('er_reserva_monteros_modal')) : do_action('er_reserva_monteros_modal'); ?>
+<div id="er-popup-monteros" class="er-popup-newsletter" hidden>
+    <div class="er-popup-newsletter__fondo" data-accion-monteros="cerrar"></div>
+    <div class="er-popup-newsletter__caja" role="dialog" aria-modal="true" aria-labelledby="er-popup-monteros-h">
+        <button type="button" class="er-popup-newsletter__cerrar" data-accion-monteros="cerrar" aria-label="Cerrar">&times;</button>
+        <div class="er-popup-newsletter__scroll">
+            <form class="er-newsletter er-ajax-form" id="form-reserva-monteros" data-accion="suscribir" data-origen="monteros">
+                <div class="lbl">Próximamente</div>
+                <h2 class="serif" id="er-popup-monteros-h">Reserva tu ejemplar de Los secretos de los Monteros</h2>
+                <p class="er-newsletter__intro">Déjanos tu email y te avisamos en cuanto esté disponible, en marzo. Es solo una reserva de interés, sin ningún cargo ni compromiso de compra.</p>
+                <input type="text" name="web" class="er-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <label><span class="fl">Email</span><input class="ul" type="email" name="email" placeholder="Pon tu email..." required></label>
+                <label><span class="fl">Nombre</span><input class="ul" type="text" name="nombre" placeholder="Pon tu nombre..."></label>
+                <label class="er-conectamos__consentimiento"><input type="checkbox" name="acepta" required><span>Acepto que guardéis mi email para avisarme cuando el libro esté disponible. Consulta la <a href="<?php echo esc_url(home_url('/legal/privacidad/')); ?>">Política de Privacidad</a>.</span></label>
+                <button class="btn btn-comprar er-conectamos__enviar" type="submit">Reservar</button>
+                <div class="er-form-msg" role="status" aria-live="polite"></div>
+            </form>
+        </div>
+    </div>
+</div>
+<?php endif; ?>
