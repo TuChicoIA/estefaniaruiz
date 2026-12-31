@@ -35,7 +35,7 @@ $er_mod = isset($args['er_carrusel_mod']) ? ' ' . $args['er_carrusel_mod'] : '';
                 <a class="btn btn-comprar" href="<?php echo esc_url($p->add_to_cart_url()); ?>"><?php echo esc_html(er_boton_precio($p)); ?></a>
             </div>
         </article>
-        <?php endforeach; ?>
+        <?php if ($item['slug'] === 'los-secretos-de-las-nereidas') : ?>
         <article class="er-libro er-libro--proximamente" data-categoria="saga-cortesana">
             <img class="er-libro__portada" src="<?php echo esc_url(get_theme_file_uri('assets/img/portada-monteros.jpg')); ?>" alt="Portada de Los secretos de los Monteros" loading="lazy" width="307" height="466">
             <h3 class="serif">Los secretos de los Monteros</h3>
@@ -51,6 +51,8 @@ $er_mod = isset($args['er_carrusel_mod']) ? ' ' . $args['er_carrusel_mod'] : '';
                 <a class="btn" href="https://www.amazon.es/Los-secretos-Monteros-cortesana-SUMA/dp/B0HS8BFV6L/" target="_blank" rel="noopener">Guardar preventa</a>
             </div>
         </article>
+        <?php endif; ?>
+        <?php endforeach; ?>
     </div>
     <button class="er-tienda-carrusel__flecha er-tienda-carrusel__flecha--der" type="button" aria-label="Siguientes">›</button>
 </section>
